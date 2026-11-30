@@ -9,11 +9,15 @@ const remote = process.argv.includes('--remote');
 const configArgs = remote ? ['--config','wrangler.remote.json','--remote'] : ['--local'];
 const command = ['node_modules/wrangler/bin/wrangler.js','d1','execute','DB',...configArgs];
 const validate = ({email,password}) => {
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email || '') || email.length > 254 || typeof password !== 'string' || password.length < 12 || password.length > 256) {
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email || '') || email.length > 254 || typeof password !== 'string' || !password.trim() || password.length < 12 || password.length > 256) {
     throw new Error('Provide STUDIO_ADMIN_EMAIL and STUDIO_ADMIN_PASSWORD (12–256 characters).');
   }
 };
 let credentials = {email:process.env.STUDIO_ADMIN_EMAIL?.trim().toLowerCase(),password:process.env.STUDIO_ADMIN_PASSWORD};
+if (process.argv.includes('--validate-only')) {
+  validate(credentials);
+  process.exit(0);
+}
 if (!remote) {
   await mkdir('.local',{recursive:true,mode:0o700});
   const file = '.local/admin.json';
