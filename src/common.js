@@ -56,13 +56,15 @@ export function ordinaryPrompt(value, env) {
   return prompt;
 }
 
+export const withinDailyAllowance = `(SELECT count(*) FROM usage_events WHERE day=? AND action=? AND userId=?) < ?
+  AND (SELECT count(*) FROM usage_events WHERE day=? AND action=?) < ?`;
+export const allowanceReached = 'Daily studio allowance reached. Try again tomorrow.';
+
 export async function memberAllowance(env, user, action, personalMax, dailyMax) {
   if (user.role === 'admin') return;
   const day = Math.floor(now() / 86400);
   const row = await env.DB.prepare(
-    'INSERT INTO usage_events(day,action,userId) SELECT ?,?,? WHERE ' +
-    '(SELECT count(*) FROM usage_events WHERE day=? AND action=? AND userId=?) < ? AND ' +
-    '(SELECT count(*) FROM usage_events WHERE day=? AND action=?) < ? RETURNING rowid'
+    `INSERT INTO usage_events(day,action,userId) SELECT ?,?,? WHERE ${withinDailyAllowance} RETURNING rowid`
   ).bind(day,action,user.id,day,action,user.id,personalMax,day,action,dailyMax).first();
-  requireThat(row,429,'Daily studio allowance reached. Try again tomorrow.');
+  requireThat(row,429,allowanceReached);
 }

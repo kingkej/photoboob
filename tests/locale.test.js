@@ -212,3 +212,48 @@ test('index.html has isolated locale switcher and loads /locale.js before /app.j
   assert.ok(localeScriptIdx > 0, 'locale.js script tag missing');
   assert.ok(appScriptIdx > localeScriptIdx, 'locale.js must load before app.js');
 });
+
+test('Boob Coin credits copy, errors, and zero-balance states translate cleanly', () => {
+  assert.equal(translateText('0 Boob Coins', { locale: 'ru' }), '0 Boob Coin');
+  assert.equal(translateText('1 Boob Coin', { locale: 'ru' }), '1 Boob Coin');
+  assert.equal(translateText('12 Boob Coins', { locale: 'ru' }), '12 Boob Coin');
+  assert.equal(translateText('Balance: 0 Boob Coins', { locale: 'ru' }), 'Баланс: 0 Boob Coin');
+  assert.equal(translateText('Balance: 1 Boob Coin', { locale: 'ru' }), 'Баланс: 1 Boob Coin');
+  assert.equal(translateText('Cost: 1 Boob Coin', { locale: 'ru' }), 'Стоимость: 1 Boob Coin');
+  assert.equal(translateText('Generate Photo · 1 Boob Coin', { locale: 'ru' }), 'Создать фото · 1 Boob Coin');
+  assert.equal(translateText('Generate Video · 1 Boob Coin', { locale: 'ru' }), 'Создать видео · 1 Boob Coin');
+  assert.equal(
+    translateText('Generate Motion Video · 1 Boob Coin', { locale: 'ru' }),
+    'Создать видео с движением · 1 Boob Coin'
+  );
+  assert.equal(translateText('Out of Boob Coins', { locale: 'ru' }), 'Нет Boob Coin');
+  assert.equal(translateText('No Boob Coins left', { locale: 'ru' }), 'Boob Coin закончились');
+  assert.equal(
+    translateText('Each new photo, video, dance, or variation costs 1 Boob Coin. Coin purchases are unavailable right now.', { locale: 'ru' }),
+    'Каждое новое фото, видео, танец или вариант стоит 1 Boob Coin. Покупка монет сейчас недоступна.'
+  );
+  assert.equal(translateText('Refresh balance', { locale: 'ru' }), 'Обновить баланс');
+  assert.equal(translateText('Refreshing…', { locale: 'ru' }), 'Обновляем…');
+  assert.equal(translateText('Balance updated.', { locale: 'ru' }), 'Баланс обновлён.');
+  assert.equal(
+    translateText('Prompt enhancement requires at least 1 Boob Coin (not charged separately).', { locale: 'ru' }),
+    'Для улучшения промпта нужен минимум 1 Boob Coin (отдельно не списывается).'
+  );
+  assert.equal(
+    translateText('Prompt enhancement requires at least 1 Boob Coin (not charged separately). Saved presets appear in Lookbook and My Presets.', { locale: 'ru' }),
+    'Для улучшения промпта нужен минимум 1 Boob Coin (отдельно не списывается). Сохранённые пресеты появляются в «Лукбуке» и разделе «Мои пресеты».'
+  );
+  assert.equal(translateError('You need 1 Boob Coin to generate.', 'ru'), 'Для генерации нужен 1 Boob Coin.');
+  assert.equal(
+    translateError('You need a Boob Coin balance to enhance prompts.', 'ru'),
+    'Для улучшения промпта нужен положительный баланс Boob Coin.'
+  );
+  assert.equal(
+    translateError('Invalid generation request ID.', 'ru'),
+    'Некорректный идентификатор запроса генерации.'
+  );
+
+  assert.match(indexHtml, /id="studio-credit-row"/);
+  assert.match(indexHtml, /id="studio-zero-coins"/);
+  assert.match(indexHtml, /id="studio-refresh-balance-btn"/);
+});

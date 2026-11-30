@@ -10,7 +10,7 @@ test('private studio with Wiro and outbound Flow runner',async t => {
   const bundle = await build({entryPoints:['src/worker.js'],bundle:true,format:'esm',external:['node:buffer'],write:false});
   let allow = true, screeningOffline = false, wiroStatus = 'task_start', submissions = 0;
   const token = 'x'.repeat(40);
-  let submittedPath;
+  let submittedPath, textCalls = 0, rejectSubmission = false;
   const mf = new Miniflare(convertV4MiniflareOptions({
     cf:false,
     modules:true, script:bundle.outputFiles[0].text,compatibilityDate:'2026-05-01',compatibilityFlags:['nodejs_compat'],
@@ -18,12 +18,14 @@ test('private studio with Wiro and outbound Flow runner',async t => {
     outboundService:async req => {
       const url = new URL(req.url);
       if (url.host === 'openrouter.ai') {
+        textCalls++;
         if (screeningOffline) return new Response(null,{status:503});
         const body = await req.json();
         const rewrite = body.messages[0].content.startsWith('Rewrite');
         return Response.json({choices:[{message:{content:rewrite ? 'Soft light in an old garden.' : allow ? 'ALLOW' : 'BLOCK'}}]});
       }
       if (url.pathname.startsWith('/v1/Run/')) {
+        if (rejectSubmission) return new Response(null,{status:503});
         submittedPath = url.pathname;
         const form = await req.formData();
         if (submittedPath.startsWith('/v1/Run/google/')) {
@@ -45,17 +47,30 @@ test('private studio with Wiro and outbound Flow runner',async t => {
   const db = await mf.getD1Database('DB');
   const schema = (await Promise.all(['0001_studio.sql','0002_usage.sql','0003_flow_photo_model.sql','0004_studio_library.sql'].map(file => readFile('migrations/'+file,'utf8')))).join('\n');
   for(const stmt of schema.split(';').filter(s=>s.trim())) await db.prepare(stmt).run();
+  // Existing production admins get their grant once and pre-coin jobs are grandfathered.
+  await db.prepare("INSERT INTO users(id,email,salt,hash,role) VALUES('old','old@example.org','salt','hash','admin')").run();
+  await db.prepare("INSERT INTO jobs(id,userId,title,kind,prompt,provider,status,createdAt,updated) VALUES('past','old','A Photo','photo','garden','flow','completed','2026-01-01',0)").run();
+  const coinMigration = await readFile('migrations/0005_boob_coins.sql','utf8');
+  for (const statement of coinMigration.split(';').filter(s=>s.trim())) await db.prepare(statement).run();
+  assert.equal(await db.prepare("SELECT coinGrant FROM users WHERE id='old'").first('coinGrant'),999);
+  assert.equal(await db.prepare("SELECT coinCharge FROM jobs WHERE id='past'").first('coinCharge'),0);
+  await db.prepare("UPDATE users SET role='member' WHERE id='old'").run();
   const api = (path,options) => mf.dispatchFetch('https://studio.test/api/'+path,options);
   const post = (path,data,cookie='') => api(path,{method:'POST',headers:{'Content-Type':'application/json',Cookie:cookie},body:JSON.stringify(data)});
   const register = async email => {
-    const response = await post('register',{email,password:'a test passphrase'});
+    const response = await post('register',{email,password:'a test passphrase',coins:999,coinGrant:999,role:'admin'});
     assert.equal(response.status,201);
+    const {user} = await response.json();
+    assert.equal(user.coins,0);
+    assert.equal(user.role,'member');
     return response.headers.get('Set-Cookie').split(';')[0];
   };
   const a = await register('a@example.org'), b = await register('b@example.org');
   const read = (path,cookie=a) => api(path,{headers:{Cookie:cookie}});
   assert.equal((await post('login',{email:'a@example.org',password:'wrongpassword'})).status,401);
   assert.equal((await post('login',{email:'a@example.org',password:'a test passphrase'})).status,200);
+  const balance = async (cookie=a) => (await (await read('me',cookie)).json()).user.coins;
+  assert.equal(await balance(),0);
   assert.equal((await (await read('me')).json()).user.plan,'free');
   assert.equal((await api('jobs')).status,401);
   assert.equal((await api('logout',{method:'POST',headers:{Cookie:a,Origin:'https://different.example'}})).status,403);
@@ -63,23 +78,32 @@ test('private studio with Wiro and outbound Flow runner',async t => {
   const {preset} = await (await post('presets',template,a)).json();
   assert.equal((await (await read('templates',b)).json()).templates.some(p=>p.id===preset.id),false);
   assert.equal((await post('presets',{...template,prompt:'make it nsfw'},a)).status,422);
-  assert.equal((await (await post('enhance',{prompt:template.prompt},a)).json()).prompt,'Soft light in an old garden.');
-  const submit = async (provider='wiro',cookie=a,photo=png,{templateId=preset.id,model,keepReference,referenceJobId,prompt}={}) => {
+  assert.equal((await post('enhance',{prompt:template.prompt},a)).status,402);
+  const submit = async (provider='wiro',cookie=a,photo=png,{templateId=preset.id,model,keepReference,referenceJobId,prompt,requestKey}={}) => {
     const body = new FormData();
     body.set('provider',provider); body.set('templateId',templateId);
     if (model !== undefined) body.set('model',model);
     for (const [key,value] of Object.entries({keepReference,referenceJobId,prompt})) if (value !== undefined) body.set(key,String(value));
     if (photo) body.set('photo',new Blob([photo],{type:'image/png'}),'studio.png');
     const encoded = new Response(body);
-    return api('jobs',{method:'POST',headers:{Cookie:cookie,'Content-Type':encoded.headers.get('Content-Type')},body:await encoded.arrayBuffer()});
+    return api('jobs',{method:'POST',headers:{Cookie:cookie,'Content-Type':encoded.headers.get('Content-Type'),...(requestKey ? {'Idempotency-Key':requestKey} : {})},body:await encoded.arrayBuffer()});
   };
   const runner = (path,method='POST',body) => api('runner/'+path,{method,body,headers:{Authorization:'Bearer '+token}});
+  assert.equal((await submit()).status,402);
+  assert.equal((await submit('flow')).status,402);
+  assert.equal(textCalls,0);
+  assert.equal(submissions,0);
+  // Server-side fixture grants. The public registration and generation APIs accept no funding inputs.
+  await db.prepare("UPDATE users SET coinGrant=10 WHERE email IN ('a@example.org','b@example.org')").run();
+  assert.equal((await (await post('enhance',{prompt:template.prompt},a)).json()).prompt,'Soft light in an old garden.');
+  assert.equal(await balance(),10);
   assert.equal((await submit('wiro',b)).status,404);
   assert.equal((await submit('wiro',a,Buffer.from('not an image'))).status,415);
   assert.equal((await submit('flow')).status,503);
   allow = false;
   assert.equal((await submit()).status,422);
   assert.equal(submissions,0);
+  assert.equal(await balance(),10);
   allow = true;
   const {wiroModels} = await (await api('me')).json();
   assert.deepEqual(wiroModels.filter(m=>m.workflow==='photo').map(m=>m.id),[
@@ -88,6 +112,7 @@ test('private studio with Wiro and outbound Flow runner',async t => {
   assert.ok(wiroModels.every(m=>m.price.includes('$')));
   assert.equal(wiroModels.find(m=>m.workflow==='motion').usdPerSecond,0.075);
   const job = (await (await submit()).json()).job;
+  assert.equal(await balance(),9);
   assert.equal(job.provider,'wiro');
   assert.equal(job.model,'google/nano-banana-2-lite');
   assert.equal(submissions,1);
@@ -104,6 +129,7 @@ test('private studio with Wiro and outbound Flow runner',async t => {
   assert.equal((await (await read('me')).json()).providers.flow,true);
   await runner('claim');
   const queued = (await (await submit('flow')).json()).job;
+  assert.equal(await balance(),8);
   assert.equal(queued.status,'queued');
   assert.equal(queued.model,'nano2-lite');
   const liteClaim = (await (await runner('claim')).json()).job;
@@ -115,12 +141,16 @@ test('private studio with Wiro and outbound Flow runner',async t => {
   assert.equal((await runner(queued.id+'/result','POST',png)).status,422);
   assert.equal((await read('jobs/'+queued.id+'/media')).status,404);
   assert.equal((await (await read('jobs/'+queued.id)).json()).job.status,'failed');
+  assert.equal(await balance(),9);
+  const historySize = (await (await read('jobs')).json()).jobs.length;
   assert.equal((await submit()).status,429);
+  assert.equal((await (await read('jobs')).json()).jobs.length,historySize);
+  assert.equal(await balance(),9);
   assert.equal((await api('presets/'+preset.id,{method:'DELETE',headers:{Cookie:b}})).status,404);
   assert.equal((await api('presets/'+preset.id,{method:'DELETE',headers:{Cookie:a}})).status,200);
-  // The database-provisioned admin stays unlimited even after the public account quota is exhausted.
-  await db.prepare("UPDATE users SET role='admin' WHERE email=?").bind('a@example.org').run();
-  assert.equal((await (await read('me')).json()).user.plan,'unlimited');
+  // Admins bypass daily quotas but every new generation still costs a coin.
+  await db.prepare("UPDATE users SET role='admin',coinGrant=999 WHERE email=?").bind('a@example.org').run();
+  assert.equal((await (await read('me')).json()).user.plan,'admin');
   allow = true;
   const approvedPreset = (await (await post('presets',template,a)).json()).preset;
   const templateId = approvedPreset.id;
@@ -191,7 +221,9 @@ test('private studio with Wiro and outbound Flow runner',async t => {
   assert.deepEqual((await (await read('templates')).json()).favoriteIds,[]);
 
   const prompt = 'Портрет в саду при мягком свете.';
+  const originalBalance = await balance();
   const saved = (await (await submit('flow',a,png,{templateId:builtin.id,keepReference:true,prompt})).json()).job;
+  assert.equal(await balance(),originalBalance-1);
   assert.equal(saved.hasReference,true);
   assert.equal(saved.templateId,builtin.id);
   assert.equal(saved.direction,prompt);
@@ -200,6 +232,7 @@ test('private studio with Wiro and outbound Flow runner',async t => {
   assert.equal((await runner(saved.id+'/result','POST',png)).status,200);
   const interrupted = (await (await read('jobs/'+saved.id)).json()).job;
   assert.equal(interrupted.recoverable,true);
+  assert.equal(await balance(),originalBalance-1);
   assert.equal(interrupted.status,'failed');
   assert.equal((await runner(saved.id+'/result','POST',png)).status,200); // Retry after a lost acknowledgment.
   assert.equal((await read('jobs/'+saved.id+'/media')).status,404);
@@ -210,6 +243,7 @@ test('private studio with Wiro and outbound Flow runner',async t => {
   assert.equal(recovered.status,'completed');
   assert.equal(recovered.hasReference,true);
   assert.equal(recovered.recoverable,false);
+  assert.equal(await balance(),originalBalance-1);
   assert.equal((await post('jobs/'+saved.id+'/recover',{},a)).status,200);
   assert.equal(submissions,initialSubmissions);
   assert.equal((await (await runner('claim')).json()).job,null);
@@ -218,6 +252,7 @@ test('private studio with Wiro and outbound Flow runner',async t => {
   assert.equal((await submit('flow',b,null,{templateId:builtin.id,referenceJobId:saved.id})).status,404);
   const variation = (await (await submit('flow',a,null,{templateId:builtin.id,referenceJobId:saved.id,prompt})).json()).job;
   assert.equal(variation.hasReference,false);
+  assert.equal(await balance(),originalBalance-2);
   // Temporary inputs exist for the runner but their owner still must opt in before reusing them.
   assert.equal((await submit('flow',a,null,{templateId:builtin.id,referenceJobId:variation.id})).status,404);
   assert.equal((await (await runner('claim')).json()).job.id,variation.id);
@@ -225,6 +260,7 @@ test('private studio with Wiro and outbound Flow runner',async t => {
   allow = false;
   assert.equal((await runner(variation.id+'/result','POST',png)).status,422);
   assert.equal((await post('jobs/'+variation.id+'/recover',{},a)).status,409);
+  assert.equal(await balance(),originalBalance-1);
   assert.equal(await bucket.head('input/'+variation.id),null);
   assert.equal(await bucket.head('pending/'+variation.id),null);
   allow = true;
@@ -258,6 +294,21 @@ test('private studio with Wiro and outbound Flow runner',async t => {
     assert.equal(terminal.recoverable,false);
     assert.equal(await bucket.head('pending/'+delayed.id),null);
   }
+  const beforeLost = await balance();
+  for (const lateFailure of [true,false]) {
+    const lost = (await (await submit('flow',a,png,{templateId})).json()).job;
+    assert.equal((await (await runner('claim')).json()).job.id,lost.id);
+    await db.prepare("UPDATE jobs SET updated=0 WHERE id=?").bind(lost.id).run();
+    await maintain({DB:db,MEDIA:bucket});
+    assert.equal(await balance(),beforeLost-1);
+    if (lateFailure) assert.equal((await runner(lost.id+'/failure')).status,200);
+    else {
+      await db.prepare("UPDATE jobs SET updated=0 WHERE id=?").bind(lost.id).run();
+      await maintain({DB:db,MEDIA:bucket});
+    }
+    assert.equal(await balance(),beforeLost);
+    assert.equal((await runner(lost.id+'/result','POST',png)).status,409);
+  }
   // Deleted presets can be reconstructed from the owner's creation, including its original kind.
   assert.equal((await api('presets/'+templateId,{method:'DELETE',headers:{Cookie:a}})).status,200);
   const restoredLook = 'creation-'+delayed.id;
@@ -266,6 +317,42 @@ test('private studio with Wiro and outbound Flow runner',async t => {
   assert.equal(restored.title,delayed.title);
   assert.equal(restored.direction,delayed.direction);
   assert.equal(restored.kind,delayed.kind);
+  // Two independent submissions across engines race for the last coin.
+  const raceUser = await register('race@example.org');
+  const racePreset = (await (await post('presets',template,raceUser)).json()).preset;
+  const raceOptions = {templateId:racePreset.id};
+  await db.prepare("UPDATE users SET coinGrant=1 WHERE email='race@example.org'").run();
+  const race = await Promise.all(['flow','wiro'].map(provider=>submit(provider,raceUser,png,raceOptions)));
+  assert.deepEqual(race.map(r=>r.status).sort(),[202,402]);
+  assert.equal(await balance(raceUser),0);
+
+  // Retrying the same submission shares its job, even after the entire balance is reserved.
+  const retryUser = await register('retry@example.org');
+  const retryPreset = (await (await post('presets',template,retryUser)).json()).preset;
+  await db.prepare("UPDATE users SET coinGrant=1 WHERE email='retry@example.org'").run();
+  const requestKey = crypto.randomUUID(), options = {templateId:retryPreset.id,requestKey};
+  const runsBefore = submissions;
+  const duplicates = await Promise.all([submit('wiro',retryUser,png,options),submit('wiro',retryUser,png,options)]);
+  assert.deepEqual(duplicates.map(r=>r.status).sort(),[200,202]);
+  const [first,second] = await Promise.all(duplicates.map(r=>r.json()));
+  assert.equal(first.job.id,second.job.id);
+  assert.equal(first.coins,0);
+  assert.equal((await submit('wiro',retryUser,png,options)).status,200);
+  assert.equal((await submit('wiro',retryUser,png,{...options,requestKey:requestKey.toUpperCase()})).status,200);
+  assert.equal(await db.prepare("SELECT count(*) AS n FROM usage_events e JOIN users u ON u.id=e.userId WHERE u.email='retry@example.org' AND action='generation'").first('n'),1);
+  assert.equal(submissions,runsBefore+1);
+  assert.equal(await balance(retryUser),0);
+  assert.equal((await (await post('login',{email:'retry@example.org',password:'a test passphrase'})).json()).user.coins,0);
+
+  // A rejected upstream submission is refunded. Admin cannot spend past zero either.
+  const available = await balance();
+  rejectSubmission = true;
+  assert.equal((await submit('wiro',a,png,{templateId:restoredLook})).status,502);
+  assert.equal(await balance(),available);
+  await db.prepare("UPDATE users SET coinGrant=(SELECT count(*) FROM jobs WHERE userId=users.id AND coinCharge=1) WHERE role='admin'").run();
+  assert.equal((await submit('flow',a,png,{templateId:restoredLook})).status,402);
+  assert.equal((await post('enhance',{prompt:'a landscape'},a)).status,402);
+  assert.equal((await read('jobs',a)).status,200);
   assert.equal((await post('logout',{},a)).status,200);
   assert.equal((await read('jobs')).status,401);
 });

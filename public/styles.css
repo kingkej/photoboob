@@ -305,6 +305,37 @@ button {
   letter-spacing: 0.04em;
 }
 
+.coin-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 36px;
+  padding: 0 11px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-soft);
+  border: 1px solid rgba(154, 105, 61, 0.24);
+  color: var(--accent-ink);
+  font-size: 0.82rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.coin-pill.is-empty {
+  background: var(--warn-bg);
+  border-color: rgba(143, 86, 19, 0.28);
+  color: var(--warn);
+}
+
+.coin-pill-icon {
+  flex-shrink: 0;
+}
+
+.coin-pill-compact {
+  display: none;
+}
+
 /* Buttons */
 .btn {
   display: inline-flex;
@@ -2109,6 +2140,68 @@ button {
   font-variant-numeric: tabular-nums;
 }
 
+.studio-credit-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  border: 1px solid var(--border);
+  font-size: 0.82rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.studio-credit-cost {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.studio-credit-balance {
+  color: var(--ink-secondary);
+  font-weight: 500;
+}
+
+.studio-credit-row.is-empty .studio-credit-balance {
+  color: var(--warn);
+  font-weight: 600;
+}
+
+.studio-zero-coins {
+  padding: 12px 13px;
+  border-radius: var(--radius-sm);
+  background: var(--warn-bg);
+  border: 1px solid rgba(143, 86, 19, 0.24);
+  color: var(--warn);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.83rem;
+  line-height: 1.45;
+}
+
+.studio-zero-coins-title {
+  margin: 0;
+  font-weight: 600;
+  color: var(--warn);
+}
+
+.studio-zero-coins-copy {
+  margin: 0;
+  color: var(--ink-secondary);
+  font-size: 0.8rem;
+}
+
+.studio-zero-coins-actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-top: 2px;
+}
+
 /* Auth Modal */
 .auth-tabs {
   display: grid;
@@ -2564,6 +2657,21 @@ button {
 
   .user-email, .user-tag {
     display: none;
+  }
+
+  .coin-pill {
+    height: 32px;
+    padding: 0 9px;
+    gap: 5px;
+    font-size: 0.8rem;
+  }
+
+  .coin-pill-full {
+    display: none;
+  }
+
+  .coin-pill-compact {
+    display: inline;
   }
 
   .header-inner {

@@ -252,6 +252,27 @@ export const EXACT_RU = Object.freeze({
   'Generate Photo': 'Создать фото',
   'Generate Video': 'Создать видео',
   'Generate Motion Video': 'Создать видео с движением',
+  'Generate Photo · 1 Boob Coin': 'Создать фото · 1 Boob Coin',
+  'Generate Video · 1 Boob Coin': 'Создать видео · 1 Boob Coin',
+  'Generate Motion Video · 1 Boob Coin': 'Создать видео с движением · 1 Boob Coin',
+  'Out of Boob Coins': 'Нет Boob Coin',
+  'No Boob Coins left': 'Boob Coin закончились',
+  'Cost: 1 Boob Coin': 'Стоимость: 1 Boob Coin',
+  'Each new photo, video, dance, or variation costs 1 Boob Coin. Coin purchases are unavailable right now.':
+    'Каждое новое фото, видео, танец или вариант стоит 1 Boob Coin. Покупка монет сейчас недоступна.',
+  'Refresh balance': 'Обновить баланс',
+  'Refreshing…': 'Обновляем…',
+  'The runner did not deliver the result. Your Boob Coin has been returned.': 'Коннектор не передал результат. Монета Boob Coin возвращена на баланс.',
+  'Generation failed.': 'Генерация не удалась.',
+  'Generation complete.': 'Генерация завершена.',
+  'Balance updated.': 'Баланс обновлён.',
+  'Prompt enhancement requires at least 1 Boob Coin (not charged separately).':
+    'Для улучшения промпта нужен минимум 1 Boob Coin (отдельно не списывается).',
+  'Prompt enhancement requires at least 1 Boob Coin (not charged separately). Saved presets appear in Lookbook and My Presets.':
+    'Для улучшения промпта нужен минимум 1 Boob Coin (отдельно не списывается). Сохранённые пресеты появляются в «Лукбуке» и разделе «Мои пресеты».',
+  'You need 1 Boob Coin to generate.': 'Для генерации нужен 1 Boob Coin.',
+  'You need a Boob Coin balance to enhance prompts.': 'Для улучшения промпта нужен положительный баланс Boob Coin.',
+  'Invalid generation request ID.': 'Некорректный идентификатор запроса генерации.',
   'Sign in to Generate': 'Войти для генерации',
   'Uploading & starting job…': 'Загружаем и запускаем…',
   'Ready': 'Готово',
@@ -718,6 +739,17 @@ export function translateText(raw, options = {}) {
   // Counts: "69 looks" / "1 look"
   if ((m = trimmed.match(/^(\d+) looks?$/))) {
     return lead + formatCount(Number(m[1]), 'look', 'ru') + trail;
+  }
+
+  // Boob Coin balances and costs
+  if ((m = trimmed.match(/^(\d+) Boob Coins?$/))) {
+    return lead + `${m[1]} Boob Coin` + trail;
+  }
+  if ((m = trimmed.match(/^Balance: (\d+) Boob Coins?$/))) {
+    return lead + `Баланс: ${m[1]} Boob Coin` + trail;
+  }
+  if ((m = trimmed.match(/^Cost: (\d+) Boob Coins?$/))) {
+    return lead + `Стоимость: ${m[1]} Boob Coin` + trail;
   }
 
   // Counts: "Offline · 3 models"

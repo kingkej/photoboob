@@ -17,7 +17,8 @@ async function route(req,env) {
   }
   const method = req.method;
   if (method === 'POST' && ['/api/register','/api/login','/api/logout'].includes(path)) return auth(req,env,path.slice(5));
-  const user = await currentUser(req,env);
+  const needsBalance = path === '/api/me' || (method === 'POST' && (path === '/api/jobs' || path === '/api/enhance'));
+  const user = await currentUser(req,env,needsBalance);
   if (method === 'GET' && path === '/api/me') return json({user:publicUser(user),wiroModels,providers:await available(env),textAvailable:Boolean(env.OPENROUTER_API_KEY)});
   if (method === 'GET' && path === '/api/templates') {
     const presets = user ? (await env.DB.prepare('SELECT * FROM presets WHERE userId=? ORDER BY rowid DESC').bind(user.id).all()).results : [];
@@ -47,6 +48,7 @@ async function route(req,env) {
     return json({ok:true});
   }
   if (method === 'POST' && path === '/api/enhance') {
+    requireThat(user.coins > 0,402,'You need a Boob Coin balance to enhance prompts.');
     const prompt = ordinaryPrompt((await readJson(req)).prompt,env);
     requireThat(env.OPENROUTER_API_KEY,503,'The studio text service is offline.');
     await memberAllowance(env,user,'enhance',15,200);

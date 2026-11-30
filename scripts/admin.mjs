@@ -40,7 +40,7 @@ if (!existing || existing.email !== email || hashWith(existing.salt) !== existin
   // A collision with a registered member aborts; only update an existing admin identity.
   const sql = existing
     ? "UPDATE users SET email=" + quotedEmail + ",salt='" + salt + "',hash='" + hash + "' WHERE role='admin'; DELETE FROM sessions WHERE userId=(SELECT id FROM users WHERE role='admin');"
-    : "INSERT INTO users(id,email,salt,hash,role) VALUES('" + randomUUID() + "'," + quotedEmail + ",'" + salt + "','" + hash + "','admin');";
+    : "INSERT INTO users(id,email,salt,hash,role,coinGrant) VALUES('" + randomUUID() + "'," + quotedEmail + ",'" + salt + "','" + hash + "','admin',999);";
   const dir = await mkdtemp(join(tmpdir(),'portrait-admin-'));
   try {
     const file = join(dir,'seed.sql');

@@ -12,7 +12,9 @@ npm run setup
 npm run dev
 ```
 
-Open the URL Wrangler prints. Setup creates a single unlimited admin and stores its randomly generated password in `.local/admin.json` with owner-only permissions. Re-running setup preserves that account. Registration always creates a regular member. Members have three generation attempts and fifteen prompt enhancements per UTC day. Across members, the studio permits fifty generation attempts and two hundred enhancements per UTC day. The admin is exempt from these quotas. Provider credits still apply.
+Open the URL Wrangler prints. Setup creates a single admin and stores its randomly generated password in `.local/admin.json` with owner-only permissions. Re-running setup preserves that account. New members start with 0 Boob Coins. The admin receives 999 coins once, including on an existing installation. Each new photo, video, dance or variation holds 1 coin before provider work starts. A successful result consumes that coin. A definitive failure releases it. A job waiting for a recoverable or late result keeps its original coin, and recovery uses that same coin. If a disconnected Flow runner never delivers or confirms failure, the scheduled cleanup returns the coin after a 24-hour late-delivery window. Prompt enhancement requires a positive balance and uses the existing daily allowance. Browsing and managing a library are free. Coin purchases are unavailable.
+
+Members have a maximum of three generation attempts and fifteen prompt enhancements per UTC day. Across members, the studio permits fifty generation attempts and two hundred enhancements per UTC day. The admin is exempt from the daily limits and pays the same coin price per generation. Provider credits still apply.
 
 The catalog, sign-in, private presets and account history work without provider credentials. Add the desired keys to a local `.dev.vars` file and restart the Worker:
 

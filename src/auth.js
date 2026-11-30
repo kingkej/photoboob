@@ -1,3 +1,4 @@
+import { balanceSql } from './coins.js';
 import { now, requireThat, limit, readJson, json } from './common.js';
 
 const encoder = new TextEncoder();
@@ -10,12 +11,13 @@ export async function passwordHash(password, salt) {
 }
 const cookieValue = req => /(?:^|;\s*)studio_session=([a-f0-9]{64})(?:;|$)/.exec(req.headers.get('Cookie') || '')?.[1];
 const cookie = (req, value, age) => 'studio_session=' + value + '; Path=/; HttpOnly; SameSite=Lax; Max-Age=' + age + (new URL(req.url).protocol === 'https:' ? '; Secure' : '');
-export async function currentUser(req, env) {
+export async function currentUser(req, env, includeBalance = false) {
   const token = cookieValue(req);
   if (!token) return null;
-  return env.DB.prepare('SELECT u.id,u.email,u.role FROM sessions s JOIN users u ON u.id=s.userId WHERE s.token=? AND s.expires>?').bind(await digest(token), now()).first();
+  const coins = includeBalance ? ', ' + balanceSql + ' AS coins' : '';
+  return env.DB.prepare(`SELECT u.id,u.email,u.role${coins} FROM sessions s JOIN users u ON u.id=s.userId WHERE s.token=? AND s.expires>?`).bind(await digest(token), now()).first();
 }
-export const publicUser = u => u ? {email:u.email, role:u.role, plan:u.role === 'admin' ? 'unlimited' : 'free'} : null;
+export const publicUser = u => u ? {email:u.email, role:u.role, plan:u.role === 'admin' ? 'admin' : 'free',coins:u.coins} : null;
 export async function auth(req, env, action) {
   if (action === 'logout') {
     const token = cookieValue(req);
@@ -32,11 +34,11 @@ export async function auth(req, env, action) {
   let user;
   if (register) {
     const salt = randomSecret(), id = crypto.randomUUID();
-    const row = await env.DB.prepare('INSERT INTO users(id,email,salt,hash) VALUES(?,?,?,?) ON CONFLICT(email) DO NOTHING RETURNING id,email,role').bind(id,email,salt,await passwordHash(password,salt)).first();
+    const row = await env.DB.prepare('INSERT INTO users(id,email,salt,hash) VALUES(?,?,?,?) ON CONFLICT(email) DO NOTHING RETURNING id,email,role,coinGrant AS coins').bind(id,email,salt,await passwordHash(password,salt)).first();
     requireThat(row, 409, 'That email is already registered.');
     user = row;
   } else {
-    user = await env.DB.prepare('SELECT * FROM users WHERE email=?').bind(email).first();
+    user = await env.DB.prepare(`SELECT u.*,${balanceSql} AS coins FROM users u WHERE u.email=?`).bind(email).first();
     const candidate = await passwordHash(password, user?.salt || 'unregistered');
     requireThat(user && crypto.subtle.timingSafeEqual(encoder.encode(user.hash),encoder.encode(candidate)), 401, 'Email or password is incorrect.');
   }

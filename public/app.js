@@ -127,6 +127,79 @@ const MAX_PASSWORD_CHARS = 256;
 const TERMINAL_STATUSES = new Set(['completed', 'failed']);
 const ALLOWED_MIME_TYPES = new Set(['image/jpeg', 'image/png']);
 const POLL_INTERVAL_MS = 4000;
+const COIN_ICON_SVG = '<svg class="coin-pill-icon" viewBox="0 0 16 16" width="14" height="14" fill="none" aria-hidden="true"><circle cx="8" cy="8" r="6.25" stroke="currentColor" stroke-width="1.5"/><circle cx="8" cy="8" r="2.75" stroke="currentColor" stroke-width="1.3"/></svg>';
+
+let meInFlight = null;
+let pendingJobSubmit = null;
+let syncChannel = null;
+try {
+  if (typeof BroadcastChannel !== 'undefined') {
+    syncChannel = new BroadcastChannel('photoboob:sync');
+  }
+} catch {
+  syncChannel = null;
+}
+
+function normalizeCoins(value) {
+  const n = Number(value);
+  return Number.isFinite(n) ? Math.max(0, Math.floor(n)) : null;
+}
+
+function getUserCoins() {
+  return normalizeCoins(state.user?.coins) ?? 0;
+}
+
+function isOutOfCoins() {
+  return Boolean(state.user) && getUserCoins() < 1;
+}
+
+function formatBoobCoins(count) {
+  const n = normalizeCoins(count) ?? 0;
+  return `${n} ${n === 1 ? 'Boob Coin' : 'Boob Coins'}`;
+}
+
+function broadcastSync(payload) {
+  if (!syncChannel) return;
+  try {
+    syncChannel.postMessage(payload);
+  } catch {
+    // Ignore cross-tab channel errors
+  }
+}
+
+function applyUserCoins(coins, { broadcast = true } = {}) {
+  const normalized = normalizeCoins(coins);
+  if (!state.user || normalized === null) return;
+  const changed = state.user.coins !== normalized;
+  state.user = { ...state.user, coins: normalized };
+  if (changed) {
+    renderHeaderAuth();
+    syncStudioControls();
+    syncPresetModalEnhanceState();
+  }
+  if (broadcast && state.user.email) {
+    broadcastSync({ type: 'coins', email: state.user.email, coins: normalized });
+  }
+}
+
+function clearPendingJobSubmit() {
+  pendingJobSubmit = null;
+}
+
+function jobRequestKey(formData, file) {
+  const fields = [...formData].filter(([name]) => name !== 'photo');
+  const fingerprint = JSON.stringify([state.user.email, fields]);
+  if (pendingJobSubmit?.fingerprint !== fingerprint || pendingJobSubmit.file !== file) {
+    pendingJobSubmit = { fingerprint, file, key: crypto.randomUUID() };
+  }
+  return pendingJobSubmit.key;
+}
+
+function isAmbiguousSubmitError(err) {
+  if (!err) return false;
+  if (err.status === 0 || err.status === 408 || err.status === 500 || err.status === 504) return true;
+  return err.status >= 500 && !err.isJsonError;
+}
 
 /* ----------------------------- DOM Shortcuts ------------------------------ */
 
@@ -235,6 +308,13 @@ const els = {
   studioProviderAlert: $('studio-provider-alert'),
   studioFormError: $('studio-form-error'),
   studioMotionEstimate: $('studio-motion-estimate'),
+  studioCreditRow: $('studio-credit-row'),
+  studioCreditCost: $('studio-credit-cost'),
+  studioCreditBalance: $('studio-credit-balance'),
+  studioZeroCoins: $('studio-zero-coins'),
+  studioRefreshBalanceBtn: $('studio-refresh-balance-btn'),
+  studioZeroCreationsBtn: $('studio-zero-creations-btn'),
+  studioZeroBrowseBtn: $('studio-zero-browse-btn'),
   studioAuthNote: $('studio-auth-note'),
   studioSubmitBtn: $('studio-submit-btn'),
 
@@ -549,6 +629,7 @@ async function apiRequest(path, options = {}) {
     const err = new Error(message);
     err.status = response.status;
     err.data = data;
+    err.isJsonError = contentType.includes('application/json') && Boolean(data && typeof data.error === 'string');
     throw err;
   }
 
@@ -557,35 +638,66 @@ async function apiRequest(path, options = {}) {
 
 /* ---------------------------- Data Operations ----------------------------- */
 
-async function loadMe() {
-  try {
-    const data = await apiRequest('/api/me');
-    if (state.user && state.user.email !== data.user?.email) discardSessionReferences();
-    state.user = data.user || null;
-    state.providers = {
-      wiro: Boolean(data.providers?.wiro),
-      flow: Boolean(data.providers?.flow),
-    };
-    state.wiroModels = normalizeWiroModels(data.wiroModels);
-    state.textAvailable = Boolean(data.textAvailable);
-    state.meLoaded = true;
-  } catch (err) {
-    state.meLoaded = true;
-    showToast(err.message || 'Could not check studio session.', 'error');
-  }
+async function loadMe({ silent = false } = {}) {
+  if (meInFlight) return meInFlight;
 
-  renderHeaderAuth();
-  renderEngineStatus();
-  syncStudioControls();
-  syncPresetModalEnhanceState();
-  if (state.jobs.length > 0) {
-    renderHistoryView();
-    if (isModalOpen('lightbox-modal')) {
-      renderLightbox();
+  meInFlight = (async () => {
+    let refreshed = false;
+    const prevEmail = state.user?.email || null;
+    try {
+      const data = await apiRequest('/api/me');
+      const nextUser = data.user
+        ? { ...data.user, coins: normalizeCoins(data.user.coins) ?? 0 }
+        : null;
+      if (prevEmail && prevEmail !== (nextUser?.email || null)) {
+        discardSessionReferences();
+      } else if (prevEmail !== (nextUser?.email || null)) {
+        clearPendingJobSubmit();
+      }
+      state.user = nextUser;
+      refreshed = true;
+      state.providers = {
+        wiro: Boolean(data.providers?.wiro),
+        flow: Boolean(data.providers?.flow),
+      };
+      state.wiroModels = normalizeWiroModels(data.wiroModels);
+      state.textAvailable = Boolean(data.textAvailable);
+      state.meLoaded = true;
+      if (nextUser?.email) {
+        broadcastSync({ type: 'coins', email: nextUser.email, coins: nextUser.coins });
+      }
+    } catch (err) {
+      state.meLoaded = true;
+      if (!silent) {
+        showToast(err.message || 'Could not check studio session.', 'error');
+      }
+    } finally {
+      meInFlight = null;
     }
-    if (isModalOpen('compare-modal')) {
-      renderCompareModal();
+
+    renderHeaderAuth();
+    renderEngineStatus();
+    syncStudioControls();
+    syncPresetModalEnhanceState();
+    if (state.jobs.length > 0) {
+      renderHistoryView();
+      if (isModalOpen('lightbox-modal')) {
+        renderLightbox();
+      }
+      if (isModalOpen('compare-modal')) {
+        renderCompareModal();
+      }
     }
+    return refreshed;
+  })();
+
+  return meInFlight;
+}
+
+async function refreshBalance({ notify = false } = {}) {
+  const refreshed = await loadMe({ silent: !notify });
+  if (notify && refreshed && state.user) {
+    showToast('Balance updated.', 'success');
   }
 }
 
@@ -696,10 +808,18 @@ async function loadJobs({ silent = false } = {}) {
     renderHistoryView();
   }
 
+  const prevActiveIds = new Set(state.jobs.filter(isJobActive).map((j) => j.id));
+  let anyBecameTerminal = false;
+
   try {
     const data = await apiRequest('/api/jobs');
     state.jobs = Array.isArray(data.jobs) ? data.jobs : [];
     state.jobsError = null;
+    if (typeof data.coins === 'number') {
+      applyUserCoins(data.coins);
+    } else if (prevActiveIds.size > 0) {
+      anyBecameTerminal = state.jobs.some((job) => prevActiveIds.has(job.id) && !isJobActive(job));
+    }
   } catch (err) {
     if (err.status === 401) {
       discardSessionReferences();
@@ -716,7 +836,11 @@ async function loadJobs({ silent = false } = {}) {
   renderNavCounts();
   renderHistoryView();
   renderStudioStage();
+  syncStudioControls();
   ensurePolling();
+  if (anyBecameTerminal && state.user) {
+    refreshBalance();
+  }
 }
 
 function upsertJob(job) {
@@ -744,6 +868,7 @@ async function handleRecoverJob(jobId) {
       upsertJob(data.job);
     }
     await loadJobs({ silent: true });
+    await refreshBalance();
     const updated = state.jobs.find((j) => j.id === jobId) || data?.job;
     if (updated && isJobCompleted(updated)) {
       showToast(`"${updated.title || 'Creation'}" was recovered.`, 'success');
@@ -763,6 +888,7 @@ async function handleRecoverJob(jobId) {
     } else {
       showToast(err.message || 'Could not recover this creation.', 'error');
       await loadJobs({ silent: true });
+      await refreshBalance();
     }
   } finally {
     state.recoveringJobIds.delete(jobId);
@@ -804,6 +930,7 @@ async function pollActiveJobs() {
     );
 
     let changed = false;
+    let anyBecameTerminal = false;
     for (let i = 0; i < results.length; i += 1) {
       const outcome = results[i];
       const prevJob = activeJobs[i];
@@ -812,10 +939,15 @@ async function pollActiveJobs() {
         const wasActive = isJobActive(prevJob);
         upsertJob(nextJob);
         changed = true;
+        if (typeof outcome.value.coins === 'number') {
+          applyUserCoins(outcome.value.coins);
+        }
 
         if (wasActive && isJobCompleted(nextJob)) {
+          anyBecameTerminal = true;
           showToast(`"${nextJob.title || 'Creation'}" is ready.`, 'success');
         } else if (wasActive && isJobFailed(nextJob)) {
+          anyBecameTerminal = true;
           showToast(nextJob.error || `"${nextJob.title || 'Creation'}" failed.`, 'error');
         }
       } else if (outcome.status === 'rejected' && outcome.reason?.status === 401) {
@@ -834,6 +966,9 @@ async function pollActiveJobs() {
       renderHistoryView();
       renderStudioStage();
       ensurePolling();
+    }
+    if (anyBecameTerminal && state.user) {
+      refreshBalance();
     }
   } finally {
     state.pollInFlight = false;
@@ -863,6 +998,7 @@ function discardSessionReferences() {
   state.jobSessionRefs.clear();
   state.studio.keepReference = false;
   state.studio.activeJobId = null;
+  clearPendingJobSubmit();
   clearReferencePhoto();
 }
 
@@ -913,6 +1049,7 @@ function setReferencePhoto(file) {
   els.studioKeepReference.checked = false;
   state.refPhoto.file = file;
   state.refPhoto.url = URL.createObjectURL(file);
+  clearPendingJobSubmit();
   els.studioPhotoError.hidden = true;
   renderReferencePhotoUI();
   return true;
@@ -921,6 +1058,7 @@ function setReferencePhoto(file) {
 function clearReferencePhoto() {
   clearStudioReferenceJob();
   clearLocalReferencePhotoOnly();
+  clearPendingJobSubmit();
   renderReferencePhotoUI();
 }
 
@@ -973,11 +1111,16 @@ function renderHeaderAuth() {
   if (state.user) {
     const email = state.user.email || 'Account';
     const initial = email.charAt(0).toUpperCase();
-    const extraBadge = state.user.role && state.user.role !== 'user'
-      ? state.user.role
-      : (state.user.plan && state.user.plan !== 'free' ? state.user.plan : '');
+    const extraBadge = state.user.role === 'admin' ? 'admin' : '';
+    const coins = getUserCoins();
+    const coinsText = formatBoobCoins(coins);
 
     els.authSlot.innerHTML = `
+      <div class="coin-pill${coins < 1 ? ' is-empty' : ''}" id="header-coin-pill" title="Balance: ${escapeHtml(coinsText)}" aria-label="Balance: ${escapeHtml(coinsText)}">
+        ${COIN_ICON_SVG}
+        <span class="coin-pill-full">${escapeHtml(coinsText)}</span>
+        <span class="coin-pill-compact" aria-hidden="true">${coins}</span>
+      </div>
       <div class="user-pill" title="${escapeHtml(email)}" aria-label="Signed in as ${escapeHtml(email)}${extraBadge ? ` (${escapeHtml(extraBadge)})` : ''}">
         <span class="user-avatar" aria-hidden="true">${escapeHtml(initial)}</span>
         <span class="user-email">${escapeHtml(email)}</span>
@@ -2069,7 +2212,8 @@ function syncStudioControls() {
   els.studioUndoEnhanceBtn.hidden = wiroMotionLocked || state.studio.previousPrompt === null;
 
   // Enhance button state
-  const canEnhance = !wiroMotionLocked && state.textAvailable && !state.studio.enhancing && els.studioPrompt.value.trim().length > 0;
+  const outOfCoins = isOutOfCoins();
+  const canEnhance = !wiroMotionLocked && state.textAvailable && !outOfCoins && !state.studio.enhancing && els.studioPrompt.value.trim().length > 0;
   els.studioEnhanceBtn.disabled = !canEnhance;
   els.studioEnhanceBtn.innerHTML = state.studio.enhancing
     ? '<span class="spinner spinner-sm" aria-hidden="true"></span><span>Enhancing…</span>'
@@ -2079,6 +2223,8 @@ function syncStudioControls() {
     els.studioEnhanceHint.textContent = '';
   } else if (!state.textAvailable && state.meLoaded) {
     els.studioEnhanceHint.textContent = 'Prompt enhancement is currently unavailable.';
+  } else if (outOfCoins) {
+    els.studioEnhanceHint.textContent = 'Prompt enhancement requires at least 1 Boob Coin (not charged separately).';
   } else {
     els.studioEnhanceHint.textContent = '';
   }
@@ -2210,10 +2356,29 @@ function syncStudioControls() {
     els.studioProviderAlert.hidden = true;
   }
 
-  // Submit button
+  // Submit button & Boob Coin price / zero-balance state
   if (els.studioKeepReference) {
     els.studioKeepReference.checked = Boolean(state.studio.keepReference);
     els.studioKeepReference.disabled = state.studio.submitting;
+  }
+  if (els.studioCreditRow) {
+    els.studioCreditRow.hidden = !tpl;
+    els.studioCreditRow.classList.toggle('is-empty', outOfCoins);
+    if (els.studioCreditCost) {
+      els.studioCreditCost.textContent = 'Cost: 1 Boob Coin';
+    }
+    if (els.studioCreditBalance) {
+      els.studioCreditBalance.hidden = !state.user;
+      if (state.user) {
+        els.studioCreditBalance.textContent = `Balance: ${formatBoobCoins(getUserCoins())}`;
+      }
+    }
+  }
+  if (els.studioZeroCoins) {
+    els.studioZeroCoins.hidden = !outOfCoins;
+    if (els.studioZeroCreationsBtn) {
+      els.studioZeroCreationsBtn.hidden = state.jobs.length === 0;
+    }
   }
   els.studioAuthNote.hidden = Boolean(state.user);
   if (state.studio.submitting) {
@@ -2222,16 +2387,20 @@ function syncStudioControls() {
   } else if (!state.user) {
     els.studioSubmitBtn.disabled = false;
     els.studioSubmitBtn.textContent = 'Sign in to Generate';
+  } else if (outOfCoins) {
+    els.studioSubmitBtn.disabled = true;
+    els.studioSubmitBtn.textContent = 'Out of Boob Coins';
   } else {
     els.studioSubmitBtn.disabled = noCompatibleProvider || !tpl;
     els.studioSubmitBtn.textContent = wiroMotionLocked
-      ? 'Generate Motion Video'
-      : (isVideo ? 'Generate Video' : 'Generate Photo');
+      ? 'Generate Motion Video · 1 Boob Coin'
+      : (isVideo ? 'Generate Video · 1 Boob Coin' : 'Generate Photo · 1 Boob Coin');
   }
 }
 
 async function handleStudioEnhance() {
   if (isWiroMotionTransferActive()) return;
+  if (isOutOfCoins()) return;
   const promptText = els.studioPrompt.value.trim();
   if (!promptText || !state.textAvailable || state.studio.enhancing) return;
 
@@ -2253,6 +2422,13 @@ async function handleStudioEnhance() {
   } catch (err) {
     if (err.status === 401) {
       openAuthModal('login', 'Sign in to enhance prompts.');
+    } else if (err.status === 402) {
+      if (err.data && typeof err.data.coins === 'number') {
+        applyUserCoins(err.data.coins);
+      }
+      refreshBalance();
+      els.studioPromptError.textContent = err.message || 'You need a Boob Coin balance to enhance prompts.';
+      els.studioPromptError.hidden = false;
     } else {
       els.studioPromptError.textContent = err.message || 'Could not enhance prompt.';
       els.studioPromptError.hidden = false;
@@ -2273,6 +2449,13 @@ async function handleStudioSubmit(event) {
 
   if (!state.user) {
     openAuthModal('login', 'Sign in to start generating — your reference photo and selected look will stay loaded.');
+    return;
+  }
+
+  if (isOutOfCoins()) {
+    els.studioFormError.textContent = 'You need 1 Boob Coin to generate.';
+    els.studioFormError.hidden = false;
+    syncStudioControls();
     return;
   }
 
@@ -2324,19 +2507,24 @@ async function handleStudioSubmit(event) {
 
   if (!valid) return;
 
+  let submittedModel = null;
+  if (isFlowPhotoSelected(tpl)) {
+    submittedModel = normalizeFlowPhotoModel(state.studio.flowPhotoModel);
+  } else if (state.studio.provider === 'wiro') {
+    const selectedWiroModel = resolveWiroModel(getWiroWorkflow(tpl));
+    if (selectedWiroModel) {
+      submittedModel = selectedWiroModel.id;
+    }
+  }
+
   const formData = new FormData();
   formData.append('templateId', tpl.id);
   if (promptText) {
     formData.append('prompt', promptText);
   }
   formData.append('provider', state.studio.provider);
-  if (isFlowPhotoSelected(tpl)) {
-    formData.append('model', normalizeFlowPhotoModel(state.studio.flowPhotoModel));
-  } else if (state.studio.provider === 'wiro') {
-    const selectedWiroModel = resolveWiroModel(getWiroWorkflow(tpl));
-    if (selectedWiroModel) {
-      formData.append('model', selectedWiroModel.id);
-    }
+  if (submittedModel) {
+    formData.append('model', submittedModel);
   }
   if (hasLocalPhoto) {
     formData.append('photo', state.refPhoto.file);
@@ -2347,6 +2535,8 @@ async function handleStudioSubmit(event) {
     formData.append('keepReference', 'true');
   }
 
+  const idempotencyKey = jobRequestKey(formData, hasLocalPhoto ? state.refPhoto.file : null);
+
   state.studio.submitting = true;
   syncStudioControls();
 
@@ -2354,7 +2544,14 @@ async function handleStudioSubmit(event) {
     const data = await apiRequest('/api/jobs', {
       method: 'POST',
       body: formData,
+      headers: {
+        'Idempotency-Key': idempotencyKey,
+      },
     });
+    clearPendingJobSubmit();
+    if (typeof data.coins === 'number') {
+      applyUserCoins(data.coins);
+    }
     const job = data.job;
     if (job && job.id) {
       const sourceFile = hasLocalPhoto
@@ -2369,17 +2566,29 @@ async function handleStudioSubmit(event) {
       renderHistoryView();
       renderStudioStage();
       ensurePolling();
-      showToast('Generation started. Tracking progress automatically.', 'success');
+      if (isJobFailed(job)) showToast(job.error || 'Generation failed.', 'error');
+      else if (isJobActive(job)) showToast('Generation started. Tracking progress automatically.', 'success');
+      else showToast('Generation complete.', 'success');
     } else {
       await loadJobs({ silent: true });
       showToast('Generation submitted.', 'success');
     }
   } catch (err) {
+    if (!isAmbiguousSubmitError(err)) {
+      clearPendingJobSubmit();
+    }
     if (err.status === 401) {
       discardSessionReferences();
       state.user = null;
       renderHeaderAuth();
       openAuthModal('login', 'Your session expired. Sign in to submit this generation.');
+    } else if (err.status === 402) {
+      if (err.data && typeof err.data.coins === 'number') {
+        applyUserCoins(err.data.coins);
+      }
+      refreshBalance();
+      els.studioFormError.textContent = err.message || 'You need 1 Boob Coin to generate.';
+      els.studioFormError.hidden = false;
     } else {
       els.studioFormError.textContent = err.message || 'Could not start generation.';
       els.studioFormError.hidden = false;
@@ -2464,10 +2673,20 @@ async function handleAuthSubmit(event) {
   const endpoint = state.authModal.mode === 'register' ? '/api/register' : '/api/login';
 
   try {
-    await apiRequest(endpoint, {
+    const authData = await apiRequest(endpoint, {
       method: 'POST',
       json: { email, password },
     });
+
+    clearPendingJobSubmit();
+    if (authData?.user) {
+      if (state.user?.email && state.user.email !== authData.user.email) {
+        discardSessionReferences();
+      }
+      state.user = { ...authData.user, coins: normalizeCoins(authData.user.coins) ?? 0 };
+      renderHeaderAuth();
+    }
+    broadcastSync({ type: 'auth-changed' });
 
     const pending = state.authModal.pendingAction;
     state.authModal.pendingAction = null;
@@ -2506,6 +2725,7 @@ async function handleLogout() {
   }
   discardSessionReferences();
   stopPolling();
+  broadcastSync({ type: 'auth-changed' });
   renderHeaderAuth();
   renderNavCounts();
   renderHistoryView();
@@ -2548,21 +2768,25 @@ function syncPresetModalKind() {
 
 function syncPresetModalEnhanceState() {
   const hasPrompt = els.presetPrompt.value.trim().length > 0;
+  const outOfCoins = isOutOfCoins();
   els.presetUndoEnhanceBtn.hidden = state.presetModal.previousPrompt === null;
-  els.presetEnhanceBtn.disabled = !state.textAvailable || !hasPrompt || state.presetModal.enhancing;
+  els.presetEnhanceBtn.disabled = !state.textAvailable || outOfCoins || !hasPrompt || state.presetModal.enhancing;
   els.presetEnhanceBtn.innerHTML = state.presetModal.enhancing
     ? '<span class="spinner spinner-sm" aria-hidden="true"></span><span>Enhancing…</span>'
     : `<svg viewBox="0 0 20 20" width="14" height="14" fill="none" aria-hidden="true"><path d="M10 2.5L11.7 7.3L16.5 9L11.7 10.7L10 15.5L8.3 10.7L3.5 9L8.3 7.3L10 2.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg><span>Enhance</span>`;
 
   els.presetEnhanceHint.textContent = (!state.textAvailable && state.meLoaded)
     ? 'Prompt enhancement is unavailable right now. Saved presets appear in Lookbook and My Presets.'
-    : 'Saved presets appear in both Lookbook and My Presets.';
+    : outOfCoins
+      ? 'Prompt enhancement requires at least 1 Boob Coin (not charged separately). Saved presets appear in Lookbook and My Presets.'
+      : 'Saved presets appear in both Lookbook and My Presets.';
 
   els.presetSubmitBtn.disabled = state.presetModal.submitting;
   els.presetSubmitBtn.textContent = state.presetModal.submitting ? 'Saving…' : 'Save Preset';
 }
 
 async function handlePresetEnhance() {
+  if (isOutOfCoins()) return;
   const promptText = els.presetPrompt.value.trim();
   if (!promptText || !state.textAvailable || state.presetModal.enhancing) return;
 
@@ -2581,7 +2805,15 @@ async function handlePresetEnhance() {
       showToast('Preset prompt enhanced.', 'success');
     }
   } catch (err) {
-    els.presetError.textContent = err.message || 'Could not enhance prompt.';
+    if (err.status === 402) {
+      if (err.data && typeof err.data.coins === 'number') {
+        applyUserCoins(err.data.coins);
+      }
+      refreshBalance();
+      els.presetError.textContent = err.message || 'You need a Boob Coin balance to enhance prompts.';
+    } else {
+      els.presetError.textContent = err.message || 'Could not enhance prompt.';
+    }
     els.presetError.hidden = false;
   } finally {
     state.presetModal.enhancing = false;
@@ -3255,6 +3487,34 @@ function bindEvents() {
 
   els.studioForm.addEventListener('submit', handleStudioSubmit);
 
+  if (els.studioRefreshBalanceBtn) {
+    els.studioRefreshBalanceBtn.addEventListener('click', async () => {
+      if (els.studioRefreshBalanceBtn.disabled) return;
+      els.studioRefreshBalanceBtn.disabled = true;
+      els.studioRefreshBalanceBtn.textContent = 'Refreshing…';
+      try {
+        await refreshBalance({ notify: true });
+      } finally {
+        els.studioRefreshBalanceBtn.disabled = false;
+        els.studioRefreshBalanceBtn.textContent = 'Refresh balance';
+      }
+    });
+  }
+
+  if (els.studioZeroCreationsBtn) {
+    els.studioZeroCreationsBtn.addEventListener('click', () => {
+      closeModal('studio-modal');
+      switchView('history');
+    });
+  }
+
+  if (els.studioZeroBrowseBtn) {
+    els.studioZeroBrowseBtn.addEventListener('click', () => {
+      closeModal('studio-modal');
+      switchView('gallery');
+    });
+  }
+
   // Auth modal events
   els.authTabs.forEach((tab) => {
     tab.addEventListener('click', () => {
@@ -3437,12 +3697,33 @@ function bindEvents() {
     }
   });
 
-  // Resume polling immediately when tab becomes visible again
+  // Refresh balance & resume polling when tab becomes visible again
   document.addEventListener('visibilitychange', () => {
-    if (!document.hidden && state.user && state.jobs.some(isJobActive)) {
-      pollActiveJobs();
+    if (!document.hidden && state.user) {
+      refreshBalance();
+      if (state.jobs.some(isJobActive)) {
+        pollActiveJobs();
+      }
     }
   });
+
+  if (syncChannel) {
+    syncChannel.onmessage = (event) => {
+      const msg = event?.data;
+      if (!msg || typeof msg !== 'object') return;
+      if (msg.type === 'coins' && state.user && state.user.email === msg.email) {
+        applyUserCoins(msg.coins, { broadcast: false });
+      } else if (msg.type === 'auth-changed') {
+        const prevEmail = state.user?.email || null;
+        loadMe({ silent: true }).then(() => {
+          if ((state.user?.email || null) !== prevEmail) {
+            loadTemplates();
+            loadJobs({ silent: true });
+          }
+        });
+      }
+    };
+  }
 }
 
 /* ------------------------------- Bootstrap -------------------------------- */

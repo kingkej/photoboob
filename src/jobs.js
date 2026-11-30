@@ -1,4 +1,5 @@
-import { Problem, boundedBytes, now, requireThat, ordinaryPrompt, json, limit, screensContent, memberAllowance } from './common.js';
+import { balanceSql, balanceFor, insufficientCoins } from './coins.js';
+import { Problem, boundedBytes, now, requireThat, ordinaryPrompt, json, limit, screensContent, withinDailyAllowance, allowanceReached } from './common.js';
 import { inputMax, outputMax, mediaType, screen, wiroSubmit, wiroResult } from './providers.js';
 import { selectWiroModel } from './wiro-models.js';
 
@@ -16,8 +17,10 @@ export async function available(env) {
   return {wiro:Boolean(env.WIRO_API_KEY && ready), flow:Boolean(flow && ready)};
 }
 async function fail(env,id,error,recoverable=false,stage=null,staleBefore=null) {
-  const row = await env.DB.prepare("UPDATE jobs SET status='failed',error=?,recoverable=?,failureStage=?,updated=? WHERE id=? AND status NOT IN ('completed','failed') AND (? IS NULL OR (updated<? AND nextPoll<=?)) RETURNING keepReference")
-    .bind(error,Number(recoverable),stage,now(),id,staleBefore,staleBefore,now()).first();
+  // Recovery or a late runner delivery can still complete the original paid job.
+  const keepCharge = recoverable || stage === 'result_timeout';
+  const row = await env.DB.prepare("UPDATE jobs SET status='failed',coinCharge=CASE WHEN ? THEN coinCharge ELSE 0 END,error=?,recoverable=?,failureStage=?,updated=? WHERE id=? AND status NOT IN ('completed','failed') AND (? IS NULL OR (updated<? AND nextPoll<=?)) RETURNING keepReference")
+    .bind(Number(keepCharge),error,Number(recoverable),stage,now(),id,staleBefore,staleBefore,now()).first();
   if (row && !row.keepReference) await env.MEDIA.delete('input/' + id);
   if (row && !recoverable && stage !== 'result_timeout') await env.MEDIA.delete('pending/' + id);
 }
@@ -33,8 +36,20 @@ async function referenceBytes(data,env,user) {
   requireThat(file instanceof Blob && file.size > 0 && file.size <= inputMax,400,'Choose a JPEG or PNG up to 5 MiB.');
   return new Uint8Array(await file.arrayBuffer());
 }
+async function creationResponse(env,userId,job,status) {
+  return json({job:jobView(job),coins:await balanceFor(env,userId)},status);
+}
+
 export async function createJob(req,env,user,findTemplate) {
   requireThat(req.headers.get('Content-Type')?.toLowerCase().startsWith('multipart/form-data;'),415,'Upload a reference photo.');
+  const requestKey = req.headers.get('Idempotency-Key')?.toLowerCase() ?? null;
+  const previousSubmission = () => env.DB.prepare('SELECT * FROM jobs WHERE userId=? AND requestKey=?').bind(user.id,requestKey).first();
+  if (requestKey !== null) {
+    requireThat(/^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$/i.test(requestKey),400,'Invalid generation request ID.');
+    const previous = await previousSubmission();
+    if (previous) return creationResponse(env,user.id,previous,200);
+  }
+  requireThat(user.coins > 0,402,insufficientCoins);
   const bytes = await boundedBytes(req.body,inputMax + 16384);
   let data;
   try { data = await new Response(bytes,{headers:{'Content-Type':req.headers.get('Content-Type')}}).formData(); }
@@ -61,25 +76,50 @@ export async function createJob(req,env,user,findTemplate) {
   requireThat(['image/png','image/jpeg'].includes(type),415,'Choose a JPEG or PNG photo.');
   const direction = data.get('prompt');
   const prompt = ordinaryPrompt(typeof direction === 'string' && direction.trim() ? direction : template.prompt, env);
-  await memberAllowance(env,user,'generation',3,50);
-  await screen(env,prompt,photo,type);
   const id = crypto.randomUUID(), createdAt = new Date().toISOString();
   const job = {id,title:template.title,kind:template.kind,provider,model,status:'submitting',createdAt,error:null,templateId:template.id,direction:prompt,keepReference:0,
     prompt:(screensContent(env) ? 'Family-friendly portrait studio. ' : '') + identityPrefix + prompt};
-  await env.DB.prepare('INSERT INTO jobs(id,userId,title,kind,prompt,provider,model,status,createdAt,updated,inputType,templateId,direction) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)')
-    .bind(id,user.id,job.title,job.kind,job.prompt,provider,model,job.status,createdAt,now(),type,template.id,prompt).run();
+  // A single D1 write checks the balance and reserves this job's coin. A concurrent
+  // submission cannot spend the same last coin or claim the same request key.
+  const day = Math.floor(now()/86400);
+  const admin = user.role === 'admin';
+  const reserve = env.DB.prepare(`INSERT INTO jobs(id,userId,title,kind,prompt,provider,model,status,createdAt,updated,inputType,templateId,direction,coinCharge,requestKey)
+    SELECT ?,u.id,?,?,'',?,?,?,?,?,?,?,'',1,? FROM users u WHERE u.id=? AND ${balanceSql}>0
+      AND (? OR (${withinDailyAllowance}))
+    ON CONFLICT(userId,requestKey) WHERE requestKey IS NOT NULL DO NOTHING RETURNING id`)
+    .bind(id,job.title,job.kind,provider,model,job.status,createdAt,now(),type,template.id,requestKey,user.id,
+      Number(admin),day,'generation',user.id,3,day,'generation',50);
+  // Count a member's attempt only when this submission created a new job.
+  const recordAttempt = env.DB.prepare(`INSERT INTO usage_events(day,action,userId)
+    SELECT ?,'generation',userId FROM jobs WHERE id=?`).bind(day,id);
+  const [reservation] = await env.DB.batch(admin ? [reserve] : [reserve,recordAttempt]);
+  if (!reservation.results.length) {
+    const previous = requestKey && await previousSubmission();
+    if (previous) return creationResponse(env,user.id,previous,200);
+    requireThat(await balanceFor(env,user.id) > 0,402,insufficientCoins);
+    throw new Problem(429,allowanceReached);
+  }
+  let stage = 'screening';
   try {
+    await screen(env,prompt,photo,type);
+    stage = 'submission';
+    // Only keep the user's direction in history after it passes input screening.
+    await env.DB.prepare('UPDATE jobs SET prompt=?,direction=? WHERE id=?').bind(job.prompt,prompt,id).run();
     let externalId = null;
     if (keepReference || provider === 'flow') await env.MEDIA.put('input/' + id, photo);
     if (provider === 'wiro') externalId = await wiroSubmit(env,job,new Blob([photo],{type}),template);
     job.status = provider === 'flow' ? 'queued' : 'processing';
-    await env.DB.prepare('UPDATE jobs SET externalId=?,status=?,updated=?,keepReference=? WHERE id=?').bind(externalId,job.status,now(),keepReference,id).run();
+    const accepted = await env.DB.prepare(`UPDATE jobs SET externalId=?,status=?,updated=?,keepReference=?
+      WHERE id=? AND status='submitting' RETURNING id`)
+      .bind(externalId,job.status,now(),keepReference,id).first();
+    requireThat(accepted,409,'The generation has expired.');
     job.keepReference = keepReference;
   } catch (error) {
-    await fail(env,id,'Submission failed before the studio received a task ID.',false,'submission');
+    const message = error instanceof Problem && stage !== 'submission' ? error.message : 'Submission failed before the studio received a task ID.';
+    await fail(env,id,message,false,stage);
     throw error;
   }
-  return json({job:jobView(job)},202);
+  return creationResponse(env,user.id,job,202);
 }
 async function complete(env,job,bytes) {
   const type = mediaType(bytes);
@@ -159,6 +199,12 @@ export async function maintain(env) {
       : job.status === 'queued' ? 'The Flow runner did not pick up the job before it expired.' : 'Generation timed out before a result arrived.';
     await fail(env,job.id,message,recoverable,stage,staleBefore);
   }
+  // A lost Flow runner may deliver its finished file after reconnecting. Once the
+  // 24-hour grace period expires, release the coin and close that upload path.
+  await env.DB.prepare(`UPDATE jobs SET coinCharge=0,failureStage='delivery_expired',updated=?,
+    error='The runner did not deliver the result. Your Boob Coin has been returned.'
+    WHERE id IN (SELECT id FROM jobs WHERE provider='flow' AND status='failed' AND failureStage='result_timeout'
+      AND recoverable=0 AND coinCharge=1 AND updated<? ORDER BY updated LIMIT 50)`).bind(now(),now()-86400).run();
   const pending = await env.DB.prepare("SELECT * FROM jobs WHERE status='processing' AND provider='wiro' AND nextPoll<=? ORDER BY nextPoll LIMIT 8").bind(now()).all();
   // Serial media checks bound peak memory. Leave unvisited jobs first in the next cron batch.
   const deadline = now() + 120;
@@ -167,6 +213,14 @@ export async function maintain(env) {
     await pollWiro(env,job);
   }
 }
+const flowFailureMessages = {
+  input:'Flow could not download the reference photo.',
+  generation:'Flow failed during generation.',
+  output:'Flow finished but the runner could not read the output file.',
+  output_size:'The generated output exceeds the 10 MiB limit.',
+  upload:'The runner could not deliver the generated output.'
+};
+
 export async function runner(req,env,path) {
   const expected = new TextEncoder().encode('Bearer ' + env.FLOW_RUNNER_TOKEN);
   const given = new TextEncoder().encode(req.headers.get('Authorization') || '');
@@ -193,6 +247,16 @@ export async function runner(req,env,path) {
   if (job.status === 'completed' && action === 'result' && req.method === 'POST') return json({ok:true});
   if (job.status === 'failed' && job.recoverable && job.failureStage === 'finalization' && action === 'result' && req.method === 'POST' &&
       await env.MEDIA.head('pending/' + id)) return json({ok:true});
+  const failureHeader = req.headers.get('X-Flow-Failure-Stage');
+  const runnerStage = Object.hasOwn(flowFailureMessages,failureHeader) ? failureHeader : 'generation';
+  const runnerError = flowFailureMessages[runnerStage];
+  if (action === 'failure' && req.method === 'POST' && job.status === 'failed' && job.failureStage === 'result_timeout') {
+    // A definitive failure closes the late-result window. Already staged media stays recoverable.
+    await env.DB.prepare(`UPDATE jobs SET coinCharge=0,failureStage=?,error=?,updated=?
+      WHERE id=? AND status='failed' AND failureStage='result_timeout' AND recoverable=0`)
+      .bind(runnerStage,runnerError,now(),id).run();
+    return json({ok:true});
+  }
   // A disconnected runner can deliver a finished file after the polling window expires.
   if (action === 'result' && req.method === 'POST' && job.status === 'failed' && job.failureStage === 'result_timeout') {
     job = await env.DB.prepare("UPDATE jobs SET status='processing',updated=?,failureStage=NULL,recoverable=0,error=NULL WHERE id=? AND status='failed' AND failureStage='result_timeout' RETURNING *")
@@ -206,17 +270,9 @@ export async function runner(req,env,path) {
   }
   requireThat(req.method === 'POST' && action !== 'input',405,'Unsupported method.');
   if (action === 'failure') {
-    const messages = {
-      input:'Flow could not download the reference photo.',
-      generation:'Flow failed during generation.',
-      output:'Flow finished but the runner could not read the output file.',
-      output_size:'The generated output exceeds the 10 MiB limit.',
-      upload:'The runner could not deliver the generated output.'
-    };
-    const stage = req.headers.get('X-Flow-Failure-Stage');
     const staged = Boolean(await env.MEDIA.head('pending/' + id));
     await fail(env,id,staged ? 'The output was received but could not be finalized. Recover it to try again.'
-      : Object.hasOwn(messages,stage) ? messages[stage] : 'Flow could not complete this generation.',staged,staged ? 'finalization' : Object.hasOwn(messages,stage) ? stage : 'generation');
+      : runnerError,staged,staged ? 'finalization' : runnerStage);
   }
   else {
     const lease = await env.DB.prepare("UPDATE jobs SET nextPoll=?,updated=? WHERE id=? AND status='processing' AND nextPoll<=? RETURNING nextPoll")
