@@ -202,7 +202,7 @@ export const EXACT_RU = Object.freeze({
   'Look': 'Образ',
   'Choose a look or preset': 'Выберите образ или пресет',
   'No looks available — create a preset': 'Нет доступных образов — создайте пресет',
-  '1. Reference Photo': '1. Фото-референс',
+  'Reference Photo': 'Фото-референс',
   'JPEG or PNG · up to 5 MiB': 'JPEG или PNG · до 5 МиБ',
   'Upload JPEG or PNG reference photo up to 5 MiB': 'Загрузите фото-референс JPEG или PNG до 5 МиБ',
   'Drop a portrait here, or': 'Перетащите портрет сюда или',
@@ -211,7 +211,6 @@ export const EXACT_RU = Object.freeze({
   'Selected reference portrait': 'Выбранное фото-референс',
   'Replace': 'Заменить',
   'Remove': 'Удалить',
-  '2. Prompt': '2. Промпт',
   'Reset template': 'Сбросить шаблон',
   'Undo enhance': 'Отменить улучшение',
   'Enhance': 'Улучшить',
@@ -221,7 +220,7 @@ export const EXACT_RU = Object.freeze({
   'Describe lighting, wardrobe, framing, and mood…': 'Опишите свет, образ, ракурс и настроение…',
   'Save as preset': 'Сохранить как пресет',
   'Prompt enhancement is currently unavailable.': 'Улучшение промпта сейчас недоступно.',
-  '3. Engine': '3. Движок',
+  'Engine': 'Движок',
   'Generation engine': 'Движок генерации',
   'Checking…': 'Проверка…',
   'Available': 'Доступен',
@@ -279,10 +278,6 @@ export const EXACT_RU = Object.freeze({
   'Expand': 'Развернуть',
   'Show style preview': 'Показать превью стиля',
   'View in Creations': 'Открыть в «Работах»',
-  'Your portrait is rendering. You can keep browsing or wait right here.':
-    'Портрет создаётся. Вы можете продолжать просмотр или дождаться здесь.',
-  'Your video is rendering. You can keep browsing or wait right here.':
-    'Видео создаётся. Вы можете продолжать просмотр или дождаться здесь.',
   'Pick a curated style or create a personal preset to begin.':
     'Выберите готовый образ или создайте свой пресет, чтобы начать.',
   'Please adjust your prompt or try again.': 'Измените промпт или попробуйте ещё раз.',
@@ -427,8 +422,6 @@ export const EXACT_RU = Object.freeze({
   'Results': 'Результаты',
   'Single': 'Один',
   'Keep reference photo for future variations': 'Сохранить фото-референс для будущих вариантов',
-  'Opt in to reuse this original photo when making variations later.':
-    'Разрешить повторно использовать это фото при создании вариантов.',
   'Saved reference photo': 'Сохранённое фото-референс',
   'Reusing original photo from previous creation': 'Используется оригинал из предыдущей работы',
   'Upload a reference photo to create a variation. Your look, model, and prompt are kept below.':

@@ -1480,6 +1480,7 @@ button {
 }
 
 .studio-visual-col {
+  min-width: 0;
   padding: 20px;
   background: var(--bg);
   border-right: 1px solid var(--border);
@@ -1533,39 +1534,6 @@ button {
   gap: 6px;
 }
 
-.studio-style-bar {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 12px 14px;
-  border-radius: var(--radius-sm);
-  background: var(--surface);
-  border: 1px solid var(--border);
-}
-
-.studio-style-info {
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-}
-
-.studio-style-cat {
-  font-size: 0.72rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--ink-muted);
-}
-
-.studio-style-name {
-  font-size: 0.92rem;
-  font-weight: 600;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
 .studio-style-picker {
   display: flex;
   align-items: center;
@@ -1612,6 +1580,7 @@ button {
 }
 
 .studio-form-col {
+  min-width: 0;
   padding: 20px 24px 24px;
   display: flex;
   flex-direction: column;
@@ -1787,12 +1756,6 @@ button {
   text-underline-offset: 3px;
 }
 
-.dropzone-sub {
-  margin: 0;
-  font-size: 0.78rem;
-  color: var(--ink-muted);
-}
-
 .dropzone-preview {
   display: flex;
   align-items: center;
@@ -1846,24 +1809,11 @@ button {
   cursor: pointer;
 }
 
-.checkbox-copy {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  min-width: 0;
-}
-
 .checkbox-title {
   font-size: 0.83rem;
   font-weight: 500;
   color: var(--ink);
   line-height: 1.3;
-}
-
-.checkbox-hint {
-  font-size: 0.76rem;
-  color: var(--ink-muted);
-  line-height: 1.35;
 }
 
 .dropzone-preview-meta {
@@ -2613,9 +2563,11 @@ button {
   .entry-tiles {
     gap: 12px;
   }
+}
 
+@media (max-width: 900px), (max-width: 980px) and (max-height: 500px) and (pointer: coarse) {
   .studio-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .studio-visual-col {
@@ -2624,7 +2576,67 @@ button {
   }
 
   .studio-stage {
-    max-height: 360px;
+    height: min(48dvh, 360px);
+    aspect-ratio: auto;
+  }
+
+  .studio-stage > img,
+  .studio-stage > video {
+    object-fit: contain;
+    object-position: center;
+  }
+
+  .studio-stage:has(.style-plate),
+  .studio-stage:has(.job-state-panel),
+  .studio-stage:has(.studio-result-overlay) {
+    height: auto;
+    max-height: none;
+  }
+
+  .studio-stage > .style-plate {
+    position: relative;
+    min-height: 144px;
+    padding: 24px;
+    overflow-wrap: anywhere;
+  }
+
+  .studio-stage > .job-state-panel {
+    height: auto;
+    min-height: 144px;
+    overflow-wrap: anywhere;
+  }
+
+  .studio-stage:has(.studio-result-overlay) > :is(img, video) {
+    height: auto;
+    max-height: 48dvh;
+  }
+
+  .studio-result-overlay {
+    position: static;
+    flex-wrap: wrap;
+    border-radius: 0;
+    background: var(--surface);
+    color: var(--ink);
+  }
+
+  .studio-result-overlay-actions,
+  .studio-style-actions,
+  .modal-studio .prompt-tools,
+  .dropzone-preview-actions {
+    flex-wrap: wrap;
+  }
+
+  .studio-style-actions .btn,
+  .studio-result-overlay-actions .btn,
+  .studio-style-picker .select-input {
+    min-height: 44px;
+  }
+
+  .studio-submit-bar > .btn {
+    min-height: 48px;
+    height: auto;
+    padding-block: 10px;
+    white-space: normal;
   }
 }
 
@@ -2711,6 +2723,24 @@ button {
   .modal-dialog {
     max-height: 92dvh;
     border-radius: 20px 20px 0 0;
+  }
+
+  .modal-studio .modal-header {
+    padding: 10px 16px;
+  }
+
+  .modal-studio .icon-btn {
+    flex: 0 0 44px;
+    height: 44px;
+  }
+
+  .studio-visual-col,
+  .studio-form-col {
+    padding: 16px;
+  }
+
+  .studio-form-col {
+    padding-bottom: calc(16px + env(safe-area-inset-bottom));
   }
 
   .modal-body {

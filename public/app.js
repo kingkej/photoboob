@@ -256,12 +256,9 @@ const els = {
   studioModalTitle: $('studio-modal-title'),
   studioKindBadge: $('studio-kind-badge'),
   studioStage: $('studio-stage'),
-  studioStyleCategory: $('studio-style-category'),
-  studioStyleName: $('studio-style-name'),
   studioFavoriteBtn: $('studio-favorite-btn'),
   studioFavoriteLabel: $('studio-favorite-label'),
   studioNewPresetBtn: $('studio-new-preset-btn'),
-  studioStylePicker: $('studio-style-picker'),
   studioTemplateSelect: $('studio-template-select'),
   studioForm: $('studio-form'),
   studioDropzone: $('studio-dropzone'),
@@ -965,6 +962,9 @@ async function pollActiveJobs() {
       renderNavCounts();
       renderHistoryView();
       renderStudioStage();
+      if (isModalOpen('studio-modal') && els.studioStage.getBoundingClientRect().bottom <= 0) {
+        els.studioStage.scrollIntoView({block:'start', behavior:'instant'});
+      }
       ensurePolling();
     }
     if (anyBecameTerminal && state.user) {
@@ -2118,8 +2118,6 @@ function renderStudioStage() {
       <div class="job-state-panel is-processing">
         <div class="spinner" aria-hidden="true"></div>
         <strong>${escapeHtml(statusLabel(activeJob.status))}…</strong>
-        <div class="progress-bar" aria-hidden="true"><div class="progress-bar-fill"></div></div>
-        <p class="job-error-msg">Your ${video ? 'video' : 'portrait'} is rendering. You can keep browsing or wait right here.</p>
         ${errorText ? `<p class="job-error-note">${escapeHtml(errorText)}</p>` : ''}
         ${recoverable ? '<span class="badge badge-recoverable">Recoverable</span>' : ''}
         <div class="empty-state-actions">
@@ -2175,9 +2173,7 @@ function syncStudioControls() {
 
   els.studioKindBadge.textContent = motionRef ? 'Video · Motion Ref' : (isVideo ? 'Video' : 'Photo');
   els.studioModalTitle.textContent = tpl ? tpl.title : 'Studio Composer';
-  els.studioStyleCategory.textContent = tpl ? (tpl.category || (tpl.custom ? 'My presets' : 'Lookbook Style')) : 'Studio';
-  for (const el of [els.studioModalTitle,els.studioStyleName]) el.toggleAttribute('data-no-translate', Boolean(tpl?.custom));
-  els.studioStyleName.textContent = tpl ? tpl.title : 'Choose a look';
+  els.studioModalTitle.toggleAttribute('data-no-translate', Boolean(tpl?.custom));
 
   if (els.studioFavoriteBtn) {
     const showFav = Boolean(tpl && !tpl.custom);
@@ -2565,6 +2561,9 @@ async function handleStudioSubmit(event) {
       renderNavCounts();
       renderHistoryView();
       renderStudioStage();
+      if (isModalOpen('studio-modal') && els.studioStage.getBoundingClientRect().bottom <= 0) {
+        els.studioStage.scrollIntoView({block:'start', behavior:'instant'});
+      }
       ensurePolling();
       if (isJobFailed(job)) showToast(job.error || 'Generation failed.', 'error');
       else if (isJobActive(job)) showToast('Generation started. Tracking progress automatically.', 'success');
@@ -3382,6 +3381,7 @@ function bindEvents() {
   });
 
   els.studioDropzone.addEventListener('keydown', (event) => {
+    if (event.target !== event.currentTarget) return;
     if (event.key === 'Enter' || event.key === ' ') {
       event.preventDefault();
       els.studioPhotoInput.click();
