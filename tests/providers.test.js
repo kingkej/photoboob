@@ -8,7 +8,7 @@ test('motion templates submit a driving clip and generic videos submit a directi
     calls.push({url,form:init.body});
     return Response.json({taskid:42});
   });
-  const job = {kind:'video',prompt:'Slow camera pan'};
+  const job = {kind:'video',model:'pixverse/image-to-video-v6',prompt:'Slow camera pan'};
   const photo = new Blob(['fixture'],{type:'image/png'});
   const motionUrl = 'https://static.albomika.pro/dance/references/example.mp4';
   const env = {WIRO_API_KEY:'fixture'};
@@ -16,12 +16,20 @@ test('motion templates submit a driving clip and generic videos submit a directi
   assert.equal(calls[0].url,'https://api.wiro.ai/v1/Run/pixverse/image-to-video-v6');
   assert.equal(calls[0].form.get('quality'),'540p');
   assert.equal(calls[0].form.get('prompt'),job.prompt);
+  assert.equal(calls[0].form.get('audioSwitch'),'false');
+  job.model = 'wan-ai/wan2-2-animate-animation';
   await wiroSubmit(env,job,photo,{motionUrl});
   assert.equal(calls[1].url,'https://api.wiro.ai/v1/Run/wan-ai/wan2-2-animate-animation');
-  assert.equal(calls[1].form.get('inputVideoUrl'),motionUrl);
+  assert.equal(calls[1].form.get('inputVideo'),motionUrl);
   assert.equal(calls[1].form.get('prompt'),null);
+  assert.equal(calls[1].form.get('resolution'),'480p');
   await assert.rejects(wiroSubmit(env,job,photo,{motionUrl:'https://untrusted.example/video'}),/Invalid motion/);
   assert.equal(calls.length,2);
+  job.model = 'pixverse/image-to-video-v5';
+  await wiroSubmit(env,job,photo,{});
+  assert.equal(calls[2].url,'https://api.wiro.ai/v1/Run/pixverse/image-to-video-v5');
+  assert.equal(calls[2].form.get('duration'),'5');
+  assert.equal(calls[2].form.get('audioSwitch'),null);
 });
 
 test('provider policy refusal is terminal while a connection problem is retryable',async t => {

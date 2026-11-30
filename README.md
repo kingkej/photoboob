@@ -1,6 +1,6 @@
-# Portrait Studio
+# Photoboob
 
-An English-language, SFW portrait and motion studio inspired by Personica. A static browser client and a Cloudflare Worker share one origin. D1 holds accounts, hashed sessions, presets and job history. A private R2 bucket holds completed media and temporary Flow references. Payment processing is out of scope.
+An English and Russian SFW portrait and motion studio inspired by Personica. A static browser client and a Cloudflare Worker share one origin. D1 holds accounts, hashed sessions, presets and job history. A private R2 bucket holds completed media and reference photos explicitly saved for variations, temporary Flow inputs and pending outputs. Payment processing is out of scope.
 
 ## Run locally
 
@@ -25,6 +25,14 @@ FLOW_RUNNER_TOKEN=
 For local development, set `STUDIO_CONTENT_SCREENING=off` in `.dev.vars` and restart Wrangler to skip the studio’s prompt, reference-photo and result screening. With this setting OpenRouter is used only for Enhance. Generation providers apply their own policies. The deployed default enables screening.
 
 Use a Wiro **simple API key** with access to the desired models below. The OpenRouter key is required for both generation paths because moderation checks the prompt and reference before submission, and the resulting media before display. The prompt helper also uses OpenRouter. Uploads accept JPEG or PNG up to 5 MiB. Results up to 10 MiB are stored privately. Results require the owner's session. Request only edits you have permission to make. Provider requests transmit the supplied media off-device.
+
+## Using the studio
+
+Use the language selector to switch between English and Russian. Star built-in looks to collect them in Favorites. Your account also has a separate library of custom presets.
+
+In Creations, **Make variation** restores the look, direction and engine settings. The reference stays available during the current browser session. Select the save-reference option before generating to reuse it in a future session. Saved references are private to the account. Select two finished photos to inspect them side by side at the same zoom level.
+
+A Wiro dance estimate uses the measured duration of the selected driving clip at the listed 480p rate. Recovery checks an existing Wiro task or finishes processing an already uploaded Flow result. The connector keeps finished files in a private local outbox until delivery succeeds or the Worker definitively rejects the file. Set `FLOW_OUTBOX_DIR` to override its location. An explicitly requested variation starts a new generation.
 
 ## Generation defaults
 

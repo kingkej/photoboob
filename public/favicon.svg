@@ -1,6 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" fill="none">
-  <rect width="32" height="32" rx="8" fill="#161513"/>
-  <circle cx="16" cy="16" r="8.5" stroke="#F6F4EF" stroke-width="1.75"/>
-  <circle cx="16" cy="16" r="3.25" fill="#C69563"/>
-  <path d="M16 7.5V11.2M23.36 11.75L20.15 13.6M23.36 20.25L20.15 18.4M16 24.5V20.8M8.64 20.25L11.85 18.4M8.64 11.75L11.85 13.6" stroke="#F6F4EF" stroke-width="1.35" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <clipPath id="tile"><rect width="64" height="64" rx="12"/></clipPath>
+  </defs>
+  <g clip-path="url(#tile)">
+    <rect width="64" height="64" fill="#E6BD79"/>
+    <!-- A pineapple sits for its studio portrait. -->
+    <path fill="#254435" d="M20 23C20 18 16 12 12 9c7 1 12 4 16 9C25 11 26 6 28 2c4 5 6 10 6 16 3-7 8-12 15-15-2 7-6 13-11 18 5-3 10-4 15-3-5 3-9 6-12 11z"/>
+    <path fill="#202421" d="M17 28c1-8 9-11 18-10 10 1 15 6 14 14l-2 7c-2 8-8 12-16 11-10-1-17-9-15-18z"/>
+    <path fill="#F1AE32" d="M19 28c1-6 8-9 16-8 9 1 13 6 12 12l-2 7c-2 7-7 10-14 9-9-1-15-8-13-16z"/>
+    <path d="m23 27 3 3 4-2m3 8 3 3 4-2" fill="none" stroke="#925523" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/>
+    <path fill="#172523" d="m-4 66 6-10c3-5 11-8 21-12l8 4 9-4c11 4 18 7 22 13l5 9z"/>
+    <path fill="#FFF6DC" d="m23 44 8 5 9-5-8 20z"/>
+    <path fill="#39433A" d="m20 46 9 17-12-9 4-2-5-3zm23 0 5 3-5 3 3 2-12 9z"/>
+  </g>
 </svg>

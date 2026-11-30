@@ -1,0 +1,10 @@
+ALTER TABLE jobs ADD COLUMN templateId TEXT;
+ALTER TABLE jobs ADD COLUMN direction TEXT;
+ALTER TABLE jobs ADD COLUMN keepReference INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE jobs ADD COLUMN recoverable INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE jobs ADD COLUMN failureStage TEXT;
+CREATE TABLE favorites (
+  userId TEXT NOT NULL REFERENCES users(id),
+  templateId TEXT NOT NULL,
+  PRIMARY KEY (userId, templateId)
+);

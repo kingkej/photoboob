@@ -769,7 +769,8 @@
     "kind": "video",
     "image": "https://static.albomika.pro/dance/previews/aiduaem.jpg",
     "custom": false,
-    "motionUrl": "https://static.albomika.pro/dance/references/aiduaem.mp4"
+    "motionUrl": "https://static.albomika.pro/dance/references/aiduaem.mp4",
+    "durationSeconds": 11.006009
   },
   {
     "id": "dance-iambad",
@@ -779,7 +780,8 @@
     "kind": "video",
     "image": "https://static.albomika.pro/dance/previews/iambad3.jpg",
     "custom": false,
-    "motionUrl": "https://static.albomika.pro/dance/references/iambad.mp4"
+    "motionUrl": "https://static.albomika.pro/dance/references/iambad.mp4",
+    "durationSeconds": 10.008005
   },
   {
     "id": "dance-baby",
@@ -789,7 +791,8 @@
     "kind": "video",
     "image": "https://static.albomika.pro/dance/previews/baby.jpg",
     "custom": false,
-    "motionUrl": "https://static.albomika.pro/dance/references/baby.mp4"
+    "motionUrl": "https://static.albomika.pro/dance/references/baby.mp4",
+    "durationSeconds": 9.009002
   },
   {
     "id": "dance-beatit",
@@ -799,7 +802,8 @@
     "kind": "video",
     "image": "https://static.albomika.pro/dance/previews/beatit.jpg",
     "custom": false,
-    "motionUrl": "https://static.albomika.pro/dance/references/beatit.mp4"
+    "motionUrl": "https://static.albomika.pro/dance/references/beatit.mp4",
+    "durationSeconds": 12.003991
   },
   {
     "id": "dance-krasavitsa",
@@ -809,7 +813,8 @@
     "kind": "video",
     "image": "https://static.albomika.pro/dance/previews/krasavitsa.jpg",
     "custom": false,
-    "motionUrl": "https://static.albomika.pro/dance/references/krasavitsa.mp4"
+    "motionUrl": "https://static.albomika.pro/dance/references/krasavitsa.mp4",
+    "durationSeconds": 11.006009
   },
   {
     "id": "dance-gosti",
@@ -819,7 +824,8 @@
     "kind": "video",
     "image": "https://static.albomika.pro/dance/previews/gosti.jpg",
     "custom": false,
-    "motionUrl": "https://static.albomika.pro/dance/references/gosti.mp4"
+    "motionUrl": "https://static.albomika.pro/dance/references/gosti.mp4",
+    "durationSeconds": 10.008005
   },
   {
     "id": "dance-derzhi",
@@ -829,7 +835,8 @@
     "kind": "video",
     "image": "https://static.albomika.pro/dance/previews/derzhi.jpg",
     "custom": false,
-    "motionUrl": "https://static.albomika.pro/dance/references/derzhi.mp4"
+    "motionUrl": "https://static.albomika.pro/dance/references/derzhi.mp4",
+    "durationSeconds": 10.008005
   },
   {
     "id": "dance-jerseyclub",
@@ -839,7 +846,8 @@
     "kind": "video",
     "image": "https://static.albomika.pro/dance/previews/jerseyclub.jpg",
     "custom": false,
-    "motionUrl": "https://static.albomika.pro/dance/references/jerseyclub.mp4"
+    "motionUrl": "https://static.albomika.pro/dance/references/jerseyclub.mp4",
+    "durationSeconds": 10.008005
   },
   {
     "id": "dance-dontstopmusic",
@@ -849,7 +857,8 @@
     "kind": "video",
     "image": "https://static.albomika.pro/dance/previews/dontstopmusic2.jpg",
     "custom": false,
-    "motionUrl": "https://static.albomika.pro/dance/references/dontstopmusic.mp4"
+    "motionUrl": "https://static.albomika.pro/dance/references/dontstopmusic.mp4",
+    "durationSeconds": 12.003991
   },
   {
     "id": "dance-draka",
@@ -859,7 +868,8 @@
     "kind": "video",
     "image": "https://static.albomika.pro/dance/previews/draka.jpg",
     "custom": false,
-    "motionUrl": "https://static.albomika.pro/dance/references/draka.mp4"
+    "motionUrl": "https://static.albomika.pro/dance/references/draka.mp4",
+    "durationSeconds": 8.010998
   },
   {
     "id": "dance-dracula",
@@ -869,7 +879,8 @@
     "kind": "video",
     "image": "https://static.albomika.pro/dance/previews/dracula2.jpg",
     "custom": false,
-    "motionUrl": "https://static.albomika.pro/dance/references/dracula.mp4"
+    "motionUrl": "https://static.albomika.pro/dance/references/dracula.mp4",
+    "durationSeconds": 11.006009
   },
   {
     "id": "dance-dancenow",
@@ -879,7 +890,8 @@
     "kind": "video",
     "image": "https://static.albomika.pro/dance/previews/dancenow2.jpg",
     "custom": false,
-    "motionUrl": "https://static.albomika.pro/dance/references/dancenow.mp4"
+    "motionUrl": "https://static.albomika.pro/dance/references/dancenow.mp4",
+    "durationSeconds": 11.006009
   },
   {
     "id": "dance-zazhigatelny",
@@ -889,7 +901,8 @@
     "kind": "video",
     "image": "https://static.albomika.pro/dance/previews/zazhigatelny2.jpg",
     "custom": false,
-    "motionUrl": "https://static.albomika.pro/dance/references/zazhigatelny.mp4"
+    "motionUrl": "https://static.albomika.pro/dance/references/zazhigatelny.mp4",
+    "durationSeconds": 7.755011
   },
   {
     "id": "dance-indian",
@@ -899,7 +912,8 @@
     "kind": "video",
     "image": "https://static.albomika.pro/dance/previews/indian.jpg",
     "custom": false,
-    "motionUrl": "https://static.albomika.pro/dance/references/indian.mp4"
+    "motionUrl": "https://static.albomika.pro/dance/references/indian.mp4",
+    "durationSeconds": 11.006009
   },
   {
     "id": "dance-itsme",
@@ -909,7 +923,8 @@
     "kind": "video",
     "image": "https://static.albomika.pro/dance/previews/itsme.jpg",
     "custom": false,
-    "motionUrl": "https://static.albomika.pro/dance/references/itsme.mp4"
+    "motionUrl": "https://static.albomika.pro/dance/references/itsme.mp4",
+    "durationSeconds": 12.003991
   },
   {
     "id": "dance-leftright",
@@ -919,7 +934,8 @@
     "kind": "video",
     "image": "https://static.albomika.pro/dance/previews/leftright.jpg",
     "custom": false,
-    "motionUrl": "https://static.albomika.pro/dance/references/leftright.mp4"
+    "motionUrl": "https://static.albomika.pro/dance/references/leftright.mp4",
+    "durationSeconds": 11.006009
   },
   {
     "id": "dance-smackyo",
@@ -929,7 +945,8 @@
     "kind": "video",
     "image": "https://static.albomika.pro/dance/previews/smackyo.jpg",
     "custom": false,
-    "motionUrl": "https://static.albomika.pro/dance/references/smackyo.mp4"
+    "motionUrl": "https://static.albomika.pro/dance/references/smackyo.mp4",
+    "durationSeconds": 11.006009
   },
   {
     "id": "dance-mine",
@@ -939,7 +956,8 @@
     "kind": "video",
     "image": "https://static.albomika.pro/dance/previews/mine2.jpg",
     "custom": false,
-    "motionUrl": "https://static.albomika.pro/dance/references/mine.mp4"
+    "motionUrl": "https://static.albomika.pro/dance/references/mine.mp4",
+    "durationSeconds": 12.003991
   },
   {
     "id": "dance-marlboro",
@@ -949,7 +967,8 @@
     "kind": "video",
     "image": "https://static.albomika.pro/dance/previews/marlboro.jpg",
     "custom": false,
-    "motionUrl": "https://static.albomika.pro/dance/references/marlboro.mp4"
+    "motionUrl": "https://static.albomika.pro/dance/references/marlboro.mp4",
+    "durationSeconds": 11.006009
   },
   {
     "id": "dance-matushka",
@@ -959,7 +978,8 @@
     "kind": "video",
     "image": "https://static.albomika.pro/dance/previews/matushka.jpg",
     "custom": false,
-    "motionUrl": "https://static.albomika.pro/dance/references/matushka.mp4"
+    "motionUrl": "https://static.albomika.pro/dance/references/matushka.mp4",
+    "durationSeconds": 10.008005
   },
   {
     "id": "dance-migente",
@@ -969,7 +989,8 @@
     "kind": "video",
     "image": "https://static.albomika.pro/dance/previews/migente.jpg",
     "custom": false,
-    "motionUrl": "https://static.albomika.pro/dance/references/migente.mp4"
+    "motionUrl": "https://static.albomika.pro/dance/references/migente.mp4",
+    "durationSeconds": 11.006009
   },
   {
     "id": "dance-nobatidao",
@@ -979,7 +1000,8 @@
     "kind": "video",
     "image": "https://static.albomika.pro/dance/previews/nobatidao.jpg",
     "custom": false,
-    "motionUrl": "https://static.albomika.pro/dance/references/nobatidao.mp4"
+    "motionUrl": "https://static.albomika.pro/dance/references/nobatidao.mp4",
+    "durationSeconds": 12.003991
   },
   {
     "id": "dance-nogamirukami",
@@ -989,7 +1011,8 @@
     "kind": "video",
     "image": "https://static.albomika.pro/dance/previews/nogamirukami.jpg",
     "custom": false,
-    "motionUrl": "https://static.albomika.pro/dance/references/nogamirukami.mp4"
+    "motionUrl": "https://static.albomika.pro/dance/references/nogamirukami.mp4",
+    "durationSeconds": 10.008005
   },
   {
     "id": "dance-runbulletproof",
@@ -999,7 +1022,8 @@
     "kind": "video",
     "image": "https://static.albomika.pro/dance/previews/runbulletproof2.jpg",
     "custom": false,
-    "motionUrl": "https://static.albomika.pro/dance/references/runbulletproof.mp4"
+    "motionUrl": "https://static.albomika.pro/dance/references/runbulletproof.mp4",
+    "durationSeconds": 10.008005
   },
   {
     "id": "dance-smeshnoy",
@@ -1009,7 +1033,8 @@
     "kind": "video",
     "image": "https://static.albomika.pro/dance/previews/smeshnoy2.jpg",
     "custom": false,
-    "motionUrl": "https://static.albomika.pro/dance/references/smeshnoy.mp4"
+    "motionUrl": "https://static.albomika.pro/dance/references/smeshnoy.mp4",
+    "durationSeconds": 10.008005
   },
   {
     "id": "dance-souljaboy",
@@ -1019,7 +1044,8 @@
     "kind": "video",
     "image": "https://static.albomika.pro/dance/previews/souljaboy2.jpg",
     "custom": false,
-    "motionUrl": "https://static.albomika.pro/dance/references/souljaboy.mp4"
+    "motionUrl": "https://static.albomika.pro/dance/references/souljaboy.mp4",
+    "durationSeconds": 11.006009
   },
   {
     "id": "dance-telo",
@@ -1029,7 +1055,8 @@
     "kind": "video",
     "image": "https://static.albomika.pro/dance/previews/telo.jpg",
     "custom": false,
-    "motionUrl": "https://static.albomika.pro/dance/references/telo.mp4"
+    "motionUrl": "https://static.albomika.pro/dance/references/telo.mp4",
+    "durationSeconds": 10.008005
   },
   {
     "id": "dance-tiktonik",
@@ -1039,7 +1066,8 @@
     "kind": "video",
     "image": "https://static.albomika.pro/dance/previews/tiktonik.jpg",
     "custom": false,
-    "motionUrl": "https://static.albomika.pro/dance/references/tiktonik.mp4"
+    "motionUrl": "https://static.albomika.pro/dance/references/tiktonik.mp4",
+    "durationSeconds": 9.009002
   },
   {
     "id": "dance-tokyoflex",
@@ -1049,7 +1077,8 @@
     "kind": "video",
     "image": "https://static.albomika.pro/dance/previews/tokyoflex2.jpg",
     "custom": false,
-    "motionUrl": "https://static.albomika.pro/dance/references/tokyoflex.mp4"
+    "motionUrl": "https://static.albomika.pro/dance/references/tokyoflex.mp4",
+    "durationSeconds": 11.006009
   },
   {
     "id": "dance-ole",
@@ -1059,7 +1088,8 @@
     "kind": "video",
     "image": "https://static.albomika.pro/dance/previews/ole.jpg",
     "custom": false,
-    "motionUrl": "https://static.albomika.pro/dance/references/ole.mp4"
+    "motionUrl": "https://static.albomika.pro/dance/references/ole.mp4",
+    "durationSeconds": 11.006009
   },
   {
     "id": "dance-hustla",
@@ -1069,7 +1099,8 @@
     "kind": "video",
     "image": "https://static.albomika.pro/dance/previews/hustla2.jpg",
     "custom": false,
-    "motionUrl": "https://static.albomika.pro/dance/references/hustla.mp4"
+    "motionUrl": "https://static.albomika.pro/dance/references/hustla.mp4",
+    "durationSeconds": 10.008005
   },
   {
     "id": "dance-shimmy",
@@ -1079,7 +1110,8 @@
     "kind": "video",
     "image": "https://static.albomika.pro/dance/previews/shimmy2.jpg",
     "custom": false,
-    "motionUrl": "https://static.albomika.pro/dance/references/shimmy.mp4"
+    "motionUrl": "https://static.albomika.pro/dance/references/shimmy.mp4",
+    "durationSeconds": 10.008005
   },
   {
     "id": "dance-cheremsha",
@@ -1089,7 +1121,8 @@
     "kind": "video",
     "image": "https://static.albomika.pro/dance/previews/cheremsha.jpg",
     "custom": false,
-    "motionUrl": "https://static.albomika.pro/dance/references/cheremsha.mp4"
+    "motionUrl": "https://static.albomika.pro/dance/references/cheremsha.mp4",
+    "durationSeconds": 12.25
   },
   {
     "id": "dance-valera",
@@ -1099,7 +1132,8 @@
     "kind": "video",
     "image": "https://static.albomika.pro/dance/previews/valera.jpg",
     "custom": false,
-    "motionUrl": "https://static.albomika.pro/dance/references/valera.mp4"
+    "motionUrl": "https://static.albomika.pro/dance/references/valera.mp4",
+    "durationSeconds": 13.0
   },
   {
     "id": "dance-exponat",
@@ -1109,7 +1143,8 @@
     "kind": "video",
     "image": "https://static.albomika.pro/dance/previews/exponat.jpg",
     "custom": false,
-    "motionUrl": "https://static.albomika.pro/dance/references/exponat.mp4"
+    "motionUrl": "https://static.albomika.pro/dance/references/exponat.mp4",
+    "durationSeconds": 13.651882
   },
   {
     "id": "dance-billie-jean",
@@ -1119,7 +1154,8 @@
     "kind": "video",
     "image": "https://static.albomika.pro/dance/previews/billiejean.jpg",
     "custom": false,
-    "motionUrl": "https://static.albomika.pro/dance/references/billiejean.mp4"
+    "motionUrl": "https://static.albomika.pro/dance/references/billiejean.mp4",
+    "durationSeconds": 12.352993
   },
   {
     "id": "dance-shade",
@@ -1129,7 +1165,8 @@
     "kind": "video",
     "image": "https://static.albomika.pro/dance/previews/shade.jpg",
     "custom": false,
-    "motionUrl": "https://static.albomika.pro/dance/references/shade.mp4"
+    "motionUrl": "https://static.albomika.pro/dance/references/shade.mp4",
+    "durationSeconds": 12.01
   },
   {
     "id": "dance-landyshi",
@@ -1139,7 +1176,8 @@
     "kind": "video",
     "image": "https://static.albomika.pro/dance/previews/landyshi.jpg",
     "custom": false,
-    "motionUrl": "https://static.albomika.pro/dance/references/landyshi.mp4"
+    "motionUrl": "https://static.albomika.pro/dance/references/landyshi.mp4",
+    "durationSeconds": 12.003991
   },
   {
     "id": "dance-tiktok-1",
@@ -1149,7 +1187,8 @@
     "kind": "video",
     "image": "https://static.albomika.pro/dance/previews/tiktok1.jpg",
     "custom": false,
-    "motionUrl": "https://static.albomika.pro/dance/references/tiktok1.mp4"
+    "motionUrl": "https://static.albomika.pro/dance/references/tiktok1.mp4",
+    "durationSeconds": 11.980998
   },
   {
     "id": "photo-173",

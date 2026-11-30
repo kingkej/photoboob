@@ -1,3 +1,11 @@
+import { getLocale, matchesSearch, onLocaleChange, translateDirection } from './locale.js';
+
+const BRAND_NAME = 'Photoboob';
+const VIEW_TITLES = {
+  gallery: `${BRAND_NAME} — AI Photo & Motion Lookbook`,
+  presets: `My Presets — ${BRAND_NAME}`,
+  history: `Creations — ${BRAND_NAME}`,
+};
 const DEFAULT_FLOW_PHOTO_MODEL = 'nano2-lite';
 const FLOW_PHOTO_MODELS = [
   { id: 'nano2-lite', label: 'Nano Banana 2 Lite' },
@@ -5,20 +13,30 @@ const FLOW_PHOTO_MODELS = [
   { id: 'nano-pro', label: 'Nano Banana Pro' },
 ];
 const FLOW_MODEL_LABELS = new Map(FLOW_PHOTO_MODELS.map((model) => [model.id, model.label]));
+const WIRO_WORKFLOWS = new Set(['photo', 'video', 'motion']);
+const WIRO_WORKFLOW_LABELS = {
+  photo: 'Photo',
+  video: 'Video',
+  motion: 'Motion',
+};
 
 const state = {
   user: null,
   providers: { wiro: false, flow: false },
+  wiroModels: [],
   textAvailable: false,
   meLoaded: false,
 
   templates: [],
+  favoriteIds: new Set(),
+  favoritePendingIds: new Set(),
   templatesLoading: true,
   templatesError: null,
 
   jobs: [],
   jobsLoading: false,
   jobsError: null,
+  recoveringJobIds: new Set(),
 
   view: 'gallery',
   filters: {
@@ -34,6 +52,9 @@ const state = {
     url: null,
   },
 
+  // Same-session reference files tied to created job IDs for variations
+  jobSessionRefs: new Map(),
+
   // Studio composer state
   studio: {
     template: null,
@@ -42,6 +63,17 @@ const state = {
     previousPrompt: null,
     provider: null,
     flowPhotoModel: DEFAULT_FLOW_PHOTO_MODEL,
+    wiroModels: {
+      photo: null,
+      video: null,
+      motion: null,
+    },
+    keepReference: false,
+    referenceJobId: null,
+    referenceJobTitle: '',
+    referenceJobPreviewUrl: null,
+    variationPhotoHint: '',
+    wiroPricingExpanded: false,
     submitting: false,
     enhancing: false,
     activeJobId: null,
@@ -73,6 +105,15 @@ const state = {
   lightbox: {
     jobIds: [],
     index: -1,
+  },
+
+  // Side-by-side comparison state
+  compare: {
+    leftJobId: null,
+    rightJobId: null,
+    zoom: 1,
+    panX: 0,
+    panY: 0,
   },
 
   pollTimer: null,
@@ -133,6 +174,7 @@ const els = {
   historyRefreshBtn: $('history-refresh-btn'),
   historyCreateBtn: $('history-create-btn'),
   historyToolbar: $('history-toolbar'),
+  historyCompareBtn: $('history-compare-btn'),
   jobFilterButtons: Array.from(document.querySelectorAll('[data-job-filter]')),
   historyContent: $('history-content'),
 
@@ -143,6 +185,8 @@ const els = {
   studioStage: $('studio-stage'),
   studioStyleCategory: $('studio-style-category'),
   studioStyleName: $('studio-style-name'),
+  studioFavoriteBtn: $('studio-favorite-btn'),
+  studioFavoriteLabel: $('studio-favorite-label'),
   studioNewPresetBtn: $('studio-new-preset-btn'),
   studioStylePicker: $('studio-style-picker'),
   studioTemplateSelect: $('studio-template-select'),
@@ -152,10 +196,13 @@ const els = {
   dropzoneEmpty: $('dropzone-empty'),
   dropzonePreview: $('dropzone-preview'),
   dropzonePreviewImg: $('dropzone-preview-img'),
+  dropzoneSavedBadge: $('dropzone-saved-badge'),
   dropzoneFilename: $('dropzone-filename'),
   dropzoneFilesize: $('dropzone-filesize'),
   replacePhotoBtn: $('replace-photo-btn'),
   removePhotoBtn: $('remove-photo-btn'),
+  studioKeepReference: $('studio-keep-reference'),
+  studioVariationPhotoHint: $('studio-variation-photo-hint'),
   studioPhotoError: $('studio-photo-error'),
   studioMotionNotice: $('studio-motion-notice'),
   studioPrompt: $('studio-prompt'),
@@ -173,10 +220,21 @@ const els = {
   providerBadgeWiro: $('provider-badge-wiro'),
   providerBadgeFlow: $('provider-badge-flow'),
   providerDescWiro: $('provider-desc-wiro'),
+  studioWiroModelWrap: $('studio-wiro-model-wrap'),
+  studioWiroModelLabel: $('studio-wiro-model-label'),
+  studioWiroModelPrice: $('studio-wiro-model-price'),
+  studioWiroModel: $('studio-wiro-model'),
   studioFlowModelWrap: $('studio-flow-model-wrap'),
   studioFlowModel: $('studio-flow-model'),
+  studioWiroPricingWrap: $('studio-wiro-pricing-wrap'),
+  studioWiroPricingToggle: $('studio-wiro-pricing-toggle'),
+  studioWiroPricingTitle: $('studio-wiro-pricing-title'),
+  studioWiroPricingMeta: $('studio-wiro-pricing-meta'),
+  studioWiroPricingPanel: $('studio-wiro-pricing-panel'),
+  studioWiroPricingList: $('studio-wiro-pricing-list'),
   studioProviderAlert: $('studio-provider-alert'),
   studioFormError: $('studio-form-error'),
+  studioMotionEstimate: $('studio-motion-estimate'),
   studioAuthNote: $('studio-auth-note'),
   studioSubmitBtn: $('studio-submit-btn'),
 
@@ -216,10 +274,31 @@ const els = {
   lightboxKind: $('lightbox-kind'),
   lightboxTitle: $('lightbox-title'),
   lightboxDate: $('lightbox-date'),
+  lightboxCompareBtn: $('lightbox-compare-btn'),
+  lightboxVariationBtn: $('lightbox-variation-btn'),
   lightboxDownload: $('lightbox-download'),
   lightboxMedia: $('lightbox-media'),
   lightboxPrev: $('lightbox-prev'),
   lightboxNext: $('lightbox-next'),
+
+  // Side-by-side comparison modal
+  compareModal: $('compare-modal'),
+  compareZoomOut: $('compare-zoom-out'),
+  compareZoomIn: $('compare-zoom-in'),
+  compareZoomRange: $('compare-zoom-range'),
+  compareZoomValue: $('compare-zoom-value'),
+  compareZoomReset: $('compare-zoom-reset'),
+  compareSwapBtn: $('compare-swap-btn'),
+  compareSelectLeft: $('compare-select-left'),
+  compareSelectRight: $('compare-select-right'),
+  compareViewportLeft: $('compare-viewport-left'),
+  compareViewportRight: $('compare-viewport-right'),
+  compareImgLeft: $('compare-img-left'),
+  compareImgRight: $('compare-img-right'),
+  compareModelLeft: $('compare-model-left'),
+  compareModelRight: $('compare-model-right'),
+  comparePromptLeft: $('compare-prompt-left'),
+  comparePromptRight: $('compare-prompt-right'),
 
   toastRegion: $('toast-region'),
 };
@@ -303,6 +382,74 @@ function isFlowPhotoSelected(template = state.studio.template) {
   return state.studio.provider === 'flow' && kind === 'photo';
 }
 
+function normalizeWiroModels(list) {
+  if (!Array.isArray(list)) return [];
+  const seen = new Set();
+  const normalized = [];
+  for (const item of list) {
+    if (!item || typeof item !== 'object') continue;
+    const id = typeof item.id === 'string' ? item.id : '';
+    const label = typeof item.label === 'string' ? item.label.trim() : '';
+    const workflow = typeof item.workflow === 'string' ? item.workflow.trim().toLowerCase() : '';
+    const price = typeof item.price === 'string' ? item.price.trim() : '';
+    if (!id.trim() || !label || !WIRO_WORKFLOWS.has(workflow)) continue;
+    const key = `${workflow}\0${id}`;
+    if (seen.has(key)) continue;
+    seen.add(key);
+    normalized.push({ id, label, workflow, price, usdPerSecond: item.usdPerSecond });
+  }
+  return normalized;
+}
+
+function getWiroWorkflow(template = state.studio.template) {
+  if (hasMotionReference(template)) return 'motion';
+  const kind = template ? (template.kind === 'video' ? 'video' : 'photo') : state.studio.kind;
+  return kind === 'video' ? 'video' : 'photo';
+}
+
+function getTemplateDurationSeconds(template = state.studio.template) {
+  const seconds = Number(template?.durationSeconds);
+  return Number.isFinite(seconds) && seconds > 0 ? seconds : null;
+}
+
+function formatMotionTransferPrice(model, template = state.studio.template) {
+  if (!model || !model.price) return '';
+  if (model.workflow !== 'motion') return model.price;
+  const seconds = getTemplateDurationSeconds(template);
+  if (!seconds || !Number.isFinite(model.usdPerSecond)) return model.price;
+  const total = seconds * model.usdPerSecond;
+  const totalText = `$${(total < 0.1 ? total.toFixed(3) : total.toFixed(2))}`;
+  const durationText = Number.isInteger(seconds) ? `${seconds}s` : `${Number(seconds.toFixed(1))}s`;
+  return `Est. ${totalText} total (${durationText} at $${model.usdPerSecond}/sec)`;
+}
+
+function getWiroModelsForWorkflow(workflow) {
+  return state.wiroModels.filter((model) => model.workflow === workflow);
+}
+
+function resolveWiroModel(workflow) {
+  const compatible = getWiroModelsForWorkflow(workflow);
+  if (compatible.length === 0) return null;
+  const remembered = state.studio.wiroModels[workflow];
+  const matched = remembered ? compatible.find((model) => model.id === remembered) : null;
+  const selected = matched || compatible[0];
+  state.studio.wiroModels[workflow] = selected.id;
+  return selected;
+}
+
+function formatWiroModelLabel(model, kind = null) {
+  if (typeof model !== 'string') return '';
+  const trimmed = model.trim();
+  if (!trimmed) return '';
+  const matches = state.wiroModels.filter((item) => item.id === model || item.id === trimmed);
+  if (matches.length === 0) return trimmed;
+  if (matches.length === 1 || !kind) return matches[0].label;
+  const preferred = kind === 'photo'
+    ? matches.find((item) => item.workflow === 'photo')
+    : matches.find((item) => item.workflow === 'video' || item.workflow === 'motion');
+  return (preferred || matches[0]).label;
+}
+
 function formatFlowModelLabel(model) {
   if (typeof model !== 'string') return '';
   const trimmed = model.trim();
@@ -311,8 +458,11 @@ function formatFlowModelLabel(model) {
 }
 
 function getJobModelLabel(job) {
-  if (!job || String(job.provider || '').toLowerCase() !== 'flow') return '';
-  return formatFlowModelLabel(job.model);
+  if (!job) return '';
+  const provider = String(job.provider || '').toLowerCase();
+  if (provider === 'flow') return formatFlowModelLabel(job.model);
+  if (provider === 'wiro') return formatWiroModelLabel(job.model, job.kind);
+  return '';
 }
 
 function formatFileSize(bytes) {
@@ -330,7 +480,7 @@ function formatTimestamp(value) {
   if (diffSec >= 0 && diffSec < 60) return 'Just now';
   if (diffSec >= 60 && diffSec < 3600) return `${Math.floor(diffSec / 60)}m ago`;
   if (diffSec >= 3600 && diffSec < 86400) return `${Math.floor(diffSec / 3600)}h ago`;
-  return date.toLocaleDateString(undefined, { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
+  return date.toLocaleDateString(getLocale(), { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
 }
 
 function showToast(message, variant = 'default') {
@@ -410,11 +560,13 @@ async function apiRequest(path, options = {}) {
 async function loadMe() {
   try {
     const data = await apiRequest('/api/me');
+    if (state.user && state.user.email !== data.user?.email) discardSessionReferences();
     state.user = data.user || null;
     state.providers = {
       wiro: Boolean(data.providers?.wiro),
       flow: Boolean(data.providers?.flow),
     };
+    state.wiroModels = normalizeWiroModels(data.wiroModels);
     state.textAvailable = Boolean(data.textAvailable);
     state.meLoaded = true;
   } catch (err) {
@@ -426,6 +578,15 @@ async function loadMe() {
   renderEngineStatus();
   syncStudioControls();
   syncPresetModalEnhanceState();
+  if (state.jobs.length > 0) {
+    renderHistoryView();
+    if (isModalOpen('lightbox-modal')) {
+      renderLightbox();
+    }
+    if (isModalOpen('compare-modal')) {
+      renderCompareModal();
+    }
+  }
 }
 
 async function loadTemplates() {
@@ -437,6 +598,11 @@ async function loadTemplates() {
   try {
     const data = await apiRequest('/api/templates');
     state.templates = Array.isArray(data.templates) ? data.templates : [];
+    state.favoriteIds = new Set(
+      Array.isArray(data.favoriteIds)
+        ? data.favoriteIds.filter((id) => typeof id === 'string' && id.trim())
+        : []
+    );
     state.templatesError = null;
   } catch (err) {
     state.templatesError = err.message || 'Could not load style catalog.';
@@ -448,6 +614,69 @@ async function loadTemplates() {
   renderGallery();
   renderPresetsView();
   populateStudioTemplateSelect();
+  if (isModalOpen('studio-modal')) {
+    syncStudioControls();
+  }
+}
+
+function isFavoriteTemplate(template) {
+  return Boolean(template && !template.custom && state.favoriteIds.has(template.id));
+}
+
+async function toggleTemplateFavorite(template, { forceAdd = false } = {}) {
+  if (!template || template.custom || !template.id) return;
+
+  if (!state.user) {
+    openAuthModal(
+      'login',
+      'Sign in to save favorite looks.',
+      () => toggleTemplateFavorite(template, { forceAdd: true })
+    );
+    return;
+  }
+
+  if (state.favoritePendingIds.has(template.id)) return;
+
+  const currentlyFav = state.favoriteIds.has(template.id);
+  if (forceAdd && currentlyFav) {
+    renderGallery();
+    syncStudioControls();
+    return;
+  }
+
+  const nextFav = forceAdd ? true : !currentlyFav;
+  state.favoritePendingIds.add(template.id);
+  if (nextFav) state.favoriteIds.add(template.id);
+  else state.favoriteIds.delete(template.id);
+  renderGallery();
+  syncStudioControls();
+
+  try {
+    await apiRequest(`/api/favorites/${encodeURIComponent(template.id)}`, {
+      method: nextFav ? 'PUT' : 'DELETE',
+    });
+  } catch (err) {
+    if (currentlyFav) state.favoriteIds.add(template.id);
+    else state.favoriteIds.delete(template.id);
+
+    if (err.status === 401) {
+      discardSessionReferences();
+      state.user = null;
+      state.favoriteIds.clear();
+      renderHeaderAuth();
+      openAuthModal(
+        'login',
+        'Sign in to save favorite looks.',
+        () => toggleTemplateFavorite(template, { forceAdd: true })
+      );
+    } else {
+      showToast(err.message || 'Could not update favorite.', 'error');
+    }
+  } finally {
+    state.favoritePendingIds.delete(template.id);
+    renderGallery();
+    syncStudioControls();
+  }
 }
 
 async function loadJobs({ silent = false } = {}) {
@@ -473,6 +702,7 @@ async function loadJobs({ silent = false } = {}) {
     state.jobsError = null;
   } catch (err) {
     if (err.status === 401) {
+      discardSessionReferences();
       state.user = null;
       state.jobs = [];
       renderHeaderAuth();
@@ -496,6 +726,48 @@ function upsertJob(job) {
     state.jobs[idx] = { ...state.jobs[idx], ...job };
   } else {
     state.jobs.unshift(job);
+  }
+}
+
+async function handleRecoverJob(jobId) {
+  if (!jobId || state.recoveringJobIds.has(jobId)) return;
+
+  state.recoveringJobIds.add(jobId);
+  renderHistoryView();
+  renderStudioStage();
+
+  try {
+    const data = await apiRequest(`/api/jobs/${encodeURIComponent(jobId)}/recover`, {
+      method: 'POST',
+    });
+    if (data?.job?.id) {
+      upsertJob(data.job);
+    }
+    await loadJobs({ silent: true });
+    const updated = state.jobs.find((j) => j.id === jobId) || data?.job;
+    if (updated && isJobCompleted(updated)) {
+      showToast(`"${updated.title || 'Creation'}" was recovered.`, 'success');
+    } else if (updated && isJobActive(updated)) {
+      showToast('Recovery requested. Checking status…');
+    } else {
+      showToast('Creation status refreshed.');
+    }
+  } catch (err) {
+    if (err.status === 401) {
+      discardSessionReferences();
+      state.user = null;
+      state.jobs = [];
+      stopPolling();
+      renderHeaderAuth();
+      openAuthModal('login', 'Your session expired. Sign in to recover this creation.');
+    } else {
+      showToast(err.message || 'Could not recover this creation.', 'error');
+      await loadJobs({ silent: true });
+    }
+  } finally {
+    state.recoveringJobIds.delete(jobId);
+    renderHistoryView();
+    renderStudioStage();
   }
 }
 
@@ -547,6 +819,7 @@ async function pollActiveJobs() {
           showToast(nextJob.error || `"${nextJob.title || 'Creation'}" failed.`, 'error');
         }
       } else if (outcome.status === 'rejected' && outcome.reason?.status === 401) {
+        discardSessionReferences();
         state.user = null;
         state.jobs = [];
         stopPolling();
@@ -586,6 +859,34 @@ function pickDefaultProvider(template, preferred = null) {
 
 /* ----------------------------- Reference Photo ---------------------------- */
 
+function discardSessionReferences() {
+  state.jobSessionRefs.clear();
+  state.studio.keepReference = false;
+  state.studio.activeJobId = null;
+  clearReferencePhoto();
+}
+
+function clearStudioReferenceJob() {
+  if (state.studio.referenceJobPreviewUrl) {
+    URL.revokeObjectURL(state.studio.referenceJobPreviewUrl);
+  }
+  state.studio.referenceJobId = null;
+  state.studio.referenceJobTitle = '';
+  state.studio.referenceJobPreviewUrl = null;
+  state.studio.variationPhotoHint = '';
+}
+
+function clearLocalReferencePhotoOnly() {
+  if (state.refPhoto.url) {
+    URL.revokeObjectURL(state.refPhoto.url);
+  }
+  state.refPhoto.file = null;
+  state.refPhoto.url = null;
+  if (els.studioPhotoInput) {
+    els.studioPhotoInput.value = '';
+  }
+}
+
 function setReferencePhoto(file) {
   if (!file) return false;
   if (!ALLOWED_MIME_TYPES.has(file.type)) {
@@ -603,10 +904,13 @@ function setReferencePhoto(file) {
     return false;
   }
 
+  clearStudioReferenceJob();
   if (state.refPhoto.url) {
     URL.revokeObjectURL(state.refPhoto.url);
   }
 
+  state.studio.keepReference = false;
+  els.studioKeepReference.checked = false;
   state.refPhoto.file = file;
   state.refPhoto.url = URL.createObjectURL(file);
   els.studioPhotoError.hidden = true;
@@ -615,28 +919,51 @@ function setReferencePhoto(file) {
 }
 
 function clearReferencePhoto() {
-  if (state.refPhoto.url) {
-    URL.revokeObjectURL(state.refPhoto.url);
-  }
-  state.refPhoto.file = null;
-  state.refPhoto.url = null;
-  els.studioPhotoInput.value = '';
+  clearStudioReferenceJob();
+  clearLocalReferencePhotoOnly();
   renderReferencePhotoUI();
 }
 
 function renderReferencePhotoUI() {
   const { file, url } = state.refPhoto;
+  const { referenceJobId, referenceJobTitle, referenceJobPreviewUrl, variationPhotoHint } = state.studio;
 
   if (file && url) {
     els.dropzoneEmpty.hidden = true;
     els.dropzonePreview.hidden = false;
+    els.dropzonePreviewImg.hidden = false;
     els.dropzonePreviewImg.src = url;
+    if (els.dropzoneSavedBadge) els.dropzoneSavedBadge.hidden = true;
     els.dropzoneFilename.textContent = file.name;
     els.dropzoneFilesize.textContent = `${file.type === 'image/png' ? 'PNG' : 'JPEG'} · ${formatFileSize(file.size)}`;
+  } else if (referenceJobId) {
+    els.dropzoneEmpty.hidden = true;
+    els.dropzonePreview.hidden = false;
+    if (referenceJobPreviewUrl) {
+      els.dropzonePreviewImg.hidden = false;
+      els.dropzonePreviewImg.src = referenceJobPreviewUrl;
+      if (els.dropzoneSavedBadge) els.dropzoneSavedBadge.hidden = true;
+    } else {
+      els.dropzonePreviewImg.hidden = true;
+      els.dropzonePreviewImg.removeAttribute('src');
+      if (els.dropzoneSavedBadge) els.dropzoneSavedBadge.hidden = false;
+    }
+    els.dropzoneFilename.textContent = 'Saved reference photo';
+    els.dropzoneFilesize.textContent = referenceJobTitle
+      ? `Reusing original from "${referenceJobTitle}"`
+      : 'Reusing original photo from previous creation';
   } else {
     els.dropzoneEmpty.hidden = false;
     els.dropzonePreview.hidden = true;
+    els.dropzonePreviewImg.hidden = false;
     els.dropzonePreviewImg.removeAttribute('src');
+    if (els.dropzoneSavedBadge) els.dropzoneSavedBadge.hidden = true;
+  }
+
+  if (els.studioVariationPhotoHint) {
+    const showHint = Boolean(variationPhotoHint) && !file && !referenceJobId;
+    els.studioVariationPhotoHint.textContent = showHint ? variationPhotoHint : '';
+    els.studioVariationPhotoHint.hidden = !showHint;
   }
 }
 
@@ -651,7 +978,7 @@ function renderHeaderAuth() {
       : (state.user.plan && state.user.plan !== 'free' ? state.user.plan : '');
 
     els.authSlot.innerHTML = `
-      <div class="user-pill" title="${escapeHtml(email)}">
+      <div class="user-pill" title="${escapeHtml(email)}" aria-label="Signed in as ${escapeHtml(email)}${extraBadge ? ` (${escapeHtml(extraBadge)})` : ''}">
         <span class="user-avatar" aria-hidden="true">${escapeHtml(initial)}</span>
         <span class="user-email">${escapeHtml(email)}</span>
         ${extraBadge ? `<span class="user-tag">${escapeHtml(extraBadge)}</span>` : ''}
@@ -704,6 +1031,7 @@ function renderNavCounts() {
 function switchView(nextView) {
   if (!els.views[nextView]) return;
   state.view = nextView;
+  document.title = VIEW_TITLES[nextView] || VIEW_TITLES.gallery;
 
   els.navTabs.forEach((tab) => {
     const active = tab.dataset.view === nextView;
@@ -730,7 +1058,7 @@ function renderEditorialPlate(template) {
       <div class="style-plate-frame" aria-hidden="true"></div>
       <span class="style-plate-cat">${escapeHtml(template.category || (template.custom ? 'My presets' : 'Studio Look'))}</span>
       <h3 class="style-plate-title">${escapeHtml(template.title)}</h3>
-      <p class="style-plate-prompt">${escapeHtml(template.prompt || '')}</p>
+      <p class="style-plate-prompt">${escapeHtml(defaultDirection(template))}</p>
     </div>
   `;
 }
@@ -799,6 +1127,26 @@ function createTemplateCard(template) {
       openConfirmDeleteModal(template);
     });
     article.appendChild(delBtn);
+  } else {
+    const fav = isFavoriteTemplate(template);
+    const pending = state.favoritePendingIds.has(template.id);
+    const favBtn = document.createElement('button');
+    favBtn.type = 'button';
+    favBtn.className = `card-favorite-btn${fav ? ' is-favorited' : ''}`;
+    favBtn.setAttribute('aria-pressed', String(fav));
+    favBtn.setAttribute('aria-label', fav ? `Remove ${template.title} from favorites` : `Add ${template.title} to favorites`);
+    favBtn.title = fav ? 'Remove from favorites' : 'Add to favorites';
+    favBtn.disabled = pending;
+    favBtn.innerHTML = `
+      <svg viewBox="0 0 20 20" width="15" height="15" fill="none" aria-hidden="true">
+        <path d="M10 16.4L8.85 15.35C4.75 11.65 2.05 9.2 2.05 6.2C2.05 3.75 3.97 1.85 6.4 1.85C7.78 1.85 9.1 2.49 10 3.5C10.9 2.49 12.22 1.85 13.6 1.85C16.03 1.85 17.95 3.75 17.95 6.2C17.95 9.2 15.25 11.65 11.15 15.36L10 16.4Z" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round"/>
+      </svg>
+    `;
+    favBtn.addEventListener('click', (event) => {
+      event.stopPropagation();
+      toggleTemplateFavorite(template);
+    });
+    article.appendChild(favBtn);
   }
 
   return article;
@@ -810,7 +1158,9 @@ function getFilteredTemplates() {
 
   return state.templates.filter((tpl) => {
     if (kind !== 'all' && tpl.kind !== kind) return false;
-    if (category === '__custom__') {
+    if (category === '__favorites__') {
+      if (tpl.custom || !state.favoriteIds.has(tpl.id)) return false;
+    } else if (category === '__custom__') {
       if (!tpl.custom) return false;
     } else if (category === '__animate__') {
       if (!isAnimateTemplate(tpl)) return false;
@@ -819,10 +1169,7 @@ function getFilteredTemplates() {
     } else if (category !== 'all') {
       if (tpl.custom || (tpl.category || '') !== category) return false;
     }
-    if (query) {
-      const haystack = `${tpl.title || ''} ${tpl.category || ''} ${tpl.prompt || ''}`.toLowerCase();
-      if (!haystack.includes(query)) return false;
-    }
+    if (query && !matchesSearch(tpl, query)) return false;
     return true;
   });
 }
@@ -1016,8 +1363,11 @@ function renderGallery() {
     }
   }
   const hasCustom = state.templates.some((t) => t.custom);
+  const favoriteCount = state.user
+    ? state.templates.filter((t) => !t.custom && state.favoriteIds.has(t.id)).length
+    : 0;
 
-  const specialCategories = new Set(['all', '__custom__', '__animate__', '__dance__']);
+  const specialCategories = new Set(['all', '__favorites__', '__custom__', '__animate__', '__dance__']);
   if (!specialCategories.has(state.filters.category) && !seen.has(state.filters.category)) {
     state.filters.category = 'all';
   }
@@ -1026,6 +1376,10 @@ function renderGallery() {
   }
 
   const pills = [{ id: 'all', label: 'All Styles' }];
+  pills.push({
+    id: '__favorites__',
+    label: state.user && favoriteCount > 0 ? `Favorites (${favoriteCount})` : 'Favorites',
+  });
   if (state.filters.category === '__animate__') pills.push({ id: '__animate__', label: 'Animate a photo' });
   if (state.filters.category === '__dance__') pills.push({ id: '__dance__', label: 'Dance' });
   if (hasCustom) pills.push({ id: '__custom__', label: 'My Presets' });
@@ -1083,22 +1437,42 @@ function renderGallery() {
 
   els.lookbookGrid.innerHTML = '';
 
-  if (filtered.length === 0) {
+  if (state.filters.category === '__favorites__' && !state.user) {
     els.lookbookGrid.innerHTML = `
       <div class="empty-state">
-        <h3>${totalCount === 0 ? 'No styles available yet' : 'No matching styles'}</h3>
-        <p>${totalCount === 0
-          ? 'Create your first personal preset to start shooting.'
-          : 'Try broadening your search or clearing the active category and format filters.'}</p>
+        <h3>Sign in to view your favorite looks</h3>
+        <p>Save built-in looks you love and filter them here anytime.</p>
+        <div class="empty-state-actions">
+          <button type="button" class="btn btn-primary btn-sm" id="favorites-signin-btn">Sign in</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="favorites-register-btn">Create account</button>
+        </div>
+      </div>
+    `;
+    $('favorites-signin-btn').addEventListener('click', () => openAuthModal('login', 'Sign in to view and manage your favorite looks.'));
+    $('favorites-register-btn').addEventListener('click', () => openAuthModal('register', 'Create an account to save favorite looks.'));
+    return;
+  }
+
+  if (filtered.length === 0) {
+    const emptyFavorites = state.filters.category === '__favorites__' && favoriteCount === 0;
+    els.lookbookGrid.innerHTML = `
+      <div class="empty-state">
+        <h3>${emptyFavorites ? 'No favorite looks yet' : (totalCount === 0 ? 'No styles available yet' : 'No matching styles')}</h3>
+        <p>${emptyFavorites
+          ? 'Tap the heart on any built-in look to save it to your favorites.'
+          : (totalCount === 0
+            ? 'Create your first personal preset to start shooting.'
+            : 'Try broadening your search or clearing the active category and format filters.')}</p>
         <div class="empty-state-actions">
           ${hasActiveFilter ? '<button type="button" class="btn btn-secondary btn-sm" id="empty-reset-btn">Clear filters</button>' : ''}
-          <button type="button" class="btn btn-primary btn-sm" id="empty-create-preset-btn">Create Custom Preset</button>
+          ${emptyFavorites ? '' : '<button type="button" class="btn btn-primary btn-sm" id="empty-create-preset-btn">Create Custom Preset</button>'}
         </div>
       </div>
     `;
     const resetBtn = $('empty-reset-btn');
     if (resetBtn) resetBtn.addEventListener('click', resetGalleryFilters);
-    $('empty-create-preset-btn').addEventListener('click', () => openPresetModal({ openInStudioAfter: true }));
+    const createBtn = $('empty-create-preset-btn');
+    if (createBtn) createBtn.addEventListener('click', () => openPresetModal({ openInStudioAfter: true }));
     return;
   }
 
@@ -1219,6 +1593,9 @@ function renderHistoryView() {
   }
 
   els.historyToolbar.hidden = state.jobs.length === 0;
+  if (els.historyCompareBtn) {
+    els.historyCompareBtn.hidden = getComparablePhotoJobs().length < 2;
+  }
   els.jobFilterButtons.forEach((btn) => {
     const active = btn.dataset.jobFilter === state.jobFilter;
     btn.classList.toggle('is-active', active);
@@ -1281,6 +1658,9 @@ function renderHistoryView() {
     const completed = isJobCompleted(job);
     const failed = isJobFailed(job);
     const active = isJobActive(job);
+    const recoverable = Boolean(job.recoverable);
+    const recovering = state.recoveringJobIds.has(job.id);
+    const errorText = typeof job.error === 'string' ? job.error.trim() : '';
 
     let mediaHtml = '';
     if (completed && resultHref) {
@@ -1303,7 +1683,8 @@ function renderHistoryView() {
             <path d="M12 8V12.5M12 16H12.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
           </svg>
           <strong>Generation failed</strong>
-          <p class="job-error-msg">${escapeHtml(job.error || 'The engine could not complete this request.')}</p>
+          <p class="job-error-msg">${escapeHtml(errorText || 'The engine could not complete this request.')}</p>
+          ${recoverable ? '<span class="badge badge-recoverable">Recoverable</span>' : ''}
         </div>
       `;
     } else {
@@ -1313,6 +1694,8 @@ function renderHistoryView() {
           <strong>${escapeHtml(statusLabel(job.status))}…</strong>
           <div class="progress-bar" aria-hidden="true"><div class="progress-bar-fill"></div></div>
           <p class="job-error-msg">Updating automatically as your ${video ? 'motion clip' : 'portrait'} renders.</p>
+          ${errorText ? `<p class="job-error-note">${escapeHtml(errorText)}</p>` : ''}
+          ${recoverable ? '<span class="badge badge-recoverable">Recoverable</span>' : ''}
         </div>
       `;
     }
@@ -1329,20 +1712,27 @@ function renderHistoryView() {
       <div class="job-card-body">
         <div class="job-card-top">
           <div>
-            <h3 class="job-title">${escapeHtml(job.title || (video ? 'Studio Motion' : 'Studio Portrait'))}</h3>
+            <h3 class="job-title"${isCustomJob(job) ? ' data-no-translate' : ''}>${escapeHtml(job.title || (video ? 'Studio Motion' : 'Studio Portrait'))}</h3>
             <p class="job-meta-line">${escapeHtml(metaParts.join(' · '))}</p>
           </div>
-          <span class="job-status-pill ${pillClass}">${escapeHtml(statusLabel(job.status))}</span>
+          <div class="job-status-group">
+            ${recoverable ? '<span class="job-status-pill is-recoverable">Recoverable</span>' : ''}
+            <span class="job-status-pill ${pillClass}">${escapeHtml(statusLabel(job.status))}</span>
+          </div>
         </div>
         <div class="job-card-actions">
           ${completed && resultHref ? `
             <button type="button" class="btn btn-secondary btn-xs" data-open-lightbox="${escapeHtml(job.id)}">View</button>
+            <button type="button" class="btn btn-secondary btn-xs" data-variation-job="${escapeHtml(job.id)}">Make variation</button>
             <a class="btn btn-primary btn-xs" href="${escapeHtml(resultHref)}" download target="_blank" rel="noopener">Download</a>
+          ` : ''}
+          ${recoverable ? `
+            <button type="button" class="btn btn-primary btn-xs" data-recover-job="${escapeHtml(job.id)}"${recovering ? ' disabled' : ''}>${recovering ? 'Recovering…' : 'Recover result'}</button>
           ` : ''}
           ${failed ? `
             <button type="button" class="btn btn-secondary btn-xs" data-retry-job="${escapeHtml(job.id)}">Open in Studio</button>
           ` : ''}
-          ${active ? `
+          ${active && !recoverable ? `
             <span class="field-hint">Checking status…</span>
           ` : ''}
         </div>
@@ -1353,16 +1743,19 @@ function renderHistoryView() {
       btn.addEventListener('click', () => openLightbox(job.id));
     });
 
+    const variationBtn = card.querySelector('[data-variation-job]');
+    if (variationBtn) {
+      variationBtn.addEventListener('click', () => openStudioForVariation(job));
+    }
+
+    const recoverBtn = card.querySelector('[data-recover-job]');
+    if (recoverBtn) {
+      recoverBtn.addEventListener('click', () => handleRecoverJob(job.id));
+    }
+
     const retryBtn = card.querySelector('[data-retry-job]');
     if (retryBtn) {
-      retryBtn.addEventListener('click', () => {
-        const matched = state.templates.find((t) => t.id === job.templateId || t.title === job.title);
-        if (matched) {
-          openStudioWithTemplate(matched);
-        } else {
-          openStudioDefault();
-        }
-      });
+      retryBtn.addEventListener('click', () => openStudioForVariation(job));
     }
 
     grid.appendChild(card);
@@ -1409,6 +1802,11 @@ function populateStudioTemplateSelect() {
     select.appendChild(optgroup);
   }
 
+  const source = state.studio.template;
+  if (source?.id.startsWith('creation-') && !Array.from(select.options).some(opt => opt.value === source.id)) {
+    select.add(new Option(source.title,source.id));
+  }
+
   if (state.studio.template?.id) {
     select.value = state.studio.template.id;
   }
@@ -1422,18 +1820,39 @@ function openStudioDefault() {
   }
 }
 
-function openStudioWithTemplate(template) {
+function defaultDirection(template, locale = getLocale()) {
+  if (!template) return '';
+  return template.custom ? template.prompt : translateDirection(template.prompt, template.id, locale);
+}
+
+function openStudioWithTemplate(template, options = {}) {
   if (!template) {
     openStudioDefault();
     return;
   }
 
+  if (!options.preserveReferenceJob) {
+    clearStudioReferenceJob();
+    renderReferencePhotoUI();
+  }
+
   state.studio.template = template;
   state.studio.kind = template.kind === 'video' ? 'video' : 'photo';
-  state.studio.prompt = template.prompt || '';
+  state.studio.prompt = typeof options.prompt === 'string' && options.prompt !== template.prompt ? options.prompt : defaultDirection(template);
   state.studio.previousPrompt = null;
   state.studio.activeJobId = null;
-  state.studio.provider = pickDefaultProvider(template, state.studio.provider);
+  const preferredProvider = options.provider !== undefined ? options.provider : state.studio.provider;
+  state.studio.provider = options.provider || pickDefaultProvider(template, preferredProvider);
+
+  if (options.provider === 'flow' && options.model) {
+    state.studio.flowPhotoModel = normalizeFlowPhotoModel(options.model);
+  } else if (options.provider === 'wiro' && options.model) {
+    const workflow = getWiroWorkflow(template);
+    const compatible = getWiroModelsForWorkflow(workflow);
+    if (compatible.some((m) => m.id === options.model)) {
+      state.studio.wiroModels[workflow] = options.model;
+    }
+  }
 
   els.studioPrompt.value = state.studio.prompt;
   els.studioFormError.hidden = true;
@@ -1448,6 +1867,53 @@ function openStudioWithTemplate(template) {
   syncStudioControls();
   renderStudioStage();
   openModal('studio-modal');
+}
+
+function openStudioForVariation(job) {
+  if (!job) {
+    openStudioDefault();
+    return;
+  }
+
+  if (isModalOpen('lightbox-modal')) {
+    closeModal('lightbox-modal');
+  }
+
+  const matchedById = job.templateId ? state.templates.find((t) => t.id === job.templateId) : null;
+  const matchedByTitle = !job.templateId && job.title ? state.templates.find(t => t.kind === job.kind && t.title === job.title) : null;
+  const template = matchedById || matchedByTitle || {
+    id: 'creation-' + job.id, title: job.title, kind: job.kind, prompt: job.direction,
+    category: 'Creations', custom: true, image: null
+  };
+
+  const direction = typeof job.direction === 'string' && job.direction.trim()
+    ? job.direction.trim()
+    : (template.prompt || '');
+  const sessionFile = state.jobSessionRefs.get(job.id) || null;
+
+  clearStudioReferenceJob();
+  state.studio.keepReference = false;
+  if (job.hasReference) {
+    clearLocalReferencePhotoOnly();
+    state.studio.referenceJobId = job.id;
+    state.studio.referenceJobTitle = job.title || '';
+    state.studio.referenceJobPreviewUrl = sessionFile ? URL.createObjectURL(sessionFile) : null;
+    state.studio.variationPhotoHint = '';
+    renderReferencePhotoUI();
+  } else if (sessionFile) {
+    setReferencePhoto(sessionFile);
+  } else {
+    clearLocalReferencePhotoOnly();
+    state.studio.variationPhotoHint = 'Upload a reference photo to create a variation. Your look, model, and prompt are kept below.';
+    renderReferencePhotoUI();
+  }
+
+  openStudioWithTemplate(template, {
+    preserveReferenceJob: true,
+    prompt: direction,
+    provider: job.provider || state.studio.provider,
+    model: job.model || null,
+  });
 }
 
 function renderStudioStage() {
@@ -1467,23 +1933,37 @@ function renderStudioStage() {
         <div class="studio-result-overlay">
           <span class="studio-result-overlay-label">Ready</span>
           <div class="studio-result-overlay-actions">
+            <button type="button" class="btn btn-secondary btn-xs" id="stage-variation-btn">Make variation</button>
             <button type="button" class="btn btn-secondary btn-xs" id="stage-view-lightbox">Expand</button>
             <a class="btn btn-primary btn-xs" href="${escapeHtml(resultHref)}" download target="_blank" rel="noopener">Download</a>
           </div>
         </div>
       `;
+      $('stage-variation-btn').addEventListener('click', () => openStudioForVariation(activeJob));
       $('stage-view-lightbox').addEventListener('click', () => openLightbox(activeJob.id));
       return;
     }
+
+    const recoverable = Boolean(activeJob.recoverable);
+    const recovering = state.recoveringJobIds.has(activeJob.id);
+    const errorText = typeof activeJob.error === 'string' ? activeJob.error.trim() : '';
 
     if (isJobFailed(activeJob)) {
       els.studioStage.innerHTML = `
         <div class="job-state-panel is-failed">
           <strong>Generation failed</strong>
-          <p class="job-error-msg">${escapeHtml(activeJob.error || 'Please adjust your prompt or try again.')}</p>
-          <button type="button" class="btn btn-secondary btn-xs" id="stage-dismiss-job">Show style preview</button>
+          <p class="job-error-msg">${escapeHtml(errorText || 'Please adjust your prompt or try again.')}</p>
+          ${recoverable ? '<span class="badge badge-recoverable">Recoverable</span>' : ''}
+          <div class="empty-state-actions">
+            ${recoverable ? `<button type="button" class="btn btn-primary btn-xs" id="stage-recover-job"${recovering ? ' disabled' : ''}>${recovering ? 'Recovering…' : 'Recover result'}</button>` : ''}
+            <button type="button" class="btn btn-secondary btn-xs" id="stage-dismiss-job">Show style preview</button>
+          </div>
         </div>
       `;
+      const stageRecoverBtn = $('stage-recover-job');
+      if (stageRecoverBtn) {
+        stageRecoverBtn.addEventListener('click', () => handleRecoverJob(activeJob.id));
+      }
       $('stage-dismiss-job').addEventListener('click', () => {
         state.studio.activeJobId = null;
         renderStudioStage();
@@ -1497,9 +1977,18 @@ function renderStudioStage() {
         <strong>${escapeHtml(statusLabel(activeJob.status))}…</strong>
         <div class="progress-bar" aria-hidden="true"><div class="progress-bar-fill"></div></div>
         <p class="job-error-msg">Your ${video ? 'video' : 'portrait'} is rendering. You can keep browsing or wait right here.</p>
-        <button type="button" class="btn btn-secondary btn-xs" id="stage-go-history">View in Creations</button>
+        ${errorText ? `<p class="job-error-note">${escapeHtml(errorText)}</p>` : ''}
+        ${recoverable ? '<span class="badge badge-recoverable">Recoverable</span>' : ''}
+        <div class="empty-state-actions">
+          ${recoverable ? `<button type="button" class="btn btn-primary btn-xs" id="stage-recover-job"${recovering ? ' disabled' : ''}>${recovering ? 'Recovering…' : 'Recover result'}</button>` : ''}
+          <button type="button" class="btn btn-secondary btn-xs" id="stage-go-history">View in Creations</button>
+        </div>
       </div>
     `;
+    const stageRecoverBtn = $('stage-recover-job');
+    if (stageRecoverBtn) {
+      stageRecoverBtn.addEventListener('click', () => handleRecoverJob(activeJob.id));
+    }
     $('stage-go-history').addEventListener('click', () => {
       closeModal('studio-modal');
       switchView('history');
@@ -1524,7 +2013,7 @@ function renderStudioStage() {
 
   els.studioStage.innerHTML = renderEditorialPlate({
     title: 'Select a Look',
-    category: 'Portrait Studio',
+    category: BRAND_NAME,
     kind: 'photo',
     prompt: 'Pick a curated style or create a personal preset to begin.',
   });
@@ -1538,19 +2027,36 @@ function syncStudioControls() {
   const motionRef = hasMotionReference(tpl);
 
   // Pick a valid available provider (both Wiro & Flow support photos and videos)
-  state.studio.provider = pickDefaultProvider(tpl, state.studio.provider);
+  state.studio.provider ||= pickDefaultProvider(tpl);
   const wiroMotionLocked = motionRef && state.studio.provider === 'wiro';
 
   els.studioKindBadge.textContent = motionRef ? 'Video · Motion Ref' : (isVideo ? 'Video' : 'Photo');
   els.studioModalTitle.textContent = tpl ? tpl.title : 'Studio Composer';
   els.studioStyleCategory.textContent = tpl ? (tpl.category || (tpl.custom ? 'My presets' : 'Lookbook Style')) : 'Studio';
+  for (const el of [els.studioModalTitle,els.studioStyleName]) el.toggleAttribute('data-no-translate', Boolean(tpl?.custom));
   els.studioStyleName.textContent = tpl ? tpl.title : 'Choose a look';
+
+  if (els.studioFavoriteBtn) {
+    const showFav = Boolean(tpl && !tpl.custom);
+    els.studioFavoriteBtn.hidden = !showFav;
+    if (showFav) {
+      const fav = isFavoriteTemplate(tpl);
+      const pending = state.favoritePendingIds.has(tpl.id);
+      els.studioFavoriteBtn.classList.toggle('is-favorited', fav);
+      els.studioFavoriteBtn.setAttribute('aria-pressed', String(fav));
+      els.studioFavoriteBtn.setAttribute('aria-label', fav ? `Remove ${tpl.title} from favorites` : `Add ${tpl.title} to favorites`);
+      els.studioFavoriteBtn.disabled = pending;
+      if (els.studioFavoriteLabel) {
+        els.studioFavoriteLabel.textContent = fav ? 'Favorited' : 'Favorite';
+      }
+    }
+  }
 
   // Motion-transfer lock when using Wiro on templates with motionUrl
   els.studioMotionNotice.hidden = !wiroMotionLocked;
   els.studioPrompt.disabled = wiroMotionLocked;
-  if (wiroMotionLocked && tpl && els.studioPrompt.value !== (tpl.prompt || '')) {
-    els.studioPrompt.value = tpl.prompt || '';
+  if (wiroMotionLocked && tpl && els.studioPrompt.value !== defaultDirection(tpl)) {
+    els.studioPrompt.value = defaultDirection(tpl);
     state.studio.prompt = els.studioPrompt.value;
     state.studio.previousPrompt = null;
   }
@@ -1559,7 +2065,7 @@ function syncStudioControls() {
   els.studioPromptCount.textContent = `${els.studioPrompt.value.length} / ${MAX_PROMPT_CHARS}`;
 
   // Reset template / undo enhance buttons
-  els.studioResetPromptBtn.hidden = wiroMotionLocked || !(tpl && els.studioPrompt.value.trim() !== (tpl.prompt || '').trim());
+  els.studioResetPromptBtn.hidden = wiroMotionLocked || !(tpl && els.studioPrompt.value.trim() !== defaultDirection(tpl).trim());
   els.studioUndoEnhanceBtn.hidden = wiroMotionLocked || state.studio.previousPrompt === null;
 
   // Enhance button state
@@ -1608,6 +2114,41 @@ function syncStudioControls() {
     els.providerBadgeFlow.className = 'provider-badge is-unavailable';
   }
 
+  const wiroWorkflow = getWiroWorkflow(tpl);
+  const compatibleWiroModels = getWiroModelsForWorkflow(wiroWorkflow);
+  const selectedWiroModel = resolveWiroModel(wiroWorkflow);
+  const wiroWorkflowLabel = WIRO_WORKFLOW_LABELS[wiroWorkflow] || 'Photo';
+  const showWiroModelPicker = state.studio.provider === 'wiro' && state.providers.wiro && compatibleWiroModels.length > 0;
+  const selectedWiroModelPriceText = selectedWiroModel ? formatMotionTransferPrice(selectedWiroModel, tpl) : '';
+  if (els.studioWiroModelWrap && els.studioWiroModel) {
+    els.studioWiroModelWrap.hidden = !showWiroModelPicker;
+    els.studioWiroModel.disabled = !showWiroModelPicker || state.studio.submitting;
+    if (showWiroModelPicker && selectedWiroModel) {
+      if (els.studioWiroModelLabel) {
+        els.studioWiroModelLabel.textContent = `Wiro ${wiroWorkflowLabel} Model`;
+      }
+      if (els.studioWiroModelPrice) {
+        els.studioWiroModelPrice.textContent = selectedWiroModelPriceText;
+        els.studioWiroModelPrice.hidden = !selectedWiroModelPriceText;
+      }
+      const optionsKey = compatibleWiroModels
+        .map((model) => `${model.id}\0${model.label}\0${formatMotionTransferPrice(model, tpl)}`)
+        .join('\n');
+      if (els.studioWiroModel.dataset.optionsKey !== optionsKey) {
+        els.studioWiroModel.innerHTML = '';
+        compatibleWiroModels.forEach((model) => {
+          const opt = document.createElement('option');
+          opt.value = model.id;
+          const displayPrice = formatMotionTransferPrice(model, tpl);
+          opt.textContent = displayPrice ? `${model.label} · ${displayPrice}` : model.label;
+          els.studioWiroModel.appendChild(opt);
+        });
+        els.studioWiroModel.dataset.optionsKey = optionsKey;
+      }
+      els.studioWiroModel.value = selectedWiroModel.id;
+    }
+  }
+
   state.studio.flowPhotoModel = normalizeFlowPhotoModel(state.studio.flowPhotoModel);
   const showFlowPhotoModel = isFlowPhotoSelected(tpl);
   if (els.studioFlowModelWrap && els.studioFlowModel) {
@@ -1616,15 +2157,64 @@ function syncStudioControls() {
     els.studioFlowModel.value = state.studio.flowPhotoModel;
   }
 
-  const noCompatibleProvider = !state.studio.provider;
+  const showWiroOfflinePricing = !state.providers.wiro && compatibleWiroModels.length > 0;
+  if (els.studioWiroPricingWrap && els.studioWiroPricingToggle && els.studioWiroPricingPanel && els.studioWiroPricingList) {
+    els.studioWiroPricingWrap.hidden = !showWiroOfflinePricing;
+    if (showWiroOfflinePricing) {
+      const modelCountLabel = `${compatibleWiroModels.length} ${compatibleWiroModels.length === 1 ? 'model' : 'models'}`;
+      if (els.studioWiroPricingTitle) {
+        els.studioWiroPricingTitle.textContent = `Wiro ${wiroWorkflowLabel} pricing`;
+      }
+      if (els.studioWiroPricingMeta) {
+        els.studioWiroPricingMeta.textContent = `Offline · ${modelCountLabel}`;
+      }
+      const expanded = Boolean(state.studio.wiroPricingExpanded);
+      els.studioWiroPricingToggle.setAttribute('aria-expanded', String(expanded));
+      els.studioWiroPricingPanel.hidden = !expanded;
+      const pricingKey = compatibleWiroModels
+        .map((model) => `${model.id}\0${model.label}\0${formatMotionTransferPrice(model, tpl)}`)
+        .join('\n');
+      if (els.studioWiroPricingList.dataset.optionsKey !== pricingKey) {
+        els.studioWiroPricingList.innerHTML = compatibleWiroModels
+          .map((model) => {
+            const displayPrice = formatMotionTransferPrice(model, tpl);
+            return `
+            <li class="wiro-pricing-item">
+              <span class="wiro-pricing-model">${escapeHtml(model.label)}</span>
+              <span class="wiro-pricing-price">${escapeHtml(displayPrice || 'Estimate unavailable')}</span>
+            </li>
+          `;
+          })
+          .join('');
+        els.studioWiroPricingList.dataset.optionsKey = pricingKey;
+      }
+    }
+  }
+
+  if (els.studioMotionEstimate) {
+    const motionSeconds = getTemplateDurationSeconds(tpl);
+    const showMotionEstimate = wiroMotionLocked && state.providers.wiro && Boolean(motionSeconds) && Boolean(selectedWiroModel?.price);
+    els.studioMotionEstimate.hidden = !showMotionEstimate;
+    els.studioMotionEstimate.textContent = showMotionEstimate
+      ? `Motion transfer estimate: ${selectedWiroModelPriceText}`
+      : '';
+  }
+
+  const noCompatibleProvider = !state.providers[state.studio.provider];
   if (state.meLoaded && noCompatibleProvider) {
     els.studioProviderAlert.hidden = false;
-    els.studioProviderAlert.textContent = 'No generation engine (Wiro or Flow) is currently available. Please try again later.';
+    els.studioProviderAlert.textContent = Object.values(state.providers).some(Boolean)
+      ? 'The original engine is offline. Select an available engine to continue.'
+      : 'No generation engine (Wiro or Flow) is currently available. Please try again later.';
   } else {
     els.studioProviderAlert.hidden = true;
   }
 
   // Submit button
+  if (els.studioKeepReference) {
+    els.studioKeepReference.checked = Boolean(state.studio.keepReference);
+    els.studioKeepReference.disabled = state.studio.submitting;
+  }
   els.studioAuthNote.hidden = Boolean(state.user);
   if (state.studio.submitting) {
     els.studioSubmitBtn.disabled = true;
@@ -1688,9 +2278,10 @@ async function handleStudioSubmit(event) {
 
   const tpl = state.studio.template;
   const wiroMotion = isWiroMotionTransferActive();
-  const promptText = wiroMotion
-    ? (tpl?.prompt || '').trim()
-    : els.studioPrompt.value.trim();
+  // Keep the catalog's full generation direction when its localized description is untouched.
+  const displayed = els.studioPrompt.value.trim();
+  const promptText = wiroMotion || (!tpl?.custom && displayed === defaultDirection(tpl).trim())
+    ? (tpl?.prompt || '').trim() : displayed;
 
   let valid = true;
 
@@ -1700,11 +2291,14 @@ async function handleStudioSubmit(event) {
     valid = false;
   }
 
-  if (!state.refPhoto.file) {
+  const hasLocalPhoto = Boolean(state.refPhoto.file);
+  const submittedReferenceJobId = !hasLocalPhoto ? state.studio.referenceJobId : null;
+
+  if (!hasLocalPhoto && !submittedReferenceJobId) {
     els.studioPhotoError.textContent = 'Please upload a JPEG or PNG reference photo (up to 5 MiB).';
     els.studioPhotoError.hidden = false;
     valid = false;
-  } else if (state.refPhoto.file.size > MAX_PHOTO_BYTES) {
+  } else if (hasLocalPhoto && state.refPhoto.file.size > MAX_PHOTO_BYTES) {
     els.studioPhotoError.textContent = 'Choose a JPEG or PNG photo up to 5 MiB.';
     els.studioPhotoError.hidden = false;
     valid = false;
@@ -1722,7 +2316,7 @@ async function handleStudioSubmit(event) {
     }
   }
 
-  if (!state.studio.provider) {
+  if (!state.studio.provider || !state.providers[state.studio.provider]) {
     els.studioFormError.textContent = 'No generation engine is currently available.';
     els.studioFormError.hidden = false;
     valid = false;
@@ -1738,8 +2332,20 @@ async function handleStudioSubmit(event) {
   formData.append('provider', state.studio.provider);
   if (isFlowPhotoSelected(tpl)) {
     formData.append('model', normalizeFlowPhotoModel(state.studio.flowPhotoModel));
+  } else if (state.studio.provider === 'wiro') {
+    const selectedWiroModel = resolveWiroModel(getWiroWorkflow(tpl));
+    if (selectedWiroModel) {
+      formData.append('model', selectedWiroModel.id);
+    }
   }
-  formData.append('photo', state.refPhoto.file);
+  if (hasLocalPhoto) {
+    formData.append('photo', state.refPhoto.file);
+  } else if (submittedReferenceJobId) {
+    formData.append('referenceJobId', submittedReferenceJobId);
+  }
+  if (state.studio.keepReference) {
+    formData.append('keepReference', 'true');
+  }
 
   state.studio.submitting = true;
   syncStudioControls();
@@ -1751,6 +2357,12 @@ async function handleStudioSubmit(event) {
     });
     const job = data.job;
     if (job && job.id) {
+      const sourceFile = hasLocalPhoto
+        ? state.refPhoto.file
+        : (submittedReferenceJobId ? state.jobSessionRefs.get(submittedReferenceJobId) : null);
+      if (sourceFile) {
+        state.jobSessionRefs.set(job.id, sourceFile);
+      }
       upsertJob(job);
       state.studio.activeJobId = job.id;
       renderNavCounts();
@@ -1764,6 +2376,7 @@ async function handleStudioSubmit(event) {
     }
   } catch (err) {
     if (err.status === 401) {
+      discardSessionReferences();
       state.user = null;
       renderHeaderAuth();
       openAuthModal('login', 'Your session expired. Sign in to submit this generation.');
@@ -1783,9 +2396,13 @@ function openAuthModal(mode = 'login', contextNote = '', pendingAction = null) {
   state.authModal.mode = mode === 'register' ? 'register' : 'login';
   state.authModal.pendingAction = pendingAction;
   els.authError.hidden = true;
+  els.authEmail.removeAttribute('aria-invalid');
+  els.authPassword.removeAttribute('aria-invalid');
   els.authPassword.value = '';
   els.authPassword.type = 'password';
   els.authPasswordToggle.textContent = 'Show';
+  els.authPasswordToggle.setAttribute('aria-label', 'Show password');
+  els.authPasswordToggle.setAttribute('aria-pressed', 'false');
 
   if (contextNote) {
     els.authContextNote.textContent = contextNote;
@@ -1795,13 +2412,12 @@ function openAuthModal(mode = 'login', contextNote = '', pendingAction = null) {
   }
 
   syncAuthModalMode();
-  openModal('auth-modal');
-  els.authEmail.focus();
+  openModal('auth-modal', { initialFocus: els.authEmail });
 }
 
 function syncAuthModalMode() {
   const isRegister = state.authModal.mode === 'register';
-  els.authModalTitle.textContent = isRegister ? 'Create your studio account' : 'Sign in to Portrait Studio';
+  els.authModalTitle.textContent = isRegister ? `Create your ${BRAND_NAME} account` : `Sign in to ${BRAND_NAME}`;
   els.authPassword.autocomplete = isRegister ? 'new-password' : 'current-password';
   els.authPasswordHint.textContent = isRegister ? 'Use 8–256 characters' : '8–256 characters';
   els.authSubmitBtn.textContent = state.authModal.submitting
@@ -1823,14 +2439,21 @@ async function handleAuthSubmit(event) {
   const email = els.authEmail.value.trim();
   const password = els.authPassword.value;
 
+  els.authEmail.removeAttribute('aria-invalid');
+  els.authPassword.removeAttribute('aria-invalid');
+
   if (!email || email.length > 254 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     els.authError.textContent = 'Enter a valid email address.';
     els.authError.hidden = false;
+    els.authEmail.setAttribute('aria-invalid', 'true');
+    els.authEmail.focus({ preventScroll: true });
     return;
   }
   if (password.length < MIN_PASSWORD_CHARS || password.length > MAX_PASSWORD_CHARS) {
     els.authError.textContent = 'Use a password between 8 and 256 characters.';
     els.authError.hidden = false;
+    els.authPassword.setAttribute('aria-invalid', 'true');
+    els.authPassword.focus({ preventScroll: true });
     return;
   }
 
@@ -1853,7 +2476,7 @@ async function handleAuthSubmit(event) {
     await Promise.all([loadMe(), loadTemplates()]);
     await loadJobs({ silent: false });
 
-    showToast(state.authModal.mode === 'register' ? 'Account created. Welcome to Portrait Studio.' : 'Signed in.', 'success');
+    showToast(state.authModal.mode === 'register' ? `Account created. Welcome to ${BRAND_NAME}.` : 'Signed in.', 'success');
 
     if (typeof pending === 'function') {
       pending();
@@ -1876,6 +2499,12 @@ async function handleLogout() {
 
   state.user = null;
   state.jobs = [];
+  state.favoriteIds.clear();
+  state.favoritePendingIds.clear();
+  if (state.filters.category === '__favorites__') {
+    state.filters.category = 'all';
+  }
+  discardSessionReferences();
   stopPolling();
   renderHeaderAuth();
   renderNavCounts();
@@ -1906,8 +2535,7 @@ function openPresetModal(initial = {}) {
 
   syncPresetModalKind();
   syncPresetModalEnhanceState();
-  openModal('preset-modal');
-  els.presetTitle.focus();
+  openModal('preset-modal', { initialFocus: els.presetTitle });
 }
 
 function syncPresetModalKind() {
@@ -1989,7 +2617,7 @@ async function handlePresetSubmit(event) {
       method: 'POST',
       json: { title, prompt, kind },
     });
-    const shouldOpenInStudio = state.presetModal.openInStudioAfter || openModals.includes('studio-modal');
+    const shouldOpenInStudio = state.presetModal.openInStudioAfter || isModalOpen('studio-modal');
     closeModal('preset-modal');
     await loadTemplates();
     showToast(`Preset "${title}" saved.`, 'success');
@@ -2083,8 +2711,12 @@ function renderLightbox() {
   const video = isVideoJob(job);
   const modelLabel = getJobModelLabel(job);
   els.lightboxKind.textContent = video ? 'Video' : 'Photo';
+  els.lightboxTitle.toggleAttribute('data-no-translate', isCustomJob(job));
   els.lightboxTitle.textContent = job.title || (video ? 'Studio Motion' : 'Studio Portrait');
   els.lightboxDate.textContent = [modelLabel, formatTimestamp(job.createdAt)].filter(Boolean).join(' · ');
+  if (els.lightboxCompareBtn) {
+    els.lightboxCompareBtn.hidden = video || getComparablePhotoJobs().length < 2;
+  }
   els.lightboxDownload.href = resultHref;
 
   if (video) {
@@ -2105,18 +2737,298 @@ function stepLightbox(delta) {
   renderLightbox();
 }
 
+/* ------------------------ Side-by-Side Comparison ------------------------- */
+
+function getComparablePhotoJobs() {
+  return state.jobs.filter((job) => isJobCompleted(job) && !isVideoJob(job) && Boolean(safeUrl(job.resultUrl)));
+}
+
+function getJobModelDisplay(job) {
+  if (!job) return '';
+  const providerRaw = String(job.provider || '').toLowerCase();
+  const providerLabel = providerRaw === 'wiro' ? 'Wiro' : (providerRaw === 'flow' ? 'Flow' : '');
+  const modelLabel = getJobModelLabel(job);
+  if (providerLabel && modelLabel) return `${providerLabel} · ${modelLabel}`;
+  if (modelLabel) return modelLabel;
+  if (providerLabel) return providerLabel;
+  return 'Default model';
+}
+
+function isCustomJob(job) {
+  return Boolean(job.templateId && !state.templates.some(t => !t.custom && t.id === job.templateId));
+}
+
+function getJobPromptDisplay(job) {
+  if (!job) return '';
+  const text = typeof job.direction === 'string' && job.direction.trim()
+    ? job.direction.trim()
+    : (typeof job.prompt === 'string' ? job.prompt.trim() : '');
+  const template = state.templates.find(t => !t.custom && t.id === job.templateId);
+  if (template && text === template.prompt) return defaultDirection(template);
+  return text || 'No prompt recorded.';
+}
+
+function clampComparePan() {
+  const zoom = state.compare.zoom;
+  if (zoom <= 1) {
+    state.compare.panX = 0;
+    state.compare.panY = 0;
+    return;
+  }
+  const maxPan = (zoom - 1) * 50;
+  state.compare.panX = Math.max(-maxPan, Math.min(maxPan, state.compare.panX));
+  state.compare.panY = Math.max(-maxPan, Math.min(maxPan, state.compare.panY));
+}
+
+function applyCompareTransform() {
+  const { zoom, panX, panY } = state.compare;
+  const transform = `translate(${panX.toFixed(2)}%, ${panY.toFixed(2)}%) scale(${zoom.toFixed(2)})`;
+  [els.compareImgLeft, els.compareImgRight].forEach((img) => {
+    if (img) img.style.transform = transform;
+  });
+  const zoomed = zoom > 1.001;
+  [els.compareViewportLeft, els.compareViewportRight].forEach((vp) => {
+    if (vp) vp.classList.toggle('is-zoomed', zoomed);
+  });
+  if (els.compareZoomRange) els.compareZoomRange.value = String(zoom);
+  if (els.compareZoomValue) els.compareZoomValue.textContent = `${Math.round(zoom * 100)}%`;
+  if (els.compareZoomOut) els.compareZoomOut.disabled = zoom <= 1;
+  if (els.compareZoomIn) els.compareZoomIn.disabled = zoom >= 4;
+  if (els.compareZoomReset) els.compareZoomReset.hidden = !zoomed && panX === 0 && panY === 0;
+}
+
+function setCompareZoom(nextZoom) {
+  const clamped = Math.max(1, Math.min(4, Math.round(nextZoom * 4) / 4));
+  state.compare.zoom = clamped;
+  clampComparePan();
+  applyCompareTransform();
+}
+
+function resetCompareZoom() {
+  state.compare.zoom = 1;
+  state.compare.panX = 0;
+  state.compare.panY = 0;
+  applyCompareTransform();
+}
+
+function openCompareModal(preferredLeftId = null) {
+  const photos = getComparablePhotoJobs();
+  if (photos.length < 2) {
+    showToast('Generate at least two completed photos to compare side by side.');
+    return;
+  }
+
+  if (isModalOpen('lightbox-modal')) {
+    closeModal('lightbox-modal');
+  }
+
+  const leftMatch = preferredLeftId && photos.find((p) => p.id === preferredLeftId);
+  const leftJob = leftMatch || photos[0];
+  const rightJob = photos.find((p) => p.id !== leftJob.id) || photos[1];
+
+  state.compare.leftJobId = leftJob.id;
+  state.compare.rightJobId = rightJob.id;
+  state.compare.zoom = 1;
+  state.compare.panX = 0;
+  state.compare.panY = 0;
+
+  renderCompareModal();
+  openModal('compare-modal');
+}
+
+function populateCompareSelect(selectEl, photos, selectedId) {
+  if (!selectEl) return;
+  selectEl.innerHTML = '';
+  photos.forEach((job, idx) => {
+    const opt = document.createElement('option');
+    opt.value = job.id;
+    const parts = [job.title || `Photo ${idx + 1}`];
+    const modelLabel = getJobModelLabel(job);
+    if (modelLabel) parts.push(modelLabel);
+    const ts = formatTimestamp(job.createdAt);
+    if (ts) parts.push(ts);
+    opt.textContent = parts.join(' · ');
+    selectEl.appendChild(opt);
+  });
+  if (selectedId) {
+    selectEl.value = selectedId;
+  }
+}
+
+function renderComparePane(job, imgEl, modelEl, promptEl) {
+  if (!job) return;
+  const href = safeUrl(job.resultUrl);
+  if (imgEl && href) {
+    imgEl.src = href;
+    imgEl.alt = job.title || 'Completed photo';
+  }
+  if (modelEl) {
+    modelEl.textContent = getJobModelDisplay(job);
+  }
+  if (promptEl) {
+    promptEl.textContent = getJobPromptDisplay(job);
+  }
+}
+
+function renderCompareModal() {
+  const photos = getComparablePhotoJobs();
+  if (photos.length < 2) {
+    if (isModalOpen('compare-modal')) {
+      closeModal('compare-modal');
+    }
+    return;
+  }
+
+  let leftJob = photos.find((p) => p.id === state.compare.leftJobId);
+  if (!leftJob) {
+    leftJob = photos[0];
+    state.compare.leftJobId = leftJob.id;
+  }
+  let rightJob = photos.find((p) => p.id === state.compare.rightJobId);
+  if (!rightJob) {
+    rightJob = photos.find((p) => p.id !== leftJob.id) || photos[1];
+    state.compare.rightJobId = rightJob.id;
+  }
+
+  populateCompareSelect(els.compareSelectLeft, photos, leftJob.id);
+  populateCompareSelect(els.compareSelectRight, photos, rightJob.id);
+  renderComparePane(leftJob, els.compareImgLeft, els.compareModelLeft, els.comparePromptLeft);
+  renderComparePane(rightJob, els.compareImgRight, els.compareModelRight, els.comparePromptRight);
+  applyCompareTransform();
+}
+
+function bindCompareViewport(viewportEl) {
+  if (!viewportEl) return;
+  let dragging = false;
+  let pointerId = null;
+  let startX = 0;
+  let startY = 0;
+  let startPanX = 0;
+  let startPanY = 0;
+
+  viewportEl.addEventListener('pointerdown', (event) => {
+    if (state.compare.zoom <= 1) return;
+    dragging = true;
+    pointerId = event.pointerId;
+    startX = event.clientX;
+    startY = event.clientY;
+    startPanX = state.compare.panX;
+    startPanY = state.compare.panY;
+    viewportEl.classList.add('is-dragging');
+    try {
+      viewportEl.setPointerCapture(pointerId);
+    } catch {
+      // Ignore capture errors on synthetic events
+    }
+  });
+
+  viewportEl.addEventListener('pointermove', (event) => {
+    if (!dragging || event.pointerId !== pointerId) return;
+    const rect = viewportEl.getBoundingClientRect();
+    if (!rect.width || !rect.height) return;
+    const dxPct = ((event.clientX - startX) / rect.width) * 100;
+    const dyPct = ((event.clientY - startY) / rect.height) * 100;
+    state.compare.panX = startPanX + dxPct;
+    state.compare.panY = startPanY + dyPct;
+    clampComparePan();
+    applyCompareTransform();
+  });
+
+  const endDrag = (event) => {
+    if (!dragging || (pointerId !== null && event.pointerId !== pointerId)) return;
+    dragging = false;
+    pointerId = null;
+    viewportEl.classList.remove('is-dragging');
+  };
+
+  viewportEl.addEventListener('pointerup', endDrag);
+  viewportEl.addEventListener('pointercancel', endDrag);
+
+  viewportEl.addEventListener('dblclick', () => {
+    if (state.compare.zoom > 1) {
+      resetCompareZoom();
+    } else {
+      setCompareZoom(2);
+    }
+  });
+
+  viewportEl.addEventListener('wheel', (event) => {
+    if (!event.ctrlKey && !event.metaKey && state.compare.zoom <= 1) return;
+    event.preventDefault();
+    const delta = event.deltaY < 0 ? 0.25 : -0.25;
+    setCompareZoom(state.compare.zoom + delta);
+  }, { passive: false });
+}
+
 /* ----------------------------- Modal Helpers ------------------------------ */
 
 const openModals = [];
+const FOCUSABLE_SELECTOR = [
+  'a[href]',
+  'button:not([disabled])',
+  'input:not([disabled]):not([type="hidden"])',
+  'select:not([disabled])',
+  'textarea:not([disabled])',
+  '[tabindex]:not([tabindex="-1"])',
+].join(', ');
 
-function openModal(id) {
+function isModalOpen(id) {
+  return openModals.some((entry) => entry.id === id);
+}
+
+function getModalDialog(backdrop) {
+  return backdrop?.querySelector('[role="dialog"], [role="alertdialog"]') || backdrop;
+}
+
+function getModalFocusable(container) {
+  if (!container) return [];
+  return Array.from(container.querySelectorAll(FOCUSABLE_SELECTOR)).filter((node) => {
+    if (!(node instanceof HTMLElement)) return false;
+    if (node.hidden || node.closest('[hidden]')) return false;
+    const style = window.getComputedStyle(node);
+    return style.display !== 'none' && style.visibility !== 'hidden';
+  });
+}
+
+function focusSafely(el) {
+  if (!(el instanceof HTMLElement) || !el.isConnected) return;
+  try {
+    el.focus({ preventScroll: true });
+  } catch {
+    el.focus();
+  }
+}
+
+function openModal(id, { initialFocus = null } = {}) {
   const el = $(id);
   if (!el) return;
-  el.hidden = false;
-  if (!openModals.includes(id)) {
-    openModals.push(id);
+
+  const existingIdx = openModals.findIndex((entry) => entry.id === id);
+  const wasOpen = existingIdx >= 0;
+  let opener = document.activeElement instanceof HTMLElement ? document.activeElement : null;
+  if (wasOpen) {
+    opener = openModals[existingIdx].opener;
+    openModals.splice(existingIdx, 1);
   }
+
+  el.hidden = false;
+  openModals.push({ id, opener });
   document.body.classList.add('modal-open');
+
+  if (!wasOpen) {
+    const scrollArea = el.querySelector('.modal-body, .studio-layout');
+    if (scrollArea) {
+      scrollArea.scrollTop = 0;
+    }
+  }
+
+  const dialog = getModalDialog(el);
+  if (initialFocus instanceof HTMLElement && !initialFocus.hidden && !initialFocus.disabled) {
+    focusSafely(initialFocus);
+  } else if (!wasOpen || !dialog.contains(document.activeElement)) {
+    const focusables = getModalFocusable(dialog);
+    focusSafely(focusables[0] || dialog);
+  }
 }
 
 function closeModal(id) {
@@ -2125,11 +3037,32 @@ function closeModal(id) {
   el.hidden = true;
   if (id === 'lightbox-modal') {
     els.lightboxMedia.innerHTML = '';
+  } else if (id === 'studio-modal') {
+    state.studio.wiroPricingExpanded = false;
+  } else if (id === 'compare-modal') {
+    resetCompareZoom();
   }
-  const idx = openModals.lastIndexOf(id);
-  if (idx >= 0) openModals.splice(idx, 1);
+
+  let closedEntry = null;
+  for (let i = openModals.length - 1; i >= 0; i -= 1) {
+    if (openModals[i].id === id) {
+      [closedEntry] = openModals.splice(i, 1);
+      break;
+    }
+  }
+
   if (openModals.length === 0) {
     document.body.classList.remove('modal-open');
+  }
+
+  const opener = closedEntry?.opener;
+  if (opener && opener.isConnected && !opener.hidden && !opener.closest('[hidden]') && !opener.disabled) {
+    focusSafely(opener);
+  } else if (openModals.length > 0) {
+    const topBackdrop = $(openModals[openModals.length - 1].id);
+    const topDialog = getModalDialog(topBackdrop);
+    const focusables = getModalFocusable(topDialog);
+    focusSafely(focusables[0] || topDialog);
   }
 }
 
@@ -2184,7 +3117,19 @@ function bindEvents() {
     });
   });
 
+  if (els.historyCompareBtn) {
+    els.historyCompareBtn.addEventListener('click', () => openCompareModal());
+  }
+
   // Studio Composer events
+  if (els.studioFavoriteBtn) {
+    els.studioFavoriteBtn.addEventListener('click', () => {
+      if (state.studio.template && !state.studio.template.custom) {
+        toggleTemplateFavorite(state.studio.template);
+      }
+    });
+  }
+
   els.studioNewPresetBtn.addEventListener('click', () => {
     openPresetModal({
       kind: state.studio.kind,
@@ -2195,7 +3140,7 @@ function bindEvents() {
   els.studioTemplateSelect.addEventListener('change', () => {
     const chosen = state.templates.find((t) => t.id === els.studioTemplateSelect.value);
     if (chosen) {
-      openStudioWithTemplate(chosen);
+      openStudioWithTemplate(chosen, { preserveReferenceJob: true });
     }
   });
 
@@ -2234,6 +3179,11 @@ function bindEvents() {
 
   els.replacePhotoBtn.addEventListener('click', () => els.studioPhotoInput.click());
   els.removePhotoBtn.addEventListener('click', clearReferencePhoto);
+  if (els.studioKeepReference) {
+    els.studioKeepReference.addEventListener('change', () => {
+      state.studio.keepReference = Boolean(els.studioKeepReference.checked);
+    });
+  }
 
   els.studioPrompt.addEventListener('input', () => {
     state.studio.prompt = els.studioPrompt.value;
@@ -2243,7 +3193,7 @@ function bindEvents() {
 
   els.studioResetPromptBtn.addEventListener('click', () => {
     if (!state.studio.template) return;
-    state.studio.prompt = state.studio.template.prompt || '';
+    state.studio.prompt = defaultDirection(state.studio.template);
     state.studio.previousPrompt = null;
     els.studioPrompt.value = state.studio.prompt;
     syncStudioControls();
@@ -2277,9 +3227,28 @@ function bindEvents() {
     });
   });
 
+  if (els.studioWiroModel) {
+    els.studioWiroModel.addEventListener('change', () => {
+      const workflow = getWiroWorkflow();
+      const compatible = getWiroModelsForWorkflow(workflow);
+      const chosen = compatible.find((model) => model.id === els.studioWiroModel.value);
+      if (chosen) {
+        state.studio.wiroModels[workflow] = chosen.id;
+      }
+      syncStudioControls();
+    });
+  }
+
   if (els.studioFlowModel) {
     els.studioFlowModel.addEventListener('change', () => {
       state.studio.flowPhotoModel = normalizeFlowPhotoModel(els.studioFlowModel.value);
+      syncStudioControls();
+    });
+  }
+
+  if (els.studioWiroPricingToggle) {
+    els.studioWiroPricingToggle.addEventListener('click', () => {
+      state.studio.wiroPricingExpanded = !state.studio.wiroPricingExpanded;
       syncStudioControls();
     });
   }
@@ -2291,8 +3260,20 @@ function bindEvents() {
     tab.addEventListener('click', () => {
       state.authModal.mode = tab.dataset.authMode;
       els.authError.hidden = true;
+      els.authEmail.removeAttribute('aria-invalid');
+      els.authPassword.removeAttribute('aria-invalid');
       syncAuthModalMode();
     });
+  });
+
+  els.authEmail.addEventListener('input', () => {
+    els.authEmail.removeAttribute('aria-invalid');
+    els.authError.hidden = true;
+  });
+
+  els.authPassword.addEventListener('input', () => {
+    els.authPassword.removeAttribute('aria-invalid');
+    els.authError.hidden = true;
   });
 
   els.authPasswordToggle.addEventListener('click', () => {
@@ -2300,6 +3281,7 @@ function bindEvents() {
     els.authPassword.type = showing ? 'password' : 'text';
     els.authPasswordToggle.textContent = showing ? 'Show' : 'Hide';
     els.authPasswordToggle.setAttribute('aria-label', showing ? 'Show password' : 'Hide password');
+    els.authPasswordToggle.setAttribute('aria-pressed', String(!showing));
   });
 
   els.authForm.addEventListener('submit', handleAuthSubmit);
@@ -2328,6 +3310,57 @@ function bindEvents() {
   // Lightbox navigation
   els.lightboxPrev.addEventListener('click', () => stepLightbox(-1));
   els.lightboxNext.addEventListener('click', () => stepLightbox(1));
+  if (els.lightboxCompareBtn) {
+    els.lightboxCompareBtn.addEventListener('click', () => {
+      const jobId = state.lightbox.jobIds[state.lightbox.index];
+      openCompareModal(jobId || null);
+    });
+  }
+  if (els.lightboxVariationBtn) {
+    els.lightboxVariationBtn.addEventListener('click', () => {
+      const jobId = state.lightbox.jobIds[state.lightbox.index];
+      const job = state.jobs.find((j) => j.id === jobId);
+      if (job) openStudioForVariation(job);
+    });
+  }
+
+  // Side-by-side comparison events
+  if (els.compareSelectLeft) {
+    els.compareSelectLeft.addEventListener('change', () => {
+      state.compare.leftJobId = els.compareSelectLeft.value;
+      renderCompareModal();
+    });
+  }
+  if (els.compareSelectRight) {
+    els.compareSelectRight.addEventListener('change', () => {
+      state.compare.rightJobId = els.compareSelectRight.value;
+      renderCompareModal();
+    });
+  }
+  if (els.compareZoomOut) {
+    els.compareZoomOut.addEventListener('click', () => setCompareZoom(state.compare.zoom - 0.25));
+  }
+  if (els.compareZoomIn) {
+    els.compareZoomIn.addEventListener('click', () => setCompareZoom(state.compare.zoom + 0.25));
+  }
+  if (els.compareZoomRange) {
+    els.compareZoomRange.addEventListener('input', () => {
+      setCompareZoom(Number(els.compareZoomRange.value));
+    });
+  }
+  if (els.compareZoomReset) {
+    els.compareZoomReset.addEventListener('click', resetCompareZoom);
+  }
+  if (els.compareSwapBtn) {
+    els.compareSwapBtn.addEventListener('click', () => {
+      const prevLeft = state.compare.leftJobId;
+      state.compare.leftJobId = state.compare.rightJobId;
+      state.compare.rightJobId = prevLeft;
+      renderCompareModal();
+    });
+  }
+  bindCompareViewport(els.compareViewportLeft);
+  bindCompareViewport(els.compareViewportRight);
 
   // Modal close buttons & backdrop click
   document.querySelectorAll('[data-close-modal]').forEach((btn) => {
@@ -2342,14 +3375,35 @@ function bindEvents() {
     });
   });
 
-  // Global keyboard shortcuts
+  // Global keyboard shortcuts & modal focus trap
   document.addEventListener('keydown', (event) => {
     if (openModals.length === 0) return;
-    const topModal = openModals[openModals.length - 1];
+    const topModal = openModals[openModals.length - 1].id;
 
     if (event.key === 'Escape') {
       event.preventDefault();
       closeModal(topModal);
+    } else if (event.key === 'Tab') {
+      const topBackdrop = $(topModal);
+      const dialog = getModalDialog(topBackdrop);
+      const focusables = getModalFocusable(dialog);
+      if (focusables.length === 0) {
+        event.preventDefault();
+        focusSafely(dialog);
+        return;
+      }
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      const active = document.activeElement;
+      if (event.shiftKey) {
+        if (active === first || !dialog.contains(active)) {
+          event.preventDefault();
+          focusSafely(last);
+        }
+      } else if (active === last || !dialog.contains(active)) {
+        event.preventDefault();
+        focusSafely(first);
+      }
     } else if (topModal === 'lightbox-modal') {
       if (event.key === 'ArrowLeft') {
         event.preventDefault();
@@ -2357,6 +3411,28 @@ function bindEvents() {
       } else if (event.key === 'ArrowRight') {
         event.preventDefault();
         stepLightbox(1);
+      }
+    } else if (topModal === 'compare-modal') {
+      const targetTag = event.target instanceof HTMLElement ? event.target.tagName : '';
+      if (targetTag === 'SELECT' || targetTag === 'INPUT' || targetTag === 'TEXTAREA') return;
+      if (event.key === '+' || event.key === '=') {
+        event.preventDefault();
+        setCompareZoom(state.compare.zoom + 0.25);
+      } else if (event.key === '-') {
+        event.preventDefault();
+        setCompareZoom(state.compare.zoom - 0.25);
+      } else if (event.key === '0') {
+        event.preventDefault();
+        resetCompareZoom();
+      } else if (state.compare.zoom > 1 && ['ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].includes(event.key)) {
+        event.preventDefault();
+        const step = 10;
+        if (event.key === 'ArrowLeft') state.compare.panX += step;
+        if (event.key === 'ArrowRight') state.compare.panX -= step;
+        if (event.key === 'ArrowUp') state.compare.panY += step;
+        if (event.key === 'ArrowDown') state.compare.panY -= step;
+        clampComparePan();
+        applyCompareTransform();
       }
     }
   });
@@ -2372,6 +3448,20 @@ function bindEvents() {
 /* ------------------------------- Bootstrap -------------------------------- */
 
 async function init() {
+  let previousLocale = getLocale();
+  onLocaleChange(locale => {
+    const tpl = state.studio.template;
+    if (tpl && !tpl.custom && els.studioPrompt.value === defaultDirection(tpl,previousLocale)) {
+      state.studio.prompt = defaultDirection(tpl,locale);
+      els.studioPrompt.value = state.studio.prompt;
+    }
+    previousLocale = locale;
+    renderGallery();
+    renderHistoryView();
+    syncStudioControls();
+    if (isModalOpen('compare-modal')) renderCompareModal();
+    if (isModalOpen('lightbox-modal')) renderLightbox();
+  });
   bindEvents();
   renderReferencePhotoUI();
   renderHeaderAuth();

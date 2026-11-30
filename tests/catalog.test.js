@@ -19,6 +19,7 @@ test('every built-in template has a unique route, a supported workflow and a usa
     if (item.image?.startsWith('/')) await access(resolve('public','.'+item.image));
     if (item.motionUrl) {
       assert.equal(item.kind,'video',item.id);
+      assert.ok(Number.isFinite(item.durationSeconds) && item.durationSeconds>0,item.id);
       assert.equal(new URL(item.motionUrl).origin,'https://static.albomika.pro',item.id);
     }
   }

@@ -49,6 +49,8 @@ Every entry in [catalog.json](./catalog.json) uses newly authored, original Engl
 - `aspectRatio` *(photo entries only)*: Exact aspect ratio retained from `PHOTO_TEMPLATES` (`3:4`, `9:16`, `4:5`, `2:3`, `4:3`, or `1:1`) for Wiro framing.
 - `motionUrl` *(dance video entries only)*: Exact verified public HTTPS driving-clip URL (`https://static.albomika.pro/dance/references/*.mp4`) retained from `DANCE_TEMPLATES` for Wiro Wan2.2 motion transfer. Omitted on `Photo Animation` (`animate`) templates so Wiro routes them through PixVerse Image-to-Video using `prompt`.
 
+Built-in Russian titles, categories and scene descriptions are keyed by the same IDs in `public/catalog-ru.js`. Each of the 39 motion references also includes `durationSeconds`, measured from its MP4 container with ffprobe on November 30, 2026. The studio uses that value to estimate Wiro motion transfer costs.
+
 ## Preview Images & Terms Compliance
 
 Per `https://personica.pro/terms` (§8.3–8.4), the rightsholder retains exclusive intellectual property rights over site graphic elements, prompt templates, and interface assets, and prohibits copying, reproducing, or redistributing them without prior written consent.

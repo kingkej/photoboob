@@ -1,8 +1,9 @@
+import { wiroModels } from './wiro-models.js';
 import catalog from '../catalog.json' with {type:'json'};
 import { auth, currentUser, publicUser } from './auth.js';
 import { Problem, json, requireThat, readJson, ordinaryPrompt, field, memberAllowance } from './common.js';
 import { enhance } from './providers.js';
-import { available, jobView, createJob, maintain, pollWiro, runner } from './jobs.js';
+import { available, jobView, createJob, recoverJob, maintain, pollWiro, runner } from './jobs.js';
 
 const templates = new Map(catalog.map(t => [t.id,t]));
 const presetView = p => ({id:p.id,title:p.title,prompt:p.prompt,kind:p.kind,custom:true,image:null,category:'My presets'});
@@ -17,12 +18,20 @@ async function route(req,env) {
   const method = req.method;
   if (method === 'POST' && ['/api/register','/api/login','/api/logout'].includes(path)) return auth(req,env,path.slice(5));
   const user = await currentUser(req,env);
-  if (method === 'GET' && path === '/api/me') return json({user:publicUser(user),providers:await available(env),textAvailable:Boolean(env.OPENROUTER_API_KEY)});
+  if (method === 'GET' && path === '/api/me') return json({user:publicUser(user),wiroModels,providers:await available(env),textAvailable:Boolean(env.OPENROUTER_API_KEY)});
   if (method === 'GET' && path === '/api/templates') {
     const presets = user ? (await env.DB.prepare('SELECT * FROM presets WHERE userId=? ORDER BY rowid DESC').bind(user.id).all()).results : [];
-    return json({templates:[...catalog,...presets.map(presetView)]});
+    const favorites = user ? (await env.DB.prepare('SELECT templateId FROM favorites WHERE userId=?').bind(user.id).all()).results : [];
+    return json({templates:[...catalog,...presets.map(presetView)],favoriteIds:favorites.map(f => f.templateId).filter(id=>templates.has(id))});
   }
   requireThat(user,401,'Sign in to continue.');
+  if (path.startsWith('/api/favorites/') && ['PUT','DELETE'].includes(method)) {
+    const id = path.slice('/api/favorites/'.length);
+    if (method === 'PUT') requireThat(templates.has(id),404,'Template not found.');
+    const sql = method === 'PUT' ? 'INSERT OR IGNORE INTO favorites(userId,templateId) VALUES(?,?)' : 'DELETE FROM favorites WHERE userId=? AND templateId=?';
+    await env.DB.prepare(sql).bind(user.id,id).run();
+    return json({ok:true});
+  }
   if (path === '/api/presets' && method === 'POST') {
     const body = await readJson(req), id = crypto.randomUUID();
     const title = field(body.title,'preset title',80), prompt = ordinaryPrompt(body.prompt,env), kind = body.kind;
@@ -48,12 +57,22 @@ async function route(req,env) {
     return json({jobs:results.map(jobView)});
   }
   if (path === '/api/jobs' && method === 'POST') {
-    return createJob(req,env,user,id => typeof id !== 'string' ? null : templates.get(id) || env.DB.prepare('SELECT * FROM presets WHERE userId=? AND id=?').bind(user.id,id).first());
+    return createJob(req,env,user,async id => {
+      if (typeof id !== 'string') return null;
+      if (/^creation-[a-f0-9-]{36}$/.test(id)) {
+        const old = await env.DB.prepare('SELECT * FROM jobs WHERE userId=? AND id=?').bind(user.id,id.slice(9)).first();
+        if (!old) return null;
+        // Resolve known built-ins first so motion and aspect-ratio routing survive variations.
+        return templates.get(old.templateId) || {id,title:old.title,kind:old.kind,prompt:jobView(old).direction};
+      }
+      return templates.get(id) || env.DB.prepare('SELECT * FROM presets WHERE userId=? AND id=?').bind(user.id,id).first();
+    });
   }
-  const match = /^\/api\/jobs\/([a-f0-9-]{36})(\/media)?$/.exec(path);
-  if (match && method === 'GET') {
+  const match = /^\/api\/jobs\/([a-f0-9-]{36})(\/media|\/recover)?$/.exec(path);
+  if (match && (match[2] === '/recover' ? method === 'POST' : method === 'GET')) {
     const job = await env.DB.prepare('SELECT * FROM jobs WHERE userId=? AND id=?').bind(user.id,match[1]).first();
     requireThat(job,404,'Job not found.');
+    if (match[2] === '/recover') return json({job:jobView(await recoverJob(env,job))});
     if (!match[2]) return json({job:jobView(await pollWiro(env,job))});
     requireThat(job.status === 'completed',404,'Result is unavailable.');
     const key = 'result/' + job.id;
