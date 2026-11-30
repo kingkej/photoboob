@@ -1,0 +1,8 @@
+node_modules/
+.wrangler/
+.local/
+.dev.vars*
+.env*
+dist/
+wrangler.remote.json
+.DS_Store

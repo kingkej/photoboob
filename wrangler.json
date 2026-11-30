@@ -1,0 +1,11 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "portrait-studio",
+  "main": "src/worker.js",
+  "compatibility_date": "2026-05-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": ["/api/*"] },
+  "d1_databases": [{"binding": "DB","database_name": "portrait-studio","database_id": "00000000-0000-0000-0000-000000000000","migrations_dir": "migrations"}],
+  "r2_buckets": [{"binding": "MEDIA", "bucket_name": "portrait-studio-media"}],
+  "triggers": {"crons": ["*/5 * * * *"]}
+}

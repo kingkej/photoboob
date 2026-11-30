@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f6f4ef">
+  <title>Portrait Studio — AI Photo &amp; Motion Lookbook</title>
+  <meta name="description" content="Browse curated editorial portrait and motion looks, upload a reference photo, customize or enhance prompts, and generate studio results.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#gallery" class="brand" id="brand-link" aria-label="Portrait Studio home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 32 32" width="28" height="28" fill="none">
+            <rect width="32" height="32" rx="8" fill="#161513"/>
+            <circle cx="16" cy="16" r="8.5" stroke="#F6F4EF" stroke-width="1.75"/>
+            <circle cx="16" cy="16" r="3.25" fill="#C69563"/>
+            <path d="M16 7.5V11.2M23.36 11.75L20.15 13.6M23.36 20.25L20.15 18.4M16 24.5V20.8M8.64 20.25L11.85 18.4M8.64 11.75L11.85 13.6" stroke="#F6F4EF" stroke-width="1.35" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="brand-name">Portrait Studio</span>
+      </a>
+
+      <nav class="primary-nav" aria-label="Studio views">
+        <button type="button" class="nav-tab is-active" data-view="gallery" aria-current="page">
+          <span>Lookbook</span>
+        </button>
+        <button type="button" class="nav-tab" data-view="presets">
+          <span>My Presets</span>
+          <span class="nav-count" id="nav-presets-count" hidden>0</span>
+        </button>
+        <button type="button" class="nav-tab" data-view="history">
+          <span>Creations</span>
+          <span class="nav-pulse" id="nav-active-pulse" hidden aria-label="Active generation in progress"></span>
+          <span class="nav-count" id="nav-history-count" hidden>0</span>
+        </button>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn-primary btn-sm" id="open-studio-btn">
+          <svg viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true">
+            <path d="M10 4.5V15.5M4.5 10H15.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+          <span>Create</span>
+        </button>
+
+        <div class="auth-slot" id="auth-slot">
+          <button type="button" class="btn btn-ghost btn-sm" id="header-signin-btn">Sign in</button>
+          <button type="button" class="btn btn-secondary btn-sm hide-xs" id="header-register-btn">Create account</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="main-content">
+    <!-- Global Provider Warning Banner (only shown if no providers are available) -->
+    <div class="container" id="global-notice-wrap" hidden>
+      <div class="studio-banner" id="global-notice" role="status"></div>
+    </div>
+
+    <!-- VIEW 1: LOOKBOOK GALLERY -->
+    <section class="view-section" id="view-gallery" aria-labelledby="gallery-heading">
+      <div class="container">
+        <div class="hero-lead">
+          <h1 id="gallery-heading" class="visually-hidden">Portrait Studio Lookbook</h1>
+          <div class="entry-tiles" id="entry-tiles" aria-label="Studio modes">
+            <div class="entry-tile-skeleton" aria-hidden="true"></div>
+            <div class="entry-tile-skeleton" aria-hidden="true"></div>
+            <div class="entry-tile-skeleton" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <div class="gallery-toolbar" id="gallery-toolbar" aria-label="Filter styles">
+          <div class="toolbar-top">
+            <div class="kind-segment" role="tablist" aria-label="Media type">
+              <button type="button" class="segment-btn is-active" data-kind="all" role="tab" aria-selected="true">
+                All <span class="segment-count" id="count-kind-all"></span>
+              </button>
+              <button type="button" class="segment-btn" data-kind="photo" role="tab" aria-selected="false">
+                Photo <span class="segment-count" id="count-kind-photo"></span>
+              </button>
+              <button type="button" class="segment-btn" data-kind="video" role="tab" aria-selected="false">
+                Video <span class="segment-count" id="count-kind-video"></span>
+              </button>
+            </div>
+
+            <div class="toolbar-right">
+              <div class="search-field">
+                <svg class="search-icon" viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true">
+                  <circle cx="9" cy="9" r="5.75" stroke="currentColor" stroke-width="1.6"/>
+                  <path d="M13.5 13.5L17 17" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                </svg>
+                <input type="search" id="gallery-search" class="search-input" placeholder="Search styles…" autocomplete="off" aria-label="Search styles">
+                <button type="button" class="search-clear" id="gallery-search-clear" hidden aria-label="Clear search">&times;</button>
+              </div>
+
+              <button type="button" class="btn btn-secondary btn-sm" id="toolbar-new-preset-btn">
+                <svg viewBox="0 0 20 20" width="15" height="15" fill="none" aria-hidden="true">
+                  <path d="M10 4.5V15.5M4.5 10H15.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+                </svg>
+                <span>New Preset</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="category-rail" id="category-rail" role="tablist" aria-label="Style categories">
+            <!-- Category pills rendered dynamically -->
+          </div>
+        </div>
+
+        <div class="gallery-meta-row" id="gallery-meta-row" hidden>
+          <p class="gallery-results-label" id="gallery-results-label"></p>
+          <button type="button" class="link-btn" id="reset-filters-inline" hidden>Clear filters</button>
+        </div>
+
+        <div class="lookbook-grid" id="lookbook-grid" aria-live="polite">
+          <!-- Lookbook cards or skeletons rendered dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: MY PRESETS -->
+    <section class="view-section" id="view-presets" aria-labelledby="presets-heading" hidden>
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h1 id="presets-heading" class="section-title">My Presets</h1>
+          </div>
+          <div class="section-header-actions">
+            <button type="button" class="btn btn-primary" id="presets-new-btn">
+              <svg viewBox="0 0 20 20" width="16" height="16" fill="none" aria-hidden="true">
+                <path d="M10 4.5V15.5M4.5 10H15.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+              <span>Create Preset</span>
+            </button>
+          </div>
+        </div>
+
+        <div id="presets-content">
+          <!-- Rendered dynamically -->
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: CREATIONS / JOB HISTORY -->
+    <section class="view-section" id="view-history" aria-labelledby="history-heading" hidden>
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h1 id="history-heading" class="section-title">Creations</h1>
+          </div>
+          <div class="section-header-actions">
+            <button type="button" class="btn btn-secondary btn-sm" id="history-refresh-btn">
+              <svg viewBox="0 0 20 20" width="15" height="15" fill="none" aria-hidden="true">
+                <path d="M16.25 10A6.25 6.25 0 1 1 14.4 5.55M16.25 3.75V7.25H12.75" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span>Refresh</span>
+            </button>
+            <button type="button" class="btn btn-primary btn-sm" id="history-create-btn">New Generation</button>
+          </div>
+        </div>
+
+        <div class="history-toolbar" id="history-toolbar" hidden>
+          <div class="kind-segment" role="tablist" aria-label="Filter creations by status">
+            <button type="button" class="segment-btn is-active" data-job-filter="all" role="tab" aria-selected="true">All</button>
+            <button type="button" class="segment-btn" data-job-filter="completed" role="tab" aria-selected="false">Completed</button>
+            <button type="button" class="segment-btn" data-job-filter="active" role="tab" aria-selected="false">In Progress</button>
+            <button type="button" class="segment-btn" data-job-filter="failed" role="tab" aria-selected="false">Failed</button>
+          </div>
+        </div>
+
+        <div id="history-content" aria-live="polite">
+          <!-- Rendered dynamically -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span class="footer-brand">Portrait Studio</span>
+      <span class="footer-meta">Photo &amp; motion lookbook</span>
+    </div>
+  </footer>
+
+  <!-- MODAL 1: STUDIO COMPOSER -->
+  <div class="modal-backdrop" id="studio-modal" hidden>
+    <div class="modal-dialog modal-studio" role="dialog" aria-modal="true" aria-labelledby="studio-modal-title">
+      <div class="modal-header">
+        <div class="studio-modal-heading">
+          <span class="badge badge-kind" id="studio-kind-badge">Photo</span>
+          <h2 id="studio-modal-title" class="modal-title">Studio Composer</h2>
+        </div>
+        <button type="button" class="icon-btn" data-close-modal="studio-modal" aria-label="Close studio composer">
+          <svg viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden="true">
+            <path d="M5 5L15 15M15 5L5 15" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="studio-layout">
+        <!-- Left column: Selected Style Visual + Active Job Result -->
+        <div class="studio-visual-col">
+          <div class="studio-stage" id="studio-stage">
+            <!-- Dynamically displays selected template preview OR live job progress/result -->
+          </div>
+
+          <div class="studio-style-bar" id="studio-style-bar">
+            <div class="studio-style-info">
+              <span class="studio-style-cat" id="studio-style-category">Lookbook</span>
+              <strong class="studio-style-name" id="studio-style-name">Select a look</strong>
+            </div>
+            <div class="studio-style-actions">
+              <button type="button" class="btn btn-ghost btn-xs" id="studio-new-preset-btn">New preset</button>
+            </div>
+          </div>
+
+          <!-- Template selector for quick switching inside Studio -->
+          <div class="studio-style-picker" id="studio-style-picker">
+            <label class="field-label-inline" for="studio-template-select">Look</label>
+            <select id="studio-template-select" class="select-input" aria-label="Choose a look or preset"></select>
+          </div>
+        </div>
+
+        <!-- Right column: Upload, Prompt, Enhance, Engine & Generate -->
+        <form class="studio-form-col" id="studio-form" novalidate>
+          <!-- Reference Photo -->
+          <div class="form-group">
+            <div class="field-head">
+              <label class="field-label" for="studio-photo-input">1. Reference Photo</label>
+              <span class="field-hint">JPEG or PNG &middot; up to 5 MiB</span>
+            </div>
+
+            <div class="dropzone" id="studio-dropzone" tabindex="0" role="button" aria-label="Upload JPEG or PNG reference photo up to 5 MiB">
+              <input type="file" id="studio-photo-input" accept="image/jpeg,image/png,.jpg,.jpeg,.png" hidden>
+              <div class="dropzone-empty" id="dropzone-empty">
+                <div class="dropzone-icon" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="24" height="24" fill="none">
+                    <path d="M12 16V4M12 4L7.5 8.5M12 4L16.5 8.5M4 17V18.5C4 19.6 4.9 20.5 6 20.5H18C19.1 20.5 20 19.6 20 18.5V17" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </div>
+                <p class="dropzone-title">Drop a portrait here, or <span class="underline">browse</span></p>
+                <p class="dropzone-sub">JPEG or PNG up to 5 MiB</p>
+              </div>
+
+              <div class="dropzone-preview" id="dropzone-preview" hidden>
+                <img id="dropzone-preview-img" alt="Selected reference portrait">
+                <div class="dropzone-preview-meta">
+                  <p class="dropzone-filename" id="dropzone-filename"></p>
+                  <p class="dropzone-filesize" id="dropzone-filesize"></p>
+                  <div class="dropzone-preview-actions">
+                    <button type="button" class="btn btn-secondary btn-xs" id="replace-photo-btn">Replace</button>
+                    <button type="button" class="btn btn-ghost btn-xs" id="remove-photo-btn">Remove</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <p class="field-error" id="studio-photo-error" hidden></p>
+          </div>
+
+          <!-- Prompt & Enhance -->
+          <div class="form-group">
+            <div class="field-head">
+              <label class="field-label" for="studio-prompt">2. Prompt</label>
+              <div class="prompt-tools">
+                <button type="button" class="link-btn" id="studio-reset-prompt-btn" hidden>Reset template</button>
+                <button type="button" class="link-btn" id="studio-undo-enhance-btn" hidden>Undo enhance</button>
+                <button type="button" class="btn btn-tonal btn-xs" id="studio-enhance-btn">
+                  <svg viewBox="0 0 20 20" width="14" height="14" fill="none" aria-hidden="true">
+                    <path d="M10 2.5L11.7 7.3L16.5 9L11.7 10.7L10 15.5L8.3 10.7L3.5 9L8.3 7.3L10 2.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                  </svg>
+                  <span>Enhance</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="inline-alert is-info" id="studio-motion-notice" hidden role="status">
+              Motion comes from the reference video. Prompt editing and enhancement are disabled for Wiro motion transfer.
+            </div>
+
+            <textarea id="studio-prompt" class="textarea" rows="4" maxlength="2400" placeholder="Describe lighting, wardrobe, framing, and mood…" required></textarea>
+            <div class="field-foot">
+              <span class="field-hint" id="studio-enhance-hint"></span>
+              <div class="prompt-tools">
+                <span class="field-hint" id="studio-prompt-count">0 / 2400</span>
+                <button type="button" class="link-btn" id="studio-save-preset-btn">Save as preset</button>
+              </div>
+            </div>
+            <p class="field-error" id="studio-prompt-error" hidden></p>
+          </div>
+
+          <!-- Provider / Engine -->
+          <div class="form-group">
+            <div class="field-head">
+              <span class="field-label">3. Engine</span>
+            </div>
+
+            <div class="provider-grid" id="studio-provider-grid" role="radiogroup" aria-label="Generation engine">
+              <label class="provider-card" id="provider-card-wiro">
+                <input type="radio" name="provider" value="wiro" id="provider-wiro">
+                <span class="provider-top">
+                  <span class="provider-name">Wiro</span>
+                  <span class="provider-badge" id="provider-badge-wiro">Checking…</span>
+                </span>
+                <span class="provider-desc" id="provider-desc-wiro">Photos, video &amp; motion transfer</span>
+              </label>
+
+              <label class="provider-card" id="provider-card-flow">
+                <input type="radio" name="provider" value="flow" id="provider-flow">
+                <span class="provider-top">
+                  <span class="provider-name">Flow</span>
+                  <span class="provider-badge" id="provider-badge-flow">Checking…</span>
+                </span>
+                <span class="provider-desc">Prompt-driven photos &amp; video</span>
+              </label>
+            </div>
+
+            <div class="flow-model-picker" id="studio-flow-model-wrap" hidden>
+              <div class="field-head">
+                <label class="field-label" for="studio-flow-model">Flow Photo Model</label>
+              </div>
+              <select id="studio-flow-model" name="model" class="select-input studio-model-select">
+                <option value="nano2-lite" selected>Nano Banana 2 Lite</option>
+                <option value="nano21">Nano Banana 2.1</option>
+                <option value="nano-pro">Nano Banana Pro</option>
+              </select>
+            </div>
+
+            <div class="inline-alert" id="studio-provider-alert" hidden role="alert"></div>
+          </div>
+
+          <div class="inline-alert is-error" id="studio-form-error" hidden role="alert"></div>
+
+          <div class="studio-submit-bar">
+            <div class="studio-auth-note" id="studio-auth-note" hidden>
+              Sign in to generate — your photo and prompt stay right here.
+            </div>
+            <button type="submit" class="btn btn-primary btn-lg btn-block" id="studio-submit-btn">
+              Generate Photo
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 2: AUTHENTICATION -->
+  <div class="modal-backdrop" id="auth-modal" hidden>
+    <div class="modal-dialog modal-sm" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title">
+      <div class="modal-header">
+        <h2 id="auth-modal-title" class="modal-title">Sign in to Portrait Studio</h2>
+        <button type="button" class="icon-btn" data-close-modal="auth-modal" aria-label="Close authentication dialog">
+          <svg viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden="true">
+            <path d="M5 5L15 15M15 5L5 15" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <div class="auth-tabs" role="tablist" aria-label="Account mode">
+          <button type="button" class="auth-tab is-active" data-auth-mode="login" role="tab" aria-selected="true">Sign in</button>
+          <button type="button" class="auth-tab" data-auth-mode="register" role="tab" aria-selected="false">Create account</button>
+        </div>
+
+        <p class="auth-context-note" id="auth-context-note" hidden></p>
+
+        <form id="auth-form" novalidate>
+          <div class="form-group">
+            <label class="field-label" for="auth-email">Email</label>
+            <input type="email" id="auth-email" class="input" placeholder="you@example.com" autocomplete="email" maxlength="254" required>
+          </div>
+
+          <div class="form-group">
+            <div class="field-head">
+              <label class="field-label" for="auth-password">Password</label>
+              <span class="field-hint" id="auth-password-hint">8–256 characters</span>
+            </div>
+            <div class="password-wrap">
+              <input type="password" id="auth-password" class="input" placeholder="Enter your password" autocomplete="current-password" minlength="8" maxlength="256" required>
+              <button type="button" class="password-toggle" id="auth-password-toggle" aria-label="Show password">Show</button>
+            </div>
+          </div>
+
+          <div class="inline-alert is-error" id="auth-error" hidden role="alert"></div>
+
+          <button type="submit" class="btn btn-primary btn-lg btn-block" id="auth-submit-btn">Sign in</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 3: CREATE PRESET -->
+  <div class="modal-backdrop" id="preset-modal" hidden>
+    <div class="modal-dialog modal-md" role="dialog" aria-modal="true" aria-labelledby="preset-modal-title">
+      <div class="modal-header">
+        <h2 id="preset-modal-title" class="modal-title">Create Custom Preset</h2>
+        <button type="button" class="icon-btn" data-close-modal="preset-modal" aria-label="Close preset dialog">
+          <svg viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden="true">
+            <path d="M5 5L15 15M15 5L5 15" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+
+      <div class="modal-body">
+        <form id="preset-form" novalidate>
+          <div class="form-group">
+            <label class="field-label" for="preset-title">Preset Title</label>
+            <input type="text" id="preset-title" class="input" placeholder="e.g., Golden Hour Rooftop Editorial" maxlength="80" required>
+          </div>
+
+          <div class="form-group">
+            <span class="field-label">Format</span>
+            <div class="kind-segment" role="radiogroup" aria-label="Preset format">
+              <button type="button" class="segment-btn is-active" data-preset-kind="photo" aria-pressed="true">Photo</button>
+              <button type="button" class="segment-btn" data-preset-kind="video" aria-pressed="false">Video</button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <div class="field-head">
+              <label class="field-label" for="preset-prompt">Prompt Direction</label>
+              <div class="prompt-tools">
+                <button type="button" class="link-btn" id="preset-undo-enhance-btn" hidden>Undo enhance</button>
+                <button type="button" class="btn btn-tonal btn-xs" id="preset-enhance-btn">
+                  <svg viewBox="0 0 20 20" width="14" height="14" fill="none" aria-hidden="true">
+                    <path d="M10 2.5L11.7 7.3L16.5 9L11.7 10.7L10 15.5L8.3 10.7L3.5 9L8.3 7.3L10 2.5Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+                  </svg>
+                  <span>Enhance</span>
+                </button>
+              </div>
+            </div>
+            <textarea id="preset-prompt" class="textarea" rows="5" maxlength="2400" placeholder="Describe styling, camera angle, lighting, wardrobe, and mood…" required></textarea>
+            <p class="field-hint" id="preset-enhance-hint">Saved presets appear in both Lookbook and My Presets.</p>
+          </div>
+
+          <div class="inline-alert is-error" id="preset-error" hidden role="alert"></div>
+
+          <div class="modal-footer-actions">
+            <button type="button" class="btn btn-secondary" data-close-modal="preset-modal">Cancel</button>
+            <button type="submit" class="btn btn-primary" id="preset-submit-btn">Save Preset</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 4: CONFIRM DELETE PRESET -->
+  <div class="modal-backdrop" id="confirm-modal" hidden>
+    <div class="modal-dialog modal-xs" role="alertdialog" aria-modal="true" aria-labelledby="confirm-modal-title" aria-describedby="confirm-modal-desc">
+      <div class="modal-header">
+        <h2 id="confirm-modal-title" class="modal-title">Delete preset?</h2>
+        <button type="button" class="icon-btn" data-close-modal="confirm-modal" aria-label="Close confirmation">
+          <svg viewBox="0 0 20 20" width="18" height="18" fill="none" aria-hidden="true">
+            <path d="M5 5L15 15M15 5L5 15" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
+          </svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <p id="confirm-modal-desc" class="confirm-text"></p>
+        <div class="inline-alert is-error" id="confirm-error" hidden role="alert"></div>
+        <div class="modal-footer-actions">
+          <button type="button" class="btn btn-secondary" data-close-modal="confirm-modal">Cancel</button>
+          <button type="button" class="btn btn-danger" id="confirm-delete-btn">Delete</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL 5: LIGHTBOX VIEWER -->
+  <div class="lightbox-backdrop" id="lightbox-modal" hidden>
+    <div class="lightbox-shell" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+      <div class="lightbox-topbar">
+        <div class="lightbox-meta">
+          <span class="badge badge-kind-dark" id="lightbox-kind">Photo</span>
+          <h2 id="lightbox-title" class="lightbox-title">Creation</h2>
+          <span class="lightbox-date" id="lightbox-date"></span>
+        </div>
+        <div class="lightbox-actions">
+          <a class="btn btn-secondary btn-sm" id="lightbox-download" href="#" download target="_blank" rel="noopener">Download</a>
+          <button type="button" class="icon-btn icon-btn-dark" data-close-modal="lightbox-modal" aria-label="Close preview">
+            <svg viewBox="0 0 20 20" width="20" height="20" fill="none" aria-hidden="true">
+              <path d="M5 5L15 15M15 5L5 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="lightbox-stage">
+        <button type="button" class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="Previous creation">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true">
+            <path d="M14.5 6L8.5 12L14.5 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+
+        <div class="lightbox-media" id="lightbox-media"></div>
+
+        <button type="button" class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Next creation">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true">
+            <path d="M9.5 6L15.5 12L9.5 18" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST REGION -->
+  <div class="toast-region" id="toast-region" aria-live="polite" aria-atomic="false"></div>
+
+  <script type="module" src="/app.js"></script>
+</body>
+</html>

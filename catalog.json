@@ -1,0 +1,3074 @@
+[
+  {
+    "id": "photo-199",
+    "title": "Midnight Tree Toast",
+    "category": "Holiday",
+    "prompt": "Moody low-key evening holiday portrait beside a dark-room Christmas tree trimmed with cream satin bows and warm fairy lights. Subject wears a shimmering silver-ivory cocktail dress and holds a clear flute glass. Soft underexposed ambient shadows with glowing string-light highlights and delicate film grain.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/199.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-200",
+    "title": "Fireside Holiday Lounging",
+    "category": "Holiday",
+    "prompt": "Playful holiday living-room portrait shot with crisp direct flash. Subject lies on a light rug before a glowing fireplace and silver-toned Christmas tree, resting her chin in her hands with a plush red toy dog nearby, wearing a fitted cherry-red long-sleeve holiday outfit and matching red heels.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/200.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-201",
+    "title": "Festive Square Evening",
+    "category": "Holiday",
+    "prompt": "Evening winter fashion portrait beside a towering illuminated holiday tree adorned with oversized burgundy ornaments, gold filigree accents, and dense warm lights. Subject stands off-center in a patterned silver-beige fitted dress with natural evening glow and shallow bokeh.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/201.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-202",
+    "title": "Snowfall Spotlight",
+    "category": "Holiday",
+    "prompt": "Dramatic studio winter portrait under falling snow inside a darkened stage. Subject crouches inside a crisp circular spotlight pool, eyes closed and face lifted toward the beam, wearing a plush white faux-fur coat, fuzzy white earmuffs, and winter mittens.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/202.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-203",
+    "title": "Alpine Snowman Date",
+    "category": "Holiday",
+    "prompt": "Full-length winter editorial portrait beside a cheerful oversized snowman with snow-capped alpine peaks, evergreens, and crisp blue snowdrifts behind. Subject wears a red-and-white striped winter outfit, white knee-high socks, and chunky red snow boots in bright mountain daylight.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/203.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-204",
+    "title": "Giant Candy Cane",
+    "category": "Holiday",
+    "prompt": "Clean studio holiday fashion portrait next to a towering red-and-white spiral candy cane prop against a seamless light gray backdrop. Subject is framed from head to mid-thigh in a blush satin holiday dress trimmed with soft feathers, lit with directional studio light and fine grain.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/204.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-205",
+    "title": "Holiday Coffee Break",
+    "category": "Holiday",
+    "prompt": "Candid retro-inspired holiday portrait sitting on blue carpet inside a wood-paneled room beside a small frosted evergreen tree. An open book, folded newspaper, and cardboard carrier holding two takeaway coffee cups sit nearby, lit by crisp direct frontal flash.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/205.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-207",
+    "title": "Classic Holiday Parlor",
+    "category": "Holiday",
+    "prompt": "Refined interior holiday portrait seated on an upholstered bench before a tall decorated evergreen tree in a classic parlor with warm beige wall moldings, tall double doors, and a glimpse of a marble fireplace. Soft editorial daylight and timeless festive elegance.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/207.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-208",
+    "title": "Pine Branch Bouquet",
+    "category": "Holiday",
+    "prompt": "Minimalist studio holiday fashion portrait against a warm neutral gray backdrop. Subject faces forward holding a generous bouquet of fresh green pine boughs wrapped in brown kraft paper, wearing tailored dark winter layers under soft diffused directional studio lighting.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/208.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-209",
+    "title": "Evergreen Peek",
+    "category": "Holiday",
+    "prompt": "Intimate extreme close-up holiday beauty portrait partially framed by foreground pine needles, red festive ornaments, and a gentle hand near the face. One eye peeks clearly through the greenery with crisp skin texture, soft depth of field, and subtle film grain.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/209.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-210",
+    "title": "Crimson Bauble Studio",
+    "category": "Holiday",
+    "prompt": "Full-length studio portrait seated on a matching crimson seamless floor surrounded by oversized glossy holiday ornaments, leaving generous red negative space above. Crisp editorial lighting highlights rich monochrome red tones and polished seasonal styling.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/210.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-211",
+    "title": "Winter Studio Set",
+    "category": "Holiday",
+    "prompt": "Full-length holiday fashion portrait on a minimalist winter studio set with soft draped fabric along the foreground. Centered graceful stance with ample headroom, natural studio proportions, clean seasonal wardrobe, and gentle editorial lighting.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/211.jpg",
+    "custom": false,
+    "aspectRatio": "2:3"
+  },
+  {
+    "id": "photo-213",
+    "title": "Crimson Star Cutout",
+    "category": "Holiday",
+    "prompt": "Avant-garde beauty close-up framed tightly behind a rich matte crimson board with a five-pointed star cutout. Through the star opening, one eye, brow, cheek, nose, and lips are sharply visible with warm skin tones, tactile paper grain, and editorial studio lighting.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/213.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-214",
+    "title": "Gift Bow Beauty",
+    "category": "Holiday",
+    "prompt": "High-contrast glossy beauty close-up against a pure white studio backdrop. Subject smiles brightly with chin lifted, decorated with nine sculptural red metallic gift bows arranged artfully across the forehead, cheeks, neck, and collarbone under crisp specular studio light.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/214.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-215",
+    "title": "Frozen Lake Chic",
+    "category": "Holiday",
+    "prompt": "Sunlit outdoor winter fashion portrait on a vast frozen lake bordered by snow-dusted pines under a clear blue sky. Subject wears a voluminous ivory faux-fur hat, open short white fur jacket over a sleek cream thermal winter jumpsuit, and white leather gloves.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/215.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-218",
+    "title": "Winter Sunroof Selfie",
+    "category": "Holiday",
+    "prompt": "Close-up smartphone selfie inside a luxury car with burgundy leather trim and a panoramic glass roof revealing colorful cathedral domes under an overcast winter sky. Subject wears a fluffy white fur hat, white winter coat, and bold sunglasses while holding a red rooster lollipop.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/218.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-219",
+    "title": "Crimson Velvet Family",
+    "category": "Holiday",
+    "prompt": "Festive studio family portrait gathered closely on a burgundy bench in front of rich crimson drapery topped with an oversized red fabric bow and wrapped gift boxes on the floor. Adults frame the children in warm coordinated seasonal outfits with joyful natural smiles.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/219.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-220",
+    "title": "Holiday Bow-Tie Moment",
+    "category": "Holiday",
+    "prompt": "Candid black-and-white family portrait beside a sparkling Christmas tree in a bright classic room with wood floors. Both parents kneel beside their child standing at center as the mother adjusts the child's bow tie, capturing an authentic moment of holiday preparation.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/220.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-221",
+    "title": "Silver Evening Couple",
+    "category": "Holiday",
+    "prompt": "Direct-flash couple portrait against a clean light wall with crisp shadow outlines behind them. The woman wears a shimmering silver dress and fluffy white curly faux-fur jacket while the man stands beside her in an all-black suit and tie with an arm around her shoulders.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/221.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-222",
+    "title": "Red Backdrop Family",
+    "category": "Holiday",
+    "prompt": "Full-length editorial family portrait standing together against a vivid seamless red studio backdrop. Coordinated red-and-black festive outfits, lively authentic expressions, natural stances, and clean magazine-grade studio lighting.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/222.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-223",
+    "title": "Editorial Pine Couple",
+    "category": "Holiday",
+    "prompt": "Full-length studio fashion portrait of a couple on a warm gray backdrop. Dressed in tailored black ensembles with bold red opaque tights and red pointed heels on the woman, who holds an oversized kraft-wrapped bouquet of fresh evergreen branches under soft studio light.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/223.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-224",
+    "title": "Evening Tree Glow",
+    "category": "Holiday",
+    "prompt": "Warm intimate holiday couple portrait standing in a close embrace beside a softly lit Christmas tree decorated with white bows. The man wears a black tuxedo smiling warmly near her temple while the woman looks to the lens in a shimmering light evening gown and fluffy white feather wrap.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/224.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-225",
+    "title": "Fireside Laughing Couple",
+    "category": "Holiday",
+    "prompt": "Lively candid direct-flash holiday photo of a couple sitting close together on a plush white rug in front of a glowing tree in a bright living room. Dressed in a festive white feathered dress and black turtleneck with trousers, sharing open laughter and warm smiles.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/225.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-226",
+    "title": "Monochrome Midnight Pour",
+    "category": "Holiday",
+    "prompt": "High-contrast black-and-white evening editorial portrait of a couple against a plain light wall shot with direct flash. Seated forward in a classic black tuxedo, the man holds a tall flute while the woman stands behind him pouring sparkling cider from a tilted bottle.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/226.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-227",
+    "title": "Tree-Side Family Hug",
+    "category": "Holiday",
+    "prompt": "Bright minimalist interior family portrait beside a tall decorated holiday tree. Arranged in close tiered rows by height, dressed in coordinated cream knit dresses and black sweaters with trousers, sharing warm affectionate smiles in soft natural indoor light.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/227.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-228",
+    "title": "Vintage Holiday Glance",
+    "category": "Holiday",
+    "prompt": "High-contrast grainy black-and-white direct-flash couple portrait beside evergreen branches and a glossy ornament. The woman sits at center resting her cheek on her palm while glancing playfully toward the man leaning into the frame from the left edge in crisp profile.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/228.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-229",
+    "title": "Playful Holiday Lift",
+    "category": "Holiday",
+    "prompt": "Theatrical studio fashion portrait of a couple illuminated by a dramatic circular spotlight against a deep brown backdrop. Dressed in a long red fur-trimmed Santa coat and festive hat, the man playfully lifts his laughing partner across his shoulders in a red dress and ankle boots.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/229.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-231",
+    "title": "Warm Holiday Magic",
+    "category": "Holiday",
+    "prompt": "Cozy festive family portrait gathered tightly on a wooden bench in a warm-toned room beside a softly glowing Christmas tree on the left and kraft-wrapped gifts on the right. Parents embrace the children closely with affectionate expressions and gentle golden ambient light.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/231.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-232",
+    "title": "Sweet Holiday Trio",
+    "category": "Holiday",
+    "prompt": "Crisp studio portrait of a family of three against a clean light backdrop. The father in a black suit lifts their young child high in a red holiday hat while the mother in a red satin gown holds an open white cake box as the child playfully reaches toward her nose.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/232.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-233",
+    "title": "Velvet Coat & Little Princess",
+    "category": "Holiday",
+    "prompt": "Warm studio holiday portrait of a mother holding her young daughter before a rich dark brown curtain. The mother wears a plush brown faux-fur coat and the child wears a festive red collared dress with matching red tights and shoes under soft studio lighting.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/233.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-234",
+    "title": "Little Bear by the Tree",
+    "category": "Holiday",
+    "prompt": "Cozy staged winter portrait of a mother and young son seated on a warm brown floor on either side of a slender pine tree in a woven basket, with a brown teddy bear in front and gentle snowflakes drifting through the air.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/234.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-235",
+    "title": "Minimalist Holiday Sofa",
+    "category": "Holiday",
+    "prompt": "Serene editorial family portrait gathered on a curved cream sofa against a textured greige wall beside a slim holiday tree tied with an oversized long-tailed white ribbon bow and warm fairy lights. Calm natural poses and soft daylight balance.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/235.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-236",
+    "title": "Piggyback Holiday Cheer",
+    "category": "Holiday",
+    "prompt": "Joyful indoor holiday portrait of a mother carrying her smiling child piggyback in a cozy room. Wearing a chunky dark-green knit cardigan and tall beanie while the child wears a mustard knit hat and plaid shirt, peeking happily over her shoulder.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/236.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-237",
+    "title": "Grumpy Holiday Crew",
+    "category": "Holiday",
+    "prompt": "Playful comedic family portrait against a bold seamless red backdrop. The father sits cross-legged with his child perched on his shoulders and the mother seated snugly beside them, all draped in festive tinsel and holiday hats while making exaggerated mock-grumpy faces.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/237.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-238",
+    "title": "Snowy Pine Path",
+    "category": "Holiday",
+    "prompt": "Atmospheric outdoor winter family portrait walking hand-in-hand toward the camera along a narrow snow-covered trail flanked by tall frosted evergreens, with misty woods fading behind them under soft overcast winter daylight.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/238.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-239",
+    "title": "Holiday Bow Parlor",
+    "category": "Holiday",
+    "prompt": "Bright festive portrait of a mother and young daughter in an airy white room. Seated on a clear sculptural stool while her daughter stands holding a plush toy, framed by a ribbon-draped evergreen tree and white double doors tied with a giant cream bow.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/239.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-240",
+    "title": "Heart Frame Family",
+    "category": "Holiday",
+    "prompt": "Playful studio portrait of parents and their young child against a warm brown seamless backdrop. The mother leans forward framing her smiling face inside a plush red heart-shaped frame while the father stands beside her in a festive party hat holding their child with a delighted expression.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/240.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-241",
+    "title": "Heirloom Holiday Mirror",
+    "category": "Holiday",
+    "prompt": "Editorial family interior portrait by a tall sunlit window and carved wall mirror draped with evergreen garland and burgundy ribbons. Parents frame the children playing with wooden toys on the tiled floor in refined classic winter clothing.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/241.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-242",
+    "title": "Crimson Holiday Tenderness",
+    "category": "Holiday",
+    "prompt": "Heartfelt indoor family portrait beside a tall illuminated Christmas tree. Wearing matching deep-red cozy homewear, the mother holds their young child close with a tender kiss while the father leans affectionately beside them in warm golden light.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/242.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-243",
+    "title": "Bringing Home the Tree",
+    "category": "Holiday",
+    "prompt": "Crisp winter street portrait of a couple outside a grand light-stone classical building on a lightly dusted sidewalk. The woman wears a tailored gray wool coat over red knitwear while the man in a camel coat carries a netted evergreen tree tied with a red bow.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/243.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-244",
+    "title": "Snowy Forest Embrace",
+    "category": "Holiday",
+    "prompt": "Romantic outdoor winter portrait of a couple hugging warmly beneath snow-laden pine boughs as gentle flakes fall around them. Wearing winter wool coats and matching red fur-trimmed holiday hats, looking into each other's eyes with joyful smiles.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/244.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-245",
+    "title": "First Holiday Together",
+    "category": "Holiday",
+    "prompt": "Soft sunlit indoor portrait of parents cradling their baby in coordinated cream, beige, and warm taupe knitwear. The mother rests her cheek gently on the father's shoulder beside a minimalist light wall hung with a softly glowing evergreen wreath.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/245.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-246",
+    "title": "Holiday Layered Portrait",
+    "category": "Holiday",
+    "prompt": "Cinematic tightly cropped studio family portrait arranged in a crisp diagonal depth line from foreground to background, dressed in subtle festive winter knits and seasonal accents with shallow depth of field and refined studio contrast.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/246.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-247",
+    "title": "Holiday Stacked Lineup",
+    "category": "Holiday",
+    "prompt": "Clean studio family portrait arranged front-to-back along the camera axis from youngest in front to tallest behind, all wearing coordinated festive winter outfits and looking directly into the lens with warm genuine smiles.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/247.jpg",
+    "custom": false,
+    "aspectRatio": "9:16"
+  },
+  {
+    "id": "photo-248",
+    "title": "Holiday Two Halves",
+    "category": "Holiday",
+    "prompt": "Intimate extreme close-up black-and-white documentary portrait of a parent and child standing cheek-to-cheek so the inner half of each face fills the frame symmetrically, with subtle winter knit collars and rich natural film texture.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/248.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-249",
+    "title": "Holiday Family Embrace",
+    "category": "Holiday",
+    "prompt": "Emotive black-and-white studio family portrait in a close affectionate huddle against a muted gray backdrop. The child sits centered in a classic dark plaid holiday dress with a gentle serene smile, framed warmly by loving family members.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/249.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-250",
+    "title": "Holiday Generations Profile",
+    "category": "Holiday",
+    "prompt": "Classic black-and-white studio bust portrait aligning family members from oldest at upper-left to youngest at lower-right in crisp overlapping left profiles, dressed in dark winter holiday knitwear with refined sculptural lighting.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/250.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-251",
+    "title": "Holiday Little Crown",
+    "category": "Holiday",
+    "prompt": "Timeless black-and-white holiday studio portrait of a parent standing gently behind their young daughter, placing a delicate filigree crown upon her head. She wears a black velvet winter dress with a soft white faux-fur collar and smiles softly at the camera.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/251.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-252",
+    "title": "Holiday Silly Stack",
+    "category": "Holiday",
+    "prompt": "Lively vertical black-and-white studio portrait of a family stacked in a playful column, pulling goofy faces, laughing wide, and making antler hand gestures while wearing cozy holiday sweaters and festive winter hats.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/252.jpg",
+    "custom": false,
+    "aspectRatio": "9:16"
+  },
+  {
+    "id": "photo-253",
+    "title": "Holiday Wall Peekaboo",
+    "category": "Holiday",
+    "prompt": "Whimsical studio family portrait peeking playfully in a vertical height-ordered column from behind a matte white wall edge. Dressed in festive holiday attire including a red velvet fur-trimmed Santa coat and winter hats, smiling brightly at the camera.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/253.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-254",
+    "title": "Holiday Like Two Drops",
+    "category": "Holiday",
+    "prompt": "Classic vertical black-and-white studio portrait of a parent and child seated side by side at a simple wooden table, elbows resting on the tabletop and chins propped identically in their hands, wearing cozy seasonal knits.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/254.jpg",
+    "custom": false,
+    "aspectRatio": "2:3"
+  },
+  {
+    "id": "photo-255",
+    "title": "Holiday Beam of Light",
+    "category": "Holiday",
+    "prompt": "Chiaroscuro close-up winter beauty portrait with a sharp diagonal beam of light illuminating the eyes, cheekbone, and soft mauve lips against deep shadow. A deep red velvet holiday cape trimmed with white faux fur drapes gracefully across the shoulder.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/255.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-256",
+    "title": "Holiday Silhouette in Light",
+    "category": "Holiday",
+    "prompt": "Refined black-and-white waist-up studio portrait positioned to the right against dark neutral space. Turned three-quarters looking over the shoulder, wearing a tailored dark matte velvet holiday jacket accented with a sculptural light ribbon bow.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/256.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-257",
+    "title": "Beneath Winter Snowflakes",
+    "category": "Holiday",
+    "prompt": "Atmospheric cinematic night portrait enveloped in slowly falling snow illuminated by a cool sapphire glow. Eyes gently closed in serene stillness, wearing a dark shimmering velvet evening dress with crisp snowflakes catching the light.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/257.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-258",
+    "title": "Holiday Shadow Patterns",
+    "category": "Holiday",
+    "prompt": "Low-key artistic winter close-up looking over one shoulder toward the lens as delicate patterned light filters across the face and collarbone like frosted branches, with soft evening makeup, crisp skin detail, and mysterious holiday atmosphere.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/258.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-259",
+    "title": "Holiday Chair & Shadows",
+    "category": "Holiday",
+    "prompt": "Editorial black-and-white studio portrait seated sideways on a reversed wooden chair in a minimalist winter setting, one arm resting across the chair back and fingertips lightly touching the cheek under sculpted directional studio shadows.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/259.jpg",
+    "custom": false,
+    "aspectRatio": "9:16"
+  },
+  {
+    "id": "photo-260",
+    "title": "Holiday Magnetic Gaze",
+    "category": "Holiday",
+    "prompt": "Sharp cool-toned cinematic holiday beauty close-up turning in three-quarter profile to glance directly over the left shoulder with retro-defined lashes, soft neutral matte lips, sleek pulled-back hair, and moody seasonal studio shadows.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/260.jpg",
+    "custom": false,
+    "aspectRatio": "9:16"
+  },
+  {
+    "id": "photo-261",
+    "title": "Holiday Monochrome Duo",
+    "category": "Holiday",
+    "prompt": "High-fashion archival black-and-white close-up portrait of a couple side by side in a tight shared frame. The man wears a fur-trimmed velvet Santa coat and soft festive cap while the woman stands calmly behind him in a tailored velvet holiday dress.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/261.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-262",
+    "title": "Holiday Dark Studio",
+    "category": "Holiday",
+    "prompt": "Cinematic low-key studio couple portrait bathed in warm sculptural lighting. The man stands forward in a deep chocolate-brown jacquard holiday knit sweater while the woman rests her head warmly against his shoulder with an affectionate gaze.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/262.jpg",
+    "custom": false,
+    "aspectRatio": "9:16"
+  },
+  {
+    "id": "photo-263",
+    "title": "Holiday Love Photo Booth",
+    "category": "Holiday",
+    "prompt": "Playful 2x2 photo-booth collage of four close-up holiday couple portraits: chin-tilt gaze, nose-to-nose profile, tender cheek touch, and goofy smile. Styled in festive winter velvet Snow Maiden blue with white faux-fur trim and cozy seasonal attire.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/263.jpg",
+    "custom": false,
+    "aspectRatio": "4:5"
+  },
+  {
+    "id": "photo-264",
+    "title": "Holiday Quiet Embrace",
+    "category": "Holiday",
+    "prompt": "Tender studio portrait of a couple seated closely on the floor in a quiet embrace. Dressed in dark winter trousers and a soft pastel-blue velvet Snow Maiden dress trimmed with fluffy white fur, lit by gentle directional studio light.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/264.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-265",
+    "title": "Holiday Always Close",
+    "category": "Holiday",
+    "prompt": "Warm close-up couple portrait from a slight low side angle as the man leans down to press a gentle forehead-or-cheek kiss while holding her face softly. Festive winter velvet and cozy knit textures in glowing amber-toned lighting.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/265.jpg",
+    "custom": false,
+    "aspectRatio": "9:16"
+  },
+  {
+    "id": "photo-266",
+    "title": "Holiday Soulmate & Pet",
+    "category": "Holiday",
+    "prompt": "Crisp black-and-white studio close-up portrait of a person and their beloved pet stacked head-on-head directly facing the camera, both calm and composed, wearing a textured dark winter sweatshirt with subtle festive details.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/266.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-267",
+    "title": "Holiday Black Satin",
+    "category": "Holiday",
+    "prompt": "Sculptural chiaroscuro fashion studio portrait of a couple framed head-to-hip in deep charcoal, black, and burgundy holiday evening textures—velvet, satin lapels, and fine knitwear—posing with poised editorial stillness.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/267.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-268",
+    "title": "Holiday Window Sill",
+    "category": "Holiday",
+    "prompt": "Timeless black-and-white portrait of a couple resting together along a wide bright window sill wearing soft festive knit holiday caps with pom-poms, natural daylight wrapping across their profiles and cozy winter sweaters.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/268.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-269",
+    "title": "Holiday Film Strip",
+    "category": "Holiday",
+    "prompt": "Minimalist rounded-corner 2x4 photo-strip collage on a clean light mount featuring four candid holiday couple moments on the left in deep burgundy velvet and winter knits paired with artsy cropped detail frames on the right.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/269.jpg",
+    "custom": false,
+    "aspectRatio": "9:16"
+  },
+  {
+    "id": "photo-270",
+    "title": "Snowy Night Kiss",
+    "category": "Holiday",
+    "prompt": "Flash-lit close-up winter night couple portrait with snowflakes settling on dark glass and glowing city streetlamps blurred behind. The man wears a red velvet fur-trimmed Santa coat and cap while sharing a tender kiss with his partner in a sleek black winter dress.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/270.jpg",
+    "custom": false,
+    "aspectRatio": "9:16"
+  },
+  {
+    "id": "photo-271",
+    "title": "Holiday Monochrome Portrait",
+    "category": "Holiday",
+    "prompt": "Classic high-contrast black-and-white studio portrait of a man in a plush velvet Santa coat with white faux-fur trim and a soft pom-pom cap tilted back above the brows, crisp eye focus and sculptural studio shadows.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/271.jpg",
+    "custom": false,
+    "aspectRatio": "4:3"
+  },
+  {
+    "id": "photo-272",
+    "title": "Holiday Convertible",
+    "category": "Holiday",
+    "prompt": "Relaxed editorial portrait of a man seated in the open door of a bright red convertible at winter golden hour, adjusting tinted sunglasses while wearing a deep crimson velvet Santa coat with white fur trim, festive cap, dark trousers, and winter boots.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/272.jpg",
+    "custom": false,
+    "aspectRatio": "9:16"
+  },
+  {
+    "id": "smile",
+    "title": "Natural Smile",
+    "category": "Photo Animation",
+    "prompt": "Gentle, lifelike photo animation where the subject gradually softens into a warm, authentic smile with natural eye crinkles, subtle blinking, and relaxed breathing while preserving exact facial identity and original lighting.",
+    "kind": "video",
+    "image": "https://static.albomika.pro/alive/previews/smile.jpg",
+    "custom": false
+  },
+  {
+    "id": "warm",
+    "title": "Warm Moment",
+    "category": "Photo Animation",
+    "prompt": "Tender multi-person photo animation where the people in frame lean slightly closer together with affectionate smiles, gentle eye contact, and natural subtle head movement, keeping every face faithful to the original photograph.",
+    "kind": "video",
+    "image": "https://static.albomika.pro/alive/previews/warm.jpg",
+    "custom": false
+  },
+  {
+    "id": "joy",
+    "title": "Radiant Joy",
+    "category": "Photo Animation",
+    "prompt": "Lively, uplifting photo animation bringing bright joyful smiles, sparkling eyes, and expressive natural laughter to the subjects in frame—ideal for family and childhood portraits—while preserving original composition and likeness.",
+    "kind": "video",
+    "image": "https://static.albomika.pro/alive/previews/joy.jpg",
+    "custom": false
+  },
+  {
+    "id": "hug",
+    "title": "Warm Embrace",
+    "category": "Photo Animation",
+    "prompt": "Heartfelt photo animation where two or more people standing side by side gently turn toward each other and share a warm, affectionate hug with natural expressions and smooth realistic motion.",
+    "kind": "video",
+    "image": "https://static.albomika.pro/alive/previews/hug.jpg",
+    "custom": false
+  },
+  {
+    "id": "natural",
+    "title": "Subtle Living Portrait",
+    "category": "Photo Animation",
+    "prompt": "Subtle, universal photo animation adding lifelike presence—gentle breathing, natural blinking, slight head tilt, and soft ambient micro-movement—suitable for modern, vintage, or black-and-white portraits.",
+    "kind": "video",
+    "image": "https://static.albomika.pro/alive/previews/natural.jpg",
+    "custom": false
+  },
+  {
+    "id": "wave",
+    "title": "Friendly Wave",
+    "category": "Photo Animation",
+    "prompt": "Warm greeting photo animation where the person in the portrait smiles brightly toward the lens and raises a hand in a friendly, natural wave as a lively video hello.",
+    "kind": "video",
+    "image": "https://static.albomika.pro/alive/previews/wave.jpg",
+    "custom": false
+  },
+  {
+    "id": "silly",
+    "title": "Playful Giggle",
+    "category": "Photo Animation",
+    "prompt": "Lighthearted, cheerful photo animation where the subjects break into goofy playful expressions, lighthearted head bobs, and genuine laughter, great for fun solo or family moments.",
+    "kind": "video",
+    "image": "https://static.albomika.pro/alive/previews/silly.jpg",
+    "custom": false
+  },
+  {
+    "id": "kiss",
+    "title": "Blowing a Kiss",
+    "category": "Photo Animation",
+    "prompt": "Charming solo portrait animation where the subject smiles warmly at the camera, brings one hand up near the lips, and playfully blows a sweet air kiss toward the lens with natural smooth movement.",
+    "kind": "video",
+    "image": "https://static.albomika.pro/alive/previews/kiss.jpg",
+    "custom": false
+  },
+  {
+    "id": "dance-aiduaem",
+    "title": "I Do Em Groove",
+    "category": "Trending Dances",
+    "prompt": "Energetic viral dance video transforming the reference subject into a lively rhythm-driven performance with crisp arm accents, confident shoulder grooves, and upbeat footwork while preserving facial likeness and outfit continuity.",
+    "kind": "video",
+    "image": "https://static.albomika.pro/dance/previews/aiduaem.jpg",
+    "custom": false,
+    "motionUrl": "https://static.albomika.pro/dance/references/aiduaem.mp4"
+  },
+  {
+    "id": "dance-iambad",
+    "title": "Bold Attitude Dance",
+    "category": "Trending Dances",
+    "prompt": "High-energy street-style dance video featuring sharp rhythmic poses, confident step-touches, and expressive attitude gestures synchronized to an upbeat tempo while keeping the subject's identity intact.",
+    "kind": "video",
+    "image": "https://static.albomika.pro/dance/previews/iambad3.jpg",
+    "custom": false,
+    "motionUrl": "https://static.albomika.pro/dance/references/iambad.mp4"
+  },
+  {
+    "id": "dance-baby",
+    "title": "Baby Pop Bounce",
+    "category": "Trending Dances",
+    "prompt": "Playful, bouncy pop dance routine with lighthearted arm waves, quick side steps, and cheerful smiling energy captured in smooth steady full-body framing.",
+    "kind": "video",
+    "image": "https://static.albomika.pro/dance/previews/baby.jpg",
+    "custom": false,
+    "motionUrl": "https://static.albomika.pro/dance/references/baby.mp4"
+  },
+  {
+    "id": "dance-beatit",
+    "title": "Beat It Retro Pop",
+    "category": "Trending Dances",
+    "prompt": "Iconic retro pop-rock dance performance packed with crisp footwork, snappy spins, rhythmic shoulder pops, and classic stage flair while maintaining true likeness.",
+    "kind": "video",
+    "image": "https://static.albomika.pro/dance/previews/beatit.jpg",
+    "custom": false,
+    "motionUrl": "https://static.albomika.pro/dance/references/beatit.mp4"
+  },
+  {
+    "id": "dance-krasavitsa",
+    "title": "Beauty Pop Spin",
+    "category": "Trending Dances",
+    "prompt": "Upbeat melodic pop dance routine blending graceful turns, rhythmic hand flourishes, and joyful expressive movement in crisp vertical video framing.",
+    "kind": "video",
+    "image": "https://static.albomika.pro/dance/previews/krasavitsa.jpg",
+    "custom": false,
+    "motionUrl": "https://static.albomika.pro/dance/references/krasavitsa.mp4"
+  },
+  {
+    "id": "dance-gosti",
+    "title": "Guests from the Future",
+    "category": "Trending Dances",
+    "prompt": "Nostalgic euro-pop dance clip with breezy flowing arm movements, upbeat stepping patterns, and warm carefree party energy.",
+    "kind": "video",
+    "image": "https://static.albomika.pro/dance/previews/gosti.jpg",
+    "custom": false,
+    "motionUrl": "https://static.albomika.pro/dance/references/gosti.mp4"
+  },
+  {
+    "id": "dance-derzhi",
+    "title": "Hold On Pop Groove",
+    "category": "Trending Dances",
+    "prompt": "Catchy contemporary pop dance performance with snappy arm combos, energetic side-to-side grooves, and charismatic camera presence.",
+    "kind": "video",
+    "image": "https://static.albomika.pro/dance/previews/derzhi.jpg",
+    "custom": false,
+    "motionUrl": "https://static.albomika.pro/dance/references/derzhi.mp4"
+  },
+  {
+    "id": "dance-jerseyclub",
+    "title": "Jersey Club Bounce",
+    "category": "Trending Dances",
+    "prompt": "Fast-paced club-rhythm dance animation featuring signature rapid footwork, bouncy hip-and-shoulder isolations, and kinetic street-dance energy.",
+    "kind": "video",
+    "image": "https://static.albomika.pro/dance/previews/jerseyclub.jpg",
+    "custom": false,
+    "motionUrl": "https://static.albomika.pro/dance/references/jerseyclub.mp4"
+  },
+  {
+    "id": "dance-dontstopmusic",
+    "title": "Don't Stop the Music",
+    "category": "Trending Dances",
+    "prompt": "Infectious dance-floor routine with upbeat club grooves, crisp claps, rhythmic turns, and nonstop celebratory party momentum.",
+    "kind": "video",
+    "image": "https://static.albomika.pro/dance/previews/dontstopmusic2.jpg",
+    "custom": false,
+    "motionUrl": "https://static.albomika.pro/dance/references/dontstopmusic.mp4"
+  },
+  {
+    "id": "dance-draka",
+    "title": "Playful Boxing Shuffle",
+    "category": "Trending Dances",
+    "prompt": "Comedic, lighthearted meme-style dance routine mixing playful shadow-boxing jabs with bouncy rhythmic shuffles and upbeat fun energy.",
+    "kind": "video",
+    "image": "https://static.albomika.pro/dance/previews/draka.jpg",
+    "custom": false,
+    "motionUrl": "https://static.albomika.pro/dance/references/draka.mp4"
+  },
+  {
+    "id": "dance-dracula",
+    "title": "Dracula Cape Groove",
+    "category": "Trending Dances",
+    "prompt": "Theatrical, cheeky Halloween-inspired dance performance with dramatic arm sweeps, rhythmic steps, and playful gothic party flair.",
+    "kind": "video",
+    "image": "https://static.albomika.pro/dance/previews/dracula2.jpg",
+    "custom": false,
+    "motionUrl": "https://static.albomika.pro/dance/references/dracula.mp4"
+  },
+  {
+    "id": "dance-dancenow",
+    "title": "Dance Now Freestyle",
+    "category": "Trending Dances",
+    "prompt": "Dynamic modern hip-hop freestyle performance with punchy beat hits, fluid body waves, and confident rhythmic footwork.",
+    "kind": "video",
+    "image": "https://static.albomika.pro/dance/previews/dancenow2.jpg",
+    "custom": false,
+    "motionUrl": "https://static.albomika.pro/dance/references/dancenow.mp4"
+  },
+  {
+    "id": "dance-zazhigatelny",
+    "title": "Fiesta Spark Dance",
+    "category": "Trending Dances",
+    "prompt": "High-spirited, fiery party dance clip bursting with rapid lively steps, joyful arm lifts, and infectious upbeat celebration.",
+    "kind": "video",
+    "image": "https://static.albomika.pro/dance/previews/zazhigatelny2.jpg",
+    "custom": false,
+    "motionUrl": "https://static.albomika.pro/dance/references/zazhigatelny.mp4"
+  },
+  {
+    "id": "dance-indian",
+    "title": "Bollywood Celebration",
+    "category": "Trending Dances",
+    "prompt": "Vibrant Bollywood-inspired dance performance combining expressive hand mudras, joyful shoulder bounces, and graceful rhythmic turns.",
+    "kind": "video",
+    "image": "https://static.albomika.pro/dance/previews/indian.jpg",
+    "custom": false,
+    "motionUrl": "https://static.albomika.pro/dance/references/indian.mp4"
+  },
+  {
+    "id": "dance-itsme",
+    "title": "It's Me Showcase",
+    "category": "Trending Dances",
+    "prompt": "Charismatic spotlight dance routine featuring playful self-pointing accents, slick step combos, and confident camera-facing grooves.",
+    "kind": "video",
+    "image": "https://static.albomika.pro/dance/previews/itsme.jpg",
+    "custom": false,
+    "motionUrl": "https://static.albomika.pro/dance/references/itsme.mp4"
+  },
+  {
+    "id": "dance-leftright",
+    "title": "Left-Right Slide",
+    "category": "Trending Dances",
+    "prompt": "Crisp synchronized pop-challenge dance with snappy left-right slides, clean arm hits, and bright upbeat rhythm.",
+    "kind": "video",
+    "image": "https://static.albomika.pro/dance/previews/leftright.jpg",
+    "custom": false,
+    "motionUrl": "https://static.albomika.pro/dance/references/leftright.mp4"
+  },
+  {
+    "id": "dance-smackyo",
+    "title": "Goofy Comedy Groove",
+    "category": "Trending Dances",
+    "prompt": "Lighthearted, silly viral comedy dance full of exaggerated playful poses, bouncy steps, and humorous carefree party vibes.",
+    "kind": "video",
+    "image": "https://static.albomika.pro/dance/previews/smackyo.jpg",
+    "custom": false,
+    "motionUrl": "https://static.albomika.pro/dance/references/smackyo.mp4"
+  },
+  {
+    "id": "dance-mine",
+    "title": "Smooth Groove Flow",
+    "category": "Trending Dances",
+    "prompt": "Rhythmic mid-tempo groove combining sleek body isolations, relaxed confident footwork, and effortless modern dance style.",
+    "kind": "video",
+    "image": "https://static.albomika.pro/dance/previews/mine2.jpg",
+    "custom": false,
+    "motionUrl": "https://static.albomika.pro/dance/references/mine.mp4"
+  },
+  {
+    "id": "dance-marlboro",
+    "title": "Retro Street Swag",
+    "category": "Trending Dances",
+    "prompt": "Cool retro-flavored street dance performance with laid-back shoulder bounces, stylish slides, and confident vintage swagger.",
+    "kind": "video",
+    "image": "https://static.albomika.pro/dance/previews/marlboro.jpg",
+    "custom": false,
+    "motionUrl": "https://static.albomika.pro/dance/references/marlboro.mp4"
+  },
+  {
+    "id": "dance-matushka",
+    "title": "Folk-Pop Whirl",
+    "category": "Trending Dances",
+    "prompt": "Joyful modern folk-pop dance blending lively traditional-inspired step patterns, spirited claps, and upbeat celebratory turns.",
+    "kind": "video",
+    "image": "https://static.albomika.pro/dance/previews/matushka.jpg",
+    "custom": false,
+    "motionUrl": "https://static.albomika.pro/dance/references/matushka.mp4"
+  },
+  {
+    "id": "dance-migente",
+    "title": "Mi Gente Fiesta",
+    "category": "Trending Dances",
+    "prompt": "Electric Latin-pop dance performance packed with vibrant hip rhythms, festive footwork, and energetic crowd-pleasing bounce.",
+    "kind": "video",
+    "image": "https://static.albomika.pro/dance/previews/migente.jpg",
+    "custom": false,
+    "motionUrl": "https://static.albomika.pro/dance/references/migente.mp4"
+  },
+  {
+    "id": "dance-nobatidao",
+    "title": "Baile Beat Drop",
+    "category": "Trending Dances",
+    "prompt": "Percussive bass-driven dance routine featuring crisp beat drops, agile footwork, and high-energy rhythmic control.",
+    "kind": "video",
+    "image": "https://static.albomika.pro/dance/previews/nobatidao.jpg",
+    "custom": false,
+    "motionUrl": "https://static.albomika.pro/dance/references/nobatidao.mp4"
+  },
+  {
+    "id": "dance-nogamirukami",
+    "title": "Hands & Feet Shuffle",
+    "category": "Trending Dances",
+    "prompt": "Playful full-body dance challenge combining lively synchronized arm swings and energetic bouncy foot shuffles with bright smiling energy.",
+    "kind": "video",
+    "image": "https://static.albomika.pro/dance/previews/nogamirukami.jpg",
+    "custom": false,
+    "motionUrl": "https://static.albomika.pro/dance/references/nogamirukami.mp4"
+  },
+  {
+    "id": "dance-runbulletproof",
+    "title": "Running Man Sprint",
+    "category": "Trending Dances",
+    "prompt": "Upbeat cardio-groove dance routine powered by crisp running-man steps, energetic arm pumps, and nonstop viral momentum.",
+    "kind": "video",
+    "image": "https://static.albomika.pro/dance/previews/runbulletproof2.jpg",
+    "custom": false,
+    "motionUrl": "https://static.albomika.pro/dance/references/runbulletproof.mp4"
+  },
+  {
+    "id": "dance-smeshnoy",
+    "title": "Funny Silly Dance",
+    "category": "Trending Dances",
+    "prompt": "Cheerful, goofy comedic dance full of quirky wiggles, exaggerated bouncy moves, and infectious lighthearted laughs.",
+    "kind": "video",
+    "image": "https://static.albomika.pro/dance/previews/smeshnoy2.jpg",
+    "custom": false,
+    "motionUrl": "https://static.albomika.pro/dance/references/smeshnoy.mp4"
+  },
+  {
+    "id": "dance-souljaboy",
+    "title": "Throwback Crank Dance",
+    "category": "Trending Dances",
+    "prompt": "Classic 2000s hip-hop throwback routine with iconic rhythmic leans, hop-steps, and upbeat nostalgic party energy.",
+    "kind": "video",
+    "image": "https://static.albomika.pro/dance/previews/souljaboy2.jpg",
+    "custom": false,
+    "motionUrl": "https://static.albomika.pro/dance/references/souljaboy.mp4"
+  },
+  {
+    "id": "dance-telo",
+    "title": "Athletic Knockout Groove",
+    "category": "Trending Dances",
+    "prompt": "Powerful athletic rhythm routine combining crisp boxer-inspired stances, energetic footwork, and high-impact beat hits.",
+    "kind": "video",
+    "image": "https://static.albomika.pro/dance/previews/telo.jpg",
+    "custom": false,
+    "motionUrl": "https://static.albomika.pro/dance/references/telo.mp4"
+  },
+  {
+    "id": "dance-tiktonik",
+    "title": "Electro Tecktonik",
+    "category": "Trending Dances",
+    "prompt": "Throwback electro-club dance bursting with rapid circular arm patterns, crisp geometric hand moves, and high-tempo synth rhythm.",
+    "kind": "video",
+    "image": "https://static.albomika.pro/dance/previews/tiktonik.jpg",
+    "custom": false,
+    "motionUrl": "https://static.albomika.pro/dance/references/tiktonik.mp4"
+  },
+  {
+    "id": "dance-tokyoflex",
+    "title": "Tokyo Flex Shuffle",
+    "category": "Trending Dances",
+    "prompt": "Sleek urban street-dance clip with sharp geometric arm flexes, smooth glide steps, and stylish modern choreography.",
+    "kind": "video",
+    "image": "https://static.albomika.pro/dance/previews/tokyoflex2.jpg",
+    "custom": false,
+    "motionUrl": "https://static.albomika.pro/dance/references/tokyoflex.mp4"
+  },
+  {
+    "id": "dance-ole",
+    "title": "Ole Stadium Dance",
+    "category": "Trending Dances",
+    "prompt": "Festive stadium-anthem dance full of joyful celebratory arm waves, upbeat rhythmic jumps, and crowd-cheering energy.",
+    "kind": "video",
+    "image": "https://static.albomika.pro/dance/previews/ole.jpg",
+    "custom": false,
+    "motionUrl": "https://static.albomika.pro/dance/references/ole.mp4"
+  },
+  {
+    "id": "dance-hustla",
+    "title": "Hustle Beat Bounce",
+    "category": "Trending Dances",
+    "prompt": "Confident hip-hop groove with steady head nods, sharp rhythmic shoulder pops, and cool laid-back street footwork.",
+    "kind": "video",
+    "image": "https://static.albomika.pro/dance/previews/hustla2.jpg",
+    "custom": false,
+    "motionUrl": "https://static.albomika.pro/dance/references/hustla.mp4"
+  },
+  {
+    "id": "dance-shimmy",
+    "title": "Shimmy Shake Groove",
+    "category": "Trending Dances",
+    "prompt": "Upbeat retro-funk dance routine spotlighting lively shoulder shimmies, snappy steps, and infectious feel-good rhythm.",
+    "kind": "video",
+    "image": "https://static.albomika.pro/dance/previews/shimmy2.jpg",
+    "custom": false,
+    "motionUrl": "https://static.albomika.pro/dance/references/shimmy.mp4"
+  },
+  {
+    "id": "dance-cheremsha",
+    "title": "Spring Folk Bounce",
+    "category": "Trending Dances",
+    "prompt": "Cheerful folk-inspired dance video with bright lively stepping, graceful arm flourishes, and joyful springtime celebration.",
+    "kind": "video",
+    "image": "https://static.albomika.pro/dance/previews/cheremsha.jpg",
+    "custom": false,
+    "motionUrl": "https://static.albomika.pro/dance/references/cheremsha.mp4"
+  },
+  {
+    "id": "dance-valera",
+    "title": "Retro Disco Pop",
+    "category": "Trending Dances",
+    "prompt": "Fun nostalgic pop-disco dance routine packed with playful retro gestures, upbeat two-steps, and bright party smiles.",
+    "kind": "video",
+    "image": "https://static.albomika.pro/dance/previews/valera.jpg",
+    "custom": false,
+    "motionUrl": "https://static.albomika.pro/dance/references/valera.mp4"
+  },
+  {
+    "id": "dance-exponat",
+    "title": "Showpiece Catwalk Dance",
+    "category": "Trending Dances",
+    "prompt": "Sassy, playful pop-comedy dance strutting with dramatic fashion poses, snappy turns, and lively comedic flair.",
+    "kind": "video",
+    "image": "https://static.albomika.pro/dance/previews/exponat.jpg",
+    "custom": false,
+    "motionUrl": "https://static.albomika.pro/dance/references/exponat.mp4"
+  },
+  {
+    "id": "dance-billie-jean",
+    "title": "Moonwalk Classic",
+    "category": "Trending Dances",
+    "prompt": "Iconic 1980s pop dance showcase featuring smooth glides, crisp toe-stands, sharp hat-tip accents, and effortless showmanship.",
+    "kind": "video",
+    "image": "https://static.albomika.pro/dance/previews/billiejean.jpg",
+    "custom": false,
+    "motionUrl": "https://static.albomika.pro/dance/references/billiejean.mp4"
+  },
+  {
+    "id": "dance-shade",
+    "title": "Smooth Shade Groove",
+    "category": "Trending Dances",
+    "prompt": "Silky, stylish dance routine pairing fluid shoulder glides, expressive rhythmic hand waves, and cool effortless poise.",
+    "kind": "video",
+    "image": "https://static.albomika.pro/dance/previews/shade.jpg",
+    "custom": false,
+    "motionUrl": "https://static.albomika.pro/dance/references/shade.mp4"
+  },
+  {
+    "id": "dance-landyshi",
+    "title": "Lily of the Valley Swing",
+    "category": "Trending Dances",
+    "prompt": "Charming retro-pop dance clip with upbeat vintage swing steps, lighthearted spins, and sunny nostalgic charm.",
+    "kind": "video",
+    "image": "https://static.albomika.pro/dance/previews/landyshi.jpg",
+    "custom": false,
+    "motionUrl": "https://static.albomika.pro/dance/references/landyshi.mp4"
+  },
+  {
+    "id": "dance-tiktok-1",
+    "title": "Viral Pop Trend",
+    "category": "Trending Dances",
+    "prompt": "Upbeat social-trend dance routine featuring crisp rhythmic arm sequences, playful hops, and bright camera-ready energy.",
+    "kind": "video",
+    "image": "https://static.albomika.pro/dance/previews/tiktok1.jpg",
+    "custom": false,
+    "motionUrl": "https://static.albomika.pro/dance/references/tiktok1.mp4"
+  },
+  {
+    "id": "photo-173",
+    "title": "Cherry on the Cake",
+    "category": "Birthday",
+    "prompt": "Whimsical luxury fashion birthday portrait seated atop a towering three-tier white ruffled frosting cake. Turned gracefully with one knee bent and chin resting lightly on her hand, wearing chic festive attire under crisp bright editorial studio lighting.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/173.jpg",
+    "custom": false,
+    "aspectRatio": "9:16"
+  },
+  {
+    "id": "photo-140",
+    "title": "Candles for Two",
+    "category": "Birthday",
+    "prompt": "Heartfelt minimalist studio birthday portrait on a seamless white backdrop pairing the subject's present-day self beside a childhood version of herself, sharing a celebratory birthday cake with glowing candles in soft warm editorial light.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/140.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-141",
+    "title": "Childhood Wall Projection",
+    "category": "Birthday",
+    "prompt": "Poetic candid smartphone-style birthday portrait standing in three-quarter profile inside a softly lit room while a large nostalgic childhood photograph glows as a warm light projection across the wall behind her.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/141.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-142",
+    "title": "Golden Wish",
+    "category": "Birthday",
+    "prompt": "Glamorous studio birthday fashion portrait leaning gently over a grand gilded celebration cake to blow out glowing candles. Styled in a rich burgundy couture velvet ensemble with sculptural lighting and warm editorial sheen.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/142.jpg",
+    "custom": false,
+    "aspectRatio": "9:16"
+  },
+  {
+    "id": "photo-143",
+    "title": "Birthday Coronation",
+    "category": "Birthday",
+    "prompt": "High-glamour studio portrait centered behind an opulent celebration cake, leaning forward playfully with hands tucked behind her back to blow out the candles, wearing a sleek floor-length shimmering gold evening gown.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/143.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-144",
+    "title": "Spotlight Theater Seat",
+    "category": "Birthday",
+    "prompt": "Cinematic birthday portrait seated confidently in the center plush chair of a grand vintage theater auditorium, legs crossed and holding a wide celebratory birthday sign overhead under warm dramatic stage lighting.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/144.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-145",
+    "title": "Midnight Kitchen Wish",
+    "category": "Birthday",
+    "prompt": "Intimate late-night birthday portrait seated at a white marble kitchen island in a modern home, framed waist-up beside a petite frosted birthday cake with glowing candles and a smartphone under cozy ambient lamp light.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/145.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-146",
+    "title": "Grand Candlelit Dinner",
+    "category": "Birthday",
+    "prompt": "Lavish evening birthday celebration in a classic fine-dining restaurant. Standing behind a white-clothed banquet table, palms resting gently beside a festive tiered cake while leaning in to blow out flickering candles.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/146.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-147",
+    "title": "Candlelight & Blooms",
+    "category": "Birthday",
+    "prompt": "Soft late-night birthday portrait seated at a white marble kitchen counter surrounded by glowing pillar candles, fresh flowers, and a small frosted cake. Calm contemplative gaze toward the camera in warm natural room light.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/147.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-121",
+    "title": "Sofa Glamour Birthday",
+    "category": "Birthday",
+    "prompt": "High-fashion studio birthday shot with crisp direct flash. Perched playfully along the backrest of a modern light-gray designer sofa wearing a luxe black silk robe trimmed with plush faux fur and heels, holding a petite white frosted birthday cake.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/121.jpg",
+    "custom": false,
+    "aspectRatio": "9:16"
+  },
+  {
+    "id": "photo-122",
+    "title": "Your Star Moment",
+    "category": "Birthday",
+    "prompt": "Full-length luxury birthday editorial portrait in a high-end studio setup with silky sleek hair, soft-glam evening makeup, shimmering celebration gown with sheer sleeves, and festive metallic accents under polished event lighting.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/122.jpg",
+    "custom": false,
+    "aspectRatio": "9:16"
+  },
+  {
+    "id": "photo-123",
+    "title": "Birthday Cupcake Close-Up",
+    "category": "Birthday",
+    "prompt": "Joyful bright living-room birthday portrait with strong foreground perspective as the subject extends both hands toward the lens holding a pink-frosted cupcake topped with lit miniature silver foil-style candles.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/123.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-124",
+    "title": "That Little Girl",
+    "category": "Birthday",
+    "prompt": "Touching professional studio birthday portrait featuring both the adult subject and her younger childhood self seated side by side, the child looking up with a joyful innocent smile in timeless soft studio lighting.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/124.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-125",
+    "title": "Golden Apartment Bash",
+    "category": "Birthday",
+    "prompt": "Warm celebratory vertical birthday portrait standing center frame inside a chic modern apartment decorated with shimmering golden balloons, festive streamers, and soft indoor party glow.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/125.jpg",
+    "custom": false,
+    "aspectRatio": "4:5"
+  },
+  {
+    "id": "photo-126",
+    "title": "Cover Star Birthday",
+    "category": "Birthday",
+    "prompt": "Clean full-length magazine-cover birthday portrait standing centered against a crisp seamless white studio cyclorama, styled in chic celebratory fashion with bold birthday props and bright editorial studio lighting.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/126.jpg",
+    "custom": false,
+    "aspectRatio": "9:16"
+  },
+  {
+    "id": "photo-127",
+    "title": "Mirror Birthday Glow",
+    "category": "Birthday",
+    "prompt": "Stylish over-the-shoulder vertical birthday portrait facing a large modern vanity mirror with crisp reflection, wearing an elegant red satin evening top, bold crimson lip, and minimalist necklace under warm architectural mirror lighting.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/127.jpg",
+    "custom": false,
+    "aspectRatio": "9:16"
+  },
+  {
+    "id": "photo-128",
+    "title": "Queen of the Day",
+    "category": "Birthday",
+    "prompt": "Dramatic dark-studio birthday fashion portrait captured with punchy direct flash, crisp shadow falloff, celebratory glam styling, and poised confident expression worthy of a magazine feature.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/128.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-129",
+    "title": "Through the Years",
+    "category": "Birthday",
+    "prompt": "Nostalgic double-age birthday portrait thoughtfully pairing the adult subject alongside an affectionate 6-to-8-year-old childhood likeness of herself in a softly lit timeless celebratory setting.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/129.jpg",
+    "custom": false,
+    "aspectRatio": "9:16"
+  },
+  {
+    "id": "photo-130",
+    "title": "My Best Year",
+    "category": "Birthday",
+    "prompt": "Refined full-length minimalist birthday portrait standing centered against a smooth warm beige studio wall, dressed in a sleek floor-length evening gown with understated festive styling and clean natural studio light.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/130.jpg",
+    "custom": false,
+    "aspectRatio": "9:16"
+  },
+  {
+    "id": "photo-131",
+    "title": "Red Velvet Studio",
+    "category": "Birthday",
+    "prompt": "Moody waist-up birthday portrait inside a softly darkened studio bathed in rich crimson-velvet tones, full-frame shallow depth of field, poised calm expression, and glowing celebratory candlelight.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/131.jpg",
+    "custom": false,
+    "aspectRatio": "9:16"
+  },
+  {
+    "id": "photo-132",
+    "title": "Childhood Mirror Reflection",
+    "category": "Birthday",
+    "prompt": "Poetic vintage-cinematic birthday portrait in a minimalist room featuring a large antique dark-gold wall mirror where the present-day adult stands in the room while her childhood self appears affectionately in the reflection.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/132.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-133",
+    "title": "Golden Lace & Candles",
+    "category": "Birthday",
+    "prompt": "Warm celebratory portrait framed head-to-mid-thigh against a softly lit wall. Hair styled in a loose high bun with statement hoop earrings, wearing an intricate black floral-lace evening dress while holding glowing birthday candles.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/133.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-134",
+    "title": "Cozy Silk Morning Birthday",
+    "category": "Birthday",
+    "prompt": "Relaxed film-style birthday morning portrait seated at a sunlit breakfast table inside a bright home, wearing a relaxed warm-beige silk pajama shirt and matching trousers beside a festive cake and morning coffee.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/134.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-135",
+    "title": "Park Bench Midnight Toast",
+    "category": "Birthday",
+    "prompt": "Glamorous full-length nighttime fashion birthday portrait seated with crossed legs on a wooden park bench under city glow, wearing delicate gold-framed sunglasses, festive evening attire, and sparkling celebration accents.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/135.jpg",
+    "custom": false,
+    "aspectRatio": "9:16"
+  },
+  {
+    "id": "photo-136",
+    "title": "Bold Cube Studio",
+    "category": "Birthday",
+    "prompt": "Striking full-length birthday fashion portrait seated confidently atop a large matte white geometric cube before a deep charcoal studio cyclorama, accented with satin-black foil number balloons and subtle burgundy floor reflections.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/136.jpg",
+    "custom": false,
+    "aspectRatio": "2:3"
+  },
+  {
+    "id": "photo-137",
+    "title": "Candle Flame Profile",
+    "category": "Birthday",
+    "prompt": "Dramatic high-fashion studio birthday portrait shot in crisp side profile as the subject turns right toward flickering birthday cake flames, wearing a sleek floor-length black satin gown with voluminous waves.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/137.jpg",
+    "custom": false,
+    "aspectRatio": "9:16"
+  },
+  {
+    "id": "photo-138",
+    "title": "Bubblegum Celebration",
+    "category": "Birthday",
+    "prompt": "Playful full-length editorial studio birthday portrait standing front and center looking straight into the lens while blowing a translucent pink bubblegum bubble, paired with sleek straight hair and chic party styling.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/138.jpg",
+    "custom": false,
+    "aspectRatio": "9:16"
+  },
+  {
+    "id": "photo-139",
+    "title": "Cake Podium Fantasy",
+    "category": "Birthday",
+    "prompt": "Surreal yet photorealistic editorial studio birthday portrait seated proudly atop a giant three-tiered matte white buttercream cake adorned with delicate piped garlands and festive birthday candles.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/139.jpg",
+    "custom": false,
+    "aspectRatio": "9:16"
+  },
+  {
+    "id": "photo-181",
+    "title": "Daisy Field Joy",
+    "category": "Family",
+    "prompt": "Sun-drenched summer postcard family portrait gathered closely inside a vast blooming white daisy meadow. Parents stand just behind touching noses with warm smiles in crisp white linen and puff-sleeve cotton while children smile brightly in front.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/181.jpg",
+    "custom": false,
+    "aspectRatio": "9:16"
+  },
+  {
+    "id": "photo-192",
+    "title": "Monochrome Soap Bubbles",
+    "category": "Family",
+    "prompt": "Crisp full-length black-and-white studio portrait of a parent in a sleek floor-length black turtleneck knit dress blowing floating soap bubbles beside a delighted child standing on a wooden studio block.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/192.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-193",
+    "title": "Two Halves Portrait",
+    "category": "Family",
+    "prompt": "Artistic extreme close-up black-and-white documentary portrait placing a parent on the left and child on the right temple-to-temple so the inner half of each face forms a striking symmetrical study.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/193.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-194",
+    "title": "Two Peas in a Pod",
+    "category": "Family",
+    "prompt": "Timeless vertical black-and-white studio portrait of a parent and child seated side by side at a bare wooden table, elbows down and chins propped identically in their palms, gazing calmly into the camera.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/194.jpg",
+    "custom": false,
+    "aspectRatio": "2:3"
+  },
+  {
+    "id": "photo-60",
+    "title": "Soul Bond Double Exposure",
+    "category": "Family",
+    "prompt": "Tender fine-art studio double-exposure portrait of a mother and child. In the crisp foreground they embrace warmly in a cream knit sweater and white casual set, while a soft translucent background profile shows the mother kissing the child's forehead.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/60.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-61",
+    "title": "Weekend Pancake Kitchen",
+    "category": "Family",
+    "prompt": "Candid sunlit weekend family photo in a bright home kitchen making pancakes together—dusted flour on the counter, fresh berries, casual cozy outfits, children standing safely on step stools, and genuine shared laughter.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/61.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-62",
+    "title": "Campfire Starlight Night",
+    "category": "Family",
+    "prompt": "Cozy family camping portrait beside a small tent and glowing campfire surrounded by tall pines and a starry blue night sky. Everyone sits warmly on camp chairs and blankets roasting marshmallows by flickering firelight and lantern glow.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/62.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-63",
+    "title": "1990s Studio Throwback",
+    "category": "Family",
+    "prompt": "Nostalgic 1990s portrait-studio family photograph in coordinated denim jackets, classic tees, soft knit sweaters, and retro sneakers arranged in a friendly stacked group against a classic blue-gray mottled studio backdrop.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/63.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-64",
+    "title": "Dream Aquarium Visit",
+    "category": "Family",
+    "prompt": "Candid family outing portrait standing before a glowing blue floor-to-ceiling aquarium tank filled with gliding fish. Parents lean in warmly as children point in wonder, faces lit by gentle aquatic reflections.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/64.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-65",
+    "title": "Backyard String Lights",
+    "category": "Family",
+    "prompt": "Warm early-evening family portrait gathered in a relaxed semicircle in a leafy backyard beneath glowing overhead string lights. Coordinated natural casual clothing, gentle embraces, and soft twilight bokeh.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/65.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-66",
+    "title": "Silly Face Stack",
+    "category": "Family",
+    "prompt": "Playful vertical black-and-white studio portrait stacking the whole family in a lively column as every person pulls a goofy face—crossed eyes, wide grins, or silly expressions—under crisp studio lighting.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/66.jpg",
+    "custom": false,
+    "aspectRatio": "9:16"
+  },
+  {
+    "id": "photo-67",
+    "title": "Side by Side at Dusk",
+    "category": "Family",
+    "prompt": "Heartfelt golden-hour portrait of a parent and child sitting closely together on a wooden park bench. Wearing a casual denim shirt and relaxed everyday wear, smiling warmly at the camera as sunset light glows behind them.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/67.jpg",
+    "custom": false,
+    "aspectRatio": "1:1"
+  },
+  {
+    "id": "photo-68",
+    "title": "Spring Tulip Garden",
+    "category": "Family",
+    "prompt": "Joyful family portrait standing together amid a vibrant spring garden bursting with tulips, daffodils, and cherry blossoms. Coordinated soft pastel outfits in blush, lavender, sky blue, and white with children holding fresh tulip bouquets.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/68.jpg",
+    "custom": false,
+    "aspectRatio": "1:1"
+  },
+  {
+    "id": "photo-69",
+    "title": "Sunny Park Picnic",
+    "category": "Family",
+    "prompt": "Warm afternoon family picnic portrait seated together on a large checkered blanket under leafy park shade, surrounded by woven baskets, fresh flowers, and bowls of ripe strawberries with happy natural smiles.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/69.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-70",
+    "title": "Mountain Summit Overlook",
+    "category": "Family",
+    "prompt": "Sweeping golden-hour family portrait standing together along a rocky mountain overlook with majestic peaks stretching behind. Coordinated earth-toned flannel shirts and hiking layers bathed in warm sunset light.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/70.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-71",
+    "title": "Higher Than the Sky",
+    "category": "Family",
+    "prompt": "Joyful sunlit meadow family portrait capturing genuine laughter as the father lifts a smiling young child high into the air while the mother stands right beside them with outstretched arms in coordinated soft casual clothes.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/71.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-72",
+    "title": "Fireside Cocoa Night",
+    "category": "Family",
+    "prompt": "Cozy winter evening family portrait gathered in a close circle on plush rugs and cushions beside a glowing hearth. Dressed in coordinated cream and heather-gray knit sweaters with warm golden firelight.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/72.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-73",
+    "title": "Little Inventor Workshop",
+    "category": "Family",
+    "prompt": "Warm storytelling portrait of a father and son building a wooden birdhouse together at a rustic workbench scattered with wood shavings, hand tools, and jars of screws in soft sunlit workshop light.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/73.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-74",
+    "title": "Cozy Plush Mirror Selfie",
+    "category": "Family",
+    "prompt": "Adorable candid bedroom mirror selfie of a parent and young child seated on a light wood floor wearing matching fluffy blue hooded fleece onesies with cute ears, smiling happily at their reflection.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/74.jpg",
+    "custom": false,
+    "aspectRatio": "9:16"
+  },
+  {
+    "id": "photo-43",
+    "title": "Generations in Profile",
+    "category": "Family",
+    "prompt": "Timeless black-and-white studio bust portrait lining up family members in side profile from oldest in back to youngest in front against a pure black background, wearing simple black tees with sculpted directional studio light.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/43.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-44",
+    "title": "Daisy Crown Sunset",
+    "category": "Family",
+    "prompt": "Candid golden-hour smartphone portrait in an endless meadow of blooming white daisies. Standing directly behind his smiling daughter, a father gently lowers an oversized fresh daisy crown onto her head as warm breeze catches her hair.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/44.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-45",
+    "title": "Front-to-Back Family Line",
+    "category": "Family",
+    "prompt": "Crisp vertical studio family portrait lined up front-to-back along the lens axis from youngest child closest to camera to parents standing behind, everyone in coordinated minimalist outfits looking straight into the lens.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/45.jpg",
+    "custom": false,
+    "aspectRatio": "9:16"
+  },
+  {
+    "id": "photo-46",
+    "title": "Little Princess Crown",
+    "category": "Family",
+    "prompt": "Classic black-and-white waist-up studio portrait of a parent standing tenderly behind their young daughter, gently holding an ornate filigree crown atop her head while she wears a refined dark long-sleeve dress with a soft smile.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/46.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-47",
+    "title": "Animated Heart Frame",
+    "category": "Family",
+    "prompt": "Charming 3D-animated storybook-style family portrait peeking happily together through a large heart-shaped cutout in a soft pastel pink painted backdrop with gentle sky-blue center and subtle sparkles.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/47.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-48",
+    "title": "Secret Agent Family",
+    "category": "Family",
+    "prompt": "Playful sleek studio family portrait seated closely on a bright seamless white backdrop in coordinated sharp black suits and dark sunglasses, capturing cool secret-agent swagger mixed with warm family charm.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/48.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-49",
+    "title": "Meadow Fire Bowl",
+    "category": "Family",
+    "prompt": "Warm outdoor family portrait gathered around a cast-iron fire pit in a sun-dappled summer wildflower meadow. Mother relaxes in a wooden chair, father stands nearby, and children roast snacks on wooden sticks in cozy outdoor layers.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/49.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-50",
+    "title": "Family Wall Peekaboo",
+    "category": "Family",
+    "prompt": "Playful minimalist studio portrait of the entire family peeking out in a vertical height-ordered row from behind a matte white wall edge, dressed in crisp coordinated black tops with cheerful lively expressions.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/50.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-51",
+    "title": "Layered Depth Portrait",
+    "category": "Family",
+    "prompt": "Cinematic tightly cropped studio family portrait arranged along a diagonal depth line receding from foreground to background so every face forms its own crisp expressive layer under sculptural studio light.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/51.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-52",
+    "title": "Tender Monochrome Huddle",
+    "category": "Family",
+    "prompt": "Emotive black-and-white studio family portrait gathered in a tight loving huddle against a soft muted gray backdrop, centering the child in a tailored dark jacket with calm, heartfelt expressions and classic film grain.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/52.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-53",
+    "title": "Nose to Nose Studio",
+    "category": "Family",
+    "prompt": "Sweet studio portrait on a soft neutral light-gray backdrop. Kneeling in light-blue denim and a crisp white blouse, a mother leans forward nose-to-nose with her smiling young daughter in a denim dress.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/53.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-54",
+    "title": "Warm Beige Tenderness",
+    "category": "Family",
+    "prompt": "Refined studio portrait of a mother holding and embracing her children closely in coordinated soft beige, sand, and cream knitwear against a clean neutral backdrop with gentle diffused editorial light.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/54.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-55",
+    "title": "Sunset Sky Toss",
+    "category": "Family",
+    "prompt": "Joyful golden-hour outdoor family portrait as parents lift their laughing child playfully into the warm glowing sunset sky across an open meadow, dressed in soft cream, white, and warm earth-toned outfits.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/55.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-56",
+    "title": "Parisian Street Stroll",
+    "category": "Family",
+    "prompt": "Lively travel family portrait walking hand-in-hand along a charming cobblestone Parisian street, smiling joyfully in coordinated denim jackets, beige trench coats, and crisp casual layers under soft European daylight.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/56.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-57",
+    "title": "Alpine Meadow Walk",
+    "category": "Family",
+    "prompt": "Inspiring mountain family portrait strolling along a winding green alpine path framed by towering snow-capped peaks. Dressed in cozy brown sweaters and cream outdoor jackets with a happy child riding atop dad's shoulders.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/57.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-58",
+    "title": "Joyful Beach Jump",
+    "category": "Family",
+    "prompt": "Energetic tropical beach family portrait catching the entire family leaping joyfully into the air hand-in-hand against turquoise ocean waves and bright blue sky, wearing breezy white and sunlit summer outfits.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/58.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-59",
+    "title": "Double Cheek Kisses",
+    "category": "Family",
+    "prompt": "Heartwarming black-and-white studio portrait against a clean bright backdrop. Dressed in matching black tees or turtlenecks, both parents lean in simultaneously to kiss their laughing child's cheeks from either side.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/59.jpg",
+    "custom": false,
+    "aspectRatio": "9:16"
+  },
+  {
+    "id": "photo-75",
+    "title": "Overhead Family Circle",
+    "category": "Family",
+    "prompt": "Bright high-key overhead studio portrait shot straight down onto a clean white floor. Family members lie comfortably close together looking upward with beaming genuine smiles, wearing crisp white button-down shirts and classic blue jeans.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/75.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-161",
+    "title": "Daisy Mirror Reflection",
+    "category": "Women",
+    "prompt": "Candid overhead smartphone photograph pointing straight down into a lush patch of blooming white daisies where a small gold-rimmed round mirror lies in the grass, capturing the subject leaning in playfully to smile in the reflection.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/161.jpg",
+    "custom": false,
+    "aspectRatio": "2:3"
+  },
+  {
+    "id": "photo-162",
+    "title": "Crimson Sunset Shore",
+    "category": "Women",
+    "prompt": "Breezy editorial lifestyle portrait walking barefoot along a wild sandy-pebble lake shoreline during a vivid red-orange sunset. Wearing a flowing cream linen sundress as gentle waves brush her ankles and distant misty hills glow.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/162.jpg",
+    "custom": false,
+    "aspectRatio": "2:3"
+  },
+  {
+    "id": "photo-163",
+    "title": "Midnight Rain Glow",
+    "category": "Women",
+    "prompt": "Cinematic night portrait standing serene with eyes closed beneath gently falling rain illuminated by a cool sapphire backlight. Wearing a sleek black evening dress and draped dark jacket with glistening raindrops catching the night glow.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/163.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-164",
+    "title": "Sunlit Yacht Deck",
+    "category": "Women",
+    "prompt": "Relaxed coastal lifestyle portrait standing barefoot on a sleek sunlit yacht deck, one hand resting lightly along the polished chrome railing, wearing crisp resort attire with sparkling open blue water stretching behind.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/164.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-165",
+    "title": "Lemon Coast Summer",
+    "category": "Women",
+    "prompt": "Sun-drenched Mediterranean balcony portrait wearing stylized ivory sunglasses, a sunny lemon-yellow ribbed summer knit top, and a breezy pastel-pink linen shirt draped loosely over the shoulders against bright coastal light.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/165.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-166",
+    "title": "Concert Arena Night",
+    "category": "Women",
+    "prompt": "Candid evening portrait seated inside a glowing packed concert arena at night, wearing a chic black off-the-shoulder lace top, light-wash denim jeans, delicate pearl necklace, and warm smile amid blurred stage lights.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/166.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-167",
+    "title": "After the Gala",
+    "category": "Women",
+    "prompt": "High-fashion flash-lit editorial portrait reclining peacefully in the plush back seat of a luxury car at night. Wearing an elegant champagne-satin evening gown and gold statement jewelry with streaking city lights outside the window.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/167.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-169",
+    "title": "Silhouette in Light",
+    "category": "Women",
+    "prompt": "Sculptural black-and-white waist-up studio portrait framed off-center against dark neutral space. Turned three-quarters glancing over her shoulder in a sleek dark long-sleeve top as a sharp spotlight carves her profile and waves.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/169.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-170",
+    "title": "Riviera Pebble Beach",
+    "category": "Women",
+    "prompt": "Old-money coastal portrait shot from a close high angle as the subject reclines gracefully on a sunlit pebble beach at golden hour, wearing a crisp white fitted sundress with delicate gold chains and wind-kissed waves.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/170.jpg",
+    "custom": false,
+    "aspectRatio": "9:16"
+  },
+  {
+    "id": "photo-171",
+    "title": "Crystal Vase & White Roses",
+    "category": "Women",
+    "prompt": "Refined black-and-white studio portrait framed to the hip in a graceful S-curve stance. Wearing a fitted ribbed white off-shoulder knit dress with Hollywood waves while resting one hand beside a glossy crystal vase of white roses.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/171.jpg",
+    "custom": false,
+    "aspectRatio": "9:16"
+  },
+  {
+    "id": "photo-174",
+    "title": "Stop Sign Editorial",
+    "category": "Women",
+    "prompt": "Bold sun-baked summer fashion portrait leaning stylishly beside a red octagonal STOP sign post in a golden dry meadow. Wearing a chic black top, ruffled mini skirt, and tall boots in warm high-fashion afternoon light.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/174.jpg",
+    "custom": false,
+    "aspectRatio": "9:16"
+  },
+  {
+    "id": "photo-175",
+    "title": "Bamboo Grove Monochrome",
+    "category": "Women",
+    "prompt": "Poised black-and-white fashion portrait framed mid-thigh in a serene bamboo grove. One hand tucks wind-swept hair behind her ear while the other holds her flowing skirt hem, rendered in rich silver-gelatin tonal contrast.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/175.jpg",
+    "custom": false,
+    "aspectRatio": "9:16"
+  },
+  {
+    "id": "photo-176",
+    "title": "Runway Rooftop Dream",
+    "category": "Women",
+    "prompt": "Flash-lit 35mm film editorial portrait on an airport observation deck leaning against the metal railing as a commercial jet soars dramatically overhead at dusk. Wearing an oversized beige trench coat, black dress, and tall leather boots.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/176.jpg",
+    "custom": false,
+    "aspectRatio": "2:3"
+  },
+  {
+    "id": "photo-177",
+    "title": "Through the Fingers",
+    "category": "Women",
+    "prompt": "Artsy low-light grainy black-and-white smartphone selfie with subtle motion blur. Both hands frame the foreground near the lens so only a narrow horizontal strip reveals her expressive eyes gazing directly into the camera.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/177.jpg",
+    "custom": false,
+    "aspectRatio": "2:3"
+  },
+  {
+    "id": "photo-178",
+    "title": "Rainbow Promise",
+    "category": "Women",
+    "prompt": "Spontaneous golden-hour smartphone lifestyle portrait capturing sun-kissed natural skin, flowing waist-length waves, relaxed breezy resort styling, and a luminous rainbow arching softly across a fresh post-rain sky.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/178.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-179",
+    "title": "Rosy Resort Collage",
+    "category": "Women",
+    "prompt": "Three-panel vertical vacation collage unified in a dreamy blush-pink aesthetic: a cozy round-mirror hotel selfie in an off-shoulder white dress with a flower tucked in her hair, a sunlit coastal stroll, and a breezy terrace smile.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/179.jpg",
+    "custom": false,
+    "aspectRatio": "9:16"
+  },
+  {
+    "id": "photo-180",
+    "title": "Retro Tropical Morning",
+    "category": "Women",
+    "prompt": "Late-90s retro beach lifestyle portrait on powder-white sand beside turquoise ocean waves. Wearing an oversized vintage graphic white tee, casual black summer shorts, oval dark sunglasses, layered gold chains, and beach-waved hair.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/180.jpg",
+    "custom": false,
+    "aspectRatio": "9:16"
+  },
+  {
+    "id": "photo-182",
+    "title": "Alpine Villa Grace",
+    "category": "Women",
+    "prompt": "Full-length old-money fashion portrait leaning back gracefully along a carved stone villa balustrade overlooking an alpine lake and mountains. Wearing a sweeping white structured evening gown with flowing waves and serene closed eyes.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/182.jpg",
+    "custom": false,
+    "aspectRatio": "9:16"
+  },
+  {
+    "id": "photo-183",
+    "title": "Stormy Coast Tenderness",
+    "category": "Women",
+    "prompt": "Atmospheric coastal portrait beneath dramatic slate-blue storm clouds edged with late sunset light. Wearing a pastel-blue lace-trimmed cottagecore summer dress as ocean breeze sweeps through long loose hair.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/183.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-186",
+    "title": "Magnetic Gaze",
+    "category": "Women",
+    "prompt": "Sharp cool-toned cinematic beauty close-up turned in three-quarter profile glancing back over the left shoulder with bold 1960s-inspired defined lashes, soft neutral matte lips, sleek ponytail, and velvety studio shadows.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/186.jpg",
+    "custom": false,
+    "aspectRatio": "9:16"
+  },
+  {
+    "id": "photo-187",
+    "title": "Equestrian Breeze",
+    "category": "Women",
+    "prompt": "Dynamic outdoor portrait seated confidently astride a sleek black horse, one hand on the leather reins and the other holding a straw cowboy hat against the wind. Wearing a crisp white sleeveless top, denim shorts, and embroidered cowboy boots.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/187.jpg",
+    "custom": false,
+    "aspectRatio": "9:16"
+  },
+  {
+    "id": "photo-188",
+    "title": "Stargazer Lily Triptych",
+    "category": "Women",
+    "prompt": "Vertical collage of three crisp flash-lit beauty frames featuring the subject in a soft white knit tank and delicate silver necklace posing playfully with vibrant pink-and-white Stargazer oriental lilies.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/188.jpg",
+    "custom": false,
+    "aspectRatio": "9:16"
+  },
+  {
+    "id": "photo-189",
+    "title": "Director's Chair Lead",
+    "category": "Women",
+    "prompt": "Bold modern fashion studio portrait seated confidently with crossed legs in a black director's chair against a pure white minimalist backdrop, wearing an oversized black blazer, crisp white silk shirt, black silk tie, and tailored skirt.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/189.jpg",
+    "custom": false,
+    "aspectRatio": "9:16"
+  },
+  {
+    "id": "photo-190",
+    "title": "Midnight Beach Diptych",
+    "category": "Women",
+    "prompt": "Two-panel analog film diptych framed with thin black borders on a moonlit ocean beach. Wearing a minimalist black evening top with a white frangipani blossom tucked beside sea-breezed hair under warm direct film flash.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/190.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-195",
+    "title": "Madame Paris Balcony",
+    "category": "Women",
+    "prompt": "Dramatic high-contrast black-and-white fashion portrait on an ornate wrought-iron Parisian apartment balcony. Framed three-quarters in a sleek black long-sleeve off-shoulder top against classic carved limestone facades.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/195.jpg",
+    "custom": false,
+    "aspectRatio": "9:16"
+  },
+  {
+    "id": "photo-197",
+    "title": "Summer Veranda Triptych",
+    "category": "Women",
+    "prompt": "Clean vertical triptych of three sunlit horizontal lifestyle frames captured on a breezy wooden country veranda surrounded by lush summer foliage, showing three joyful candid poses in the same light summer outfit.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/197.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-148",
+    "title": "Shadow Play Chair",
+    "category": "Women",
+    "prompt": "Minimalist black-and-white studio portrait seated sideways on a reversed wooden chair, resting one arm over the backrest while fingertips lightly graze the cheek under crisp sculptural studio lighting.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/148.jpg",
+    "custom": false,
+    "aspectRatio": "9:16"
+  },
+  {
+    "id": "photo-149",
+    "title": "Post-Workout Mirror",
+    "category": "Women",
+    "prompt": "Authentic candid smartphone mirror selfie inside a sleek modern fitness studio, wearing coordinated sporty athleisure activewear with relaxed confident posture and natural overhead gym daylight.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/149.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-150",
+    "title": "Emerald Waterside Editorial",
+    "category": "Women",
+    "prompt": "Luxury magazine-style outdoor portrait seated at an elegantly set lakeside table, chin poised gracefully on her palm, wearing an emerald-toned couture ensemble bathed in soft afternoon light.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/150.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-151",
+    "title": "California Palm Fisheye",
+    "category": "Women",
+    "prompt": "Sun-drenched ultra-wide fisheye street selfie on a Los Angeles palm-lined boulevard beneath vivid blue skies. Glossy flowing waves, sun-kissed makeup with warm neutral gloss, and breezy West Coast lifestyle styling.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/151.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-154",
+    "title": "Y2K Dreamy Glamour",
+    "category": "Women",
+    "prompt": "Nostalgic 2000s soft-focus beauty close-up with luminous bloom, halation, and rainbow lens flare. Wearing a sparkling rhinestone choker and holding a bedazzled flip phone with glossy waves and winged eyeliner.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/154.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-156",
+    "title": "Prism Light Reflection",
+    "category": "Women",
+    "prompt": "Artistic beauty close-up facing the camera with hands gently touching the neck and a soft translucent prismatic reflection floating just beside her profile, highlighting dewy glowing skin and brushed-up brows.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/156.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-157",
+    "title": "Quiet Solitude",
+    "category": "Women",
+    "prompt": "Poetic waist-up studio portrait wrapping her arms serenely across her shoulders with eyes gently closed and face lifted toward a warm beam of light, soft Hollywood waves catching luminous rim highlights.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/157.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-159",
+    "title": "Dappled Light Shadows",
+    "category": "Women",
+    "prompt": "Mysterious low-key close-up looking over one shoulder toward the lens as intricate stenciled foliage shadows sweep across her face and shoulder, framed by soft evening makeup and crisp natural skin texture.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/159.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-97",
+    "title": "Fluffy Cat Paradise",
+    "category": "Women",
+    "prompt": "Wholesome, joyful editorial pet portrait surrounded wall-to-wall by dozens of adorable fluffy long-haired cats nestled around and behind the fully dressed smiling subject in soft bright studio daylight.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/97.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-99",
+    "title": "Pastel Plush Armchair",
+    "category": "Women",
+    "prompt": "Playful monochrome-pink fashion studio portrait seated legs-crossed inside an oversized fluffy blush faux-fur armchair against a soft pastel pink backdrop, wearing a cozy pink faux-fur jacket, crisp white trousers, and white lace-up boots.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/99.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-101",
+    "title": "Crystal Supercar Sunset",
+    "category": "Women",
+    "prompt": "Glamorous golden-hour fashion portrait photographed from a bold low angle beside a sleek sports coupe shimmering completely in fine iridescent micro-crystals, catching warm sunset flare along its dramatic hood.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/101.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-76",
+    "title": "Daisy Meadow Overhead",
+    "category": "Women",
+    "prompt": "Serene overhead smartphone portrait shot straight down onto a thick meadow of blooming white daisies. Reclining diagonally amid hundreds of blossoms with eyes peacefully closed and soft sunlit natural skin texture.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/76.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-77",
+    "title": "Floral Coquette Mirror",
+    "category": "Women",
+    "prompt": "Charming vintage-romantic bedroom mirror selfie wearing a light floral puff-sleeve sundress, white lace headscarf, pearl-and-shell choker, and sleek rectangular sunglasses in warm natural room light.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/77.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-81",
+    "title": "Backup Camera Candid",
+    "category": "Women",
+    "prompt": "Playful lo-fi candid portrait styled like a raw factory car backup-camera feed—wide distorted perspective, crisp overlay guide lines, natural street daylight, and authentic unpolished realism.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/81.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-82",
+    "title": "Sunlit Sea 35mm Film",
+    "category": "Women",
+    "prompt": "Dreamy 35mm analog film portrait with artistic motion blur and glowing sunlit halation. Wearing a breezy white summer top against deep shimmering blue ocean water sparkling with crisp bokeh highlights.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/82.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-83",
+    "title": "Twilight Electric Sedan",
+    "category": "Women",
+    "prompt": "Cinematic dusk road-trip portrait standing in a quiet green meadow before a sleek dark electric sedan parked by mirror-still water. Wearing a crisp white fitted tee and classic blue jeans with wind-tousled hair.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/83.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-84",
+    "title": "Into the Ocean Wind",
+    "category": "Women",
+    "prompt": "Expressive eye-level portrait standing at a ship's metal deck railing with eyes closed and head tilted toward the sea breeze, wearing a flowing white silk off-shoulder maxi dress beneath silver-blue clouds and golden sunbeams.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/84.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-85",
+    "title": "Misty Rose Garden",
+    "category": "Women",
+    "prompt": "Cinematic botanical portrait crouched beside lush pink blooming garden bushes wrapped in soft morning mist. Wearing a white cottagecore dress and white canvas sneakers while holding a fresh flower sprig near her cheek.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/85.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-86",
+    "title": "Quiet Willow Lagoon",
+    "category": "Women",
+    "prompt": "Pastoral waist-up portrait seated on an ancient gnarled tree trunk arching over a tranquil emerald pond framed by weeping willows. Wearing a blush button-up shirt and white pleated skirt while holding a lush wildflower bouquet.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/86.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-87",
+    "title": "Overcast Seaside Cafe",
+    "category": "Women",
+    "prompt": "Cozy European seaside portrait seated at a dark marble waterfront cafe table with tulip-glass tea, pastel macarons, and pink blooms in a glass vase, wearing a white tank layered under a light denim jacket.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/87.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-88",
+    "title": "Fairytale Castle Boat",
+    "category": "Women",
+    "prompt": "Magical twilight portrait seated in a rustic wooden rowboat gliding past a towering illuminated stone castle while hundreds of glowing paper lanterns drift across the dark water. Wearing a romantic white laced cottagecore dress.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/88.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-89",
+    "title": "Lantern Glow Rowboat",
+    "category": "Women",
+    "prompt": "Intimate candid night portrait seated in a wooden boat illuminated solely by warm golden light from hundreds of floating sky lanterns reflected softly across the water, with authentic high-ISO night film grain.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/89.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-92",
+    "title": "Golden Rapeseed Sunset",
+    "category": "Women",
+    "prompt": "Luminous golden-hour portrait shot from a low angle inside a blooming yellow rapeseed field, turning back over her shoulder with long backlit wind-swept curls glowing amber in the setting sun.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/92.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-93",
+    "title": "Mountain River Stone",
+    "category": "Women",
+    "prompt": "Cinematic grainy outdoor portrait perched on a smooth boulder midstream in a clear turquoise mountain river beneath jagged peaks and bright blue sky, wearing a crisp white ribbed cotton romper with a relaxed smile.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/93.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-94",
+    "title": "Red Carpet Comedy Glam",
+    "category": "Women",
+    "prompt": "Playful satirical red-carpet comedy portrait gently exaggerating glamorous over-the-top cosmetic-filler caricature vibes while keeping the person recognizable, wearing a sleek dark evening outfit under bright event flash.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/94.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-1",
+    "title": "Pink Polaroid Collage",
+    "category": "Women",
+    "prompt": "Tactile flat-lay collage of four classic instant film prints scattered on a lightly textured white tabletop with soft shadows, capturing direct-flash cozy evening celebration scenes with a pink frosted cake and satin evening styling.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/1.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-2",
+    "title": "Poppy Field Disposable",
+    "category": "Women",
+    "prompt": "Flash-lit disposable-camera portrait strolling hand-in-hand across an endless field of vivid red poppies with wind-swept waves, warm golden glow, follow-me hand perspective, and authentic analog grain.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/2.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-3",
+    "title": "Hillside Picnic Quiet",
+    "category": "Women",
+    "prompt": "Relaxed countryside portrait seated on a woven picnic blanket along a lush green hillside. Wearing a dark relaxed overshirt, light trousers, and muted blue baseball cap, holding a travel thermos beside fresh pastries and fruit.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/3.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-4",
+    "title": "Cozy Home Cat Selfie",
+    "category": "Women",
+    "prompt": "Warm intimate at-home portrait cuddling a fluffy cat close to the lens, soft wavy hair falling over one shoulder, delicate crystal stud earrings, minimalist strapped top, and natural sunlit bedroom glow.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/4.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-5",
+    "title": "Golden Fireworks Night",
+    "category": "Women",
+    "prompt": "Low-angle outdoor night portrait framed chest-up against dazzling golden and rose-pink fireworks bursting across the dark sky with glowing light trails, wearing a crisp white strapped top and light-wash jeans.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/5.jpg",
+    "custom": false,
+    "aspectRatio": "9:16"
+  },
+  {
+    "id": "photo-6",
+    "title": "Parisian Sunset Balcony",
+    "category": "Women",
+    "prompt": "Romantic golden-hour editorial portrait leaning lightly on a wrought-iron French balcony overlooking the Eiffel Tower in glowing sunset light, wearing a sleek black strapless evening dress with glossy blowout waves.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/6.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-7",
+    "title": "Stormy Ocean Knit",
+    "category": "Women",
+    "prompt": "Moody editorial coastal portrait framed chest-up before dark crashing ocean waves under overcast skies. Arms crossed gently in a flowing cream off-shoulder maxi knit dress with long billowing sleeves and wind-swept hair.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/7.jpg",
+    "custom": false,
+    "aspectRatio": "9:16"
+  },
+  {
+    "id": "photo-8",
+    "title": "Floral Halo Sky",
+    "category": "Women",
+    "prompt": "Dreamy low-angle outdoor portrait looking softly down toward the lens framed by a ring of delicate spring blossoms overhead against a bright open sky, calm poised expression and crisp natural daylight.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/8.jpg",
+    "custom": false,
+    "aspectRatio": "4:5"
+  },
+  {
+    "id": "photo-9",
+    "title": "Velvet Cinema Night",
+    "category": "Women",
+    "prompt": "Laid-back retro cinema portrait lounging in rows of plush red velvet theater seats with a large striped popcorn bucket on her lap and soda cup in the armrest, wearing a white tank, relaxed light jeans, sneakers, and thin wire-frame glasses.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/9.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-10",
+    "title": "Sunlit Morning Cat Nap",
+    "category": "Women",
+    "prompt": "Tender golden-hour close-up profile napping peacefully beside a cozy cat on crisp white morning pillows as warm sunrise light streams through voluminous waves, creating a glowing rim of golden comfort.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/10.jpg",
+    "custom": false,
+    "aspectRatio": "9:16"
+  },
+  {
+    "id": "photo-11",
+    "title": "Wind-Swept Sky Dress",
+    "category": "Women",
+    "prompt": "Dynamic low-angle portrait shot upward against vivid cerulean sky and fluffy cumulus clouds. Turning back with a bright smile in an airy cream mini dress billowing in the breeze with gentle hand motion blur.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/11.jpg",
+    "custom": false,
+    "aspectRatio": "9:16"
+  },
+  {
+    "id": "photo-12",
+    "title": "Soft Peonies Close-Up",
+    "category": "Women",
+    "prompt": "Cinematic close-up portrait seated amid tall green meadow grass wearing an oversized blush-pink knit sweater and cradling a lush bouquet of fresh pink peonies as sunlit breeze brushes strands across her cheek.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/12.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-13",
+    "title": "Luxury Morning Roses",
+    "category": "Women",
+    "prompt": "Overhead flat-lay luxury lifestyle portrait resting on crisp white hotel bedding wearing a neatly wrapped white waffle-weave spa robe, holding a plush bouquet of deep red roses and snapping a playful golden-hour selfie.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/13.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-14",
+    "title": "Late-Night Pizza Treat",
+    "category": "Women",
+    "prompt": "Playful cozy indoor portrait lounging across fluffy white pillows in an oversized graphic white tee, taking a cheeky cheese-pull bite of hot pizza surrounded by open pizza boxes and a red soda can in warm evening light.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/14.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-15",
+    "title": "Sportbike Chic",
+    "category": "Women",
+    "prompt": "Sleek high-angle urban editorial portrait seated backwards on a glossy black sport motorcycle on dark asphalt, wearing a black long-sleeve crop top, black-and-white leather riding pants, and sharp cat-eye sunglasses.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/15.jpg",
+    "custom": false,
+    "aspectRatio": "9:16"
+  },
+  {
+    "id": "photo-16",
+    "title": "Through the Meadow Blooms",
+    "category": "Women",
+    "prompt": "Ultra-low grass-level fashion portrait with the lens resting among wildflowers looking straight up as the subject leans gracefully over the camera with calm gentle smile and sunlit wind-tousled hair.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/16.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-17",
+    "title": "Golden Hour Shopping",
+    "category": "Women",
+    "prompt": "Dynamic European street-style portrait striding through a lively golden-hour shopping avenue carrying bright yellow boutique bags, wind-swept hair, sharp eye contact, and motion-blurred pedestrians behind.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/17.jpg",
+    "custom": false,
+    "aspectRatio": "4:5"
+  },
+  {
+    "id": "photo-18",
+    "title": "Diagonal Beam of Light",
+    "category": "Women",
+    "prompt": "Chiaroscuro studio beauty close-up in a crisp white silk shirt as a razor-sharp diagonal shaft of natural sunlight illuminates her eyes, cheekbone, and glossy mauve lips while deep velvety shadow wraps the rest.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/18.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-19",
+    "title": "Antique Mirror Peonies",
+    "category": "Women",
+    "prompt": "Romantic portrait gazing dreamily into an ornate antique gold-framed mirror while holding a lush pink peony blossom beside her cheek, wearing a soft blush satin feather-trimmed robe surrounded by hydrangeas and cherry blossoms.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/19.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-20",
+    "title": "Midnight Luxury Sedan",
+    "category": "Women",
+    "prompt": "Flash-lit 35mm film night portrait seated inside a sleek black leather luxury car cabin, wearing a plush brown faux-fur coat over chic black evening attire with a confident poised glance and warm cinematic grain.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/20.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-21",
+    "title": "Dandelion Mountain Meadow",
+    "category": "Women",
+    "prompt": "Peaceful first-person outdoor portrait lying back in a vibrant green alpine meadow carpeted with bright yellow dandelions beneath soaring mountain peaks, wearing classic blue jeans and a crisp white long-sleeve top.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/21.jpg",
+    "custom": false,
+    "aspectRatio": "9:16"
+  },
+  {
+    "id": "photo-22",
+    "title": "Sky-Mirror Sneaker Perspective",
+    "category": "Women",
+    "prompt": "Playful Y2K mirror selfie standing atop a vintage carved white full-length mirror laid flat outdoors reflecting blue sky, stepping one chunky sneaker close to the lens for dramatic perspective in a structured white tailored top.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/22.jpg",
+    "custom": false,
+    "aspectRatio": "9:16"
+  },
+  {
+    "id": "photo-172",
+    "title": "Rainy Night Kiss",
+    "category": "Couples",
+    "prompt": "Close-up flash-lit evening couple portrait sharing a tender kiss in light rain. The man wears an oversized white hoodie cradling her cheek softly while she wears a sleek black long-sleeve top with glowing blurred city bokeh behind.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/172.jpg",
+    "custom": false,
+    "aspectRatio": "9:16"
+  },
+  {
+    "id": "photo-152",
+    "title": "City Street Travel Selfie",
+    "category": "Couples",
+    "prompt": "Authentic wide-angle smartphone street selfie of two travelers along a vibrant neon-signed Asian city boulevard lined with towering apartments—one extending the camera in front while the other smiles casually a few steps behind.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/152.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-153",
+    "title": "Loves Me Daisy Triptych",
+    "category": "Couples",
+    "prompt": "Vertical three-panel romantic triptych set in a sunlit blooming daisy meadow, capturing three gentle sequential moments of a couple exchanging playful glances, holding wildflowers, and sharing tender affection.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/153.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-155",
+    "title": "Magical Proposal Moment",
+    "category": "Couples",
+    "prompt": "Emotional candid knee-up couple portrait capturing the exact heartbeat of a surprise proposal—the man kneeling on one knee holding an open ring box while his partner pauses in joyful astonishment with glowing eyes.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/155.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-158",
+    "title": "Midnight Rain Embrace",
+    "category": "Couples",
+    "prompt": "Dramatic cinematic night couple portrait framed hip-up in crisp side profile under falling rain, wrapped tightly in an affectionate embrace with foreheads touching and glowing streetlights glistening through the drizzle.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/158.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-160",
+    "title": "Window Seat Adventure",
+    "category": "Couples",
+    "prompt": "Cozy waist-up travel portrait of an adult and child snuggled side by side beside an airplane window above the clouds, smiling warmly in relaxed charcoal knit loungewear with pastel headphones and a tablet.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/160.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-96",
+    "title": "Soulmate & Pet Monochrome",
+    "category": "Couples",
+    "prompt": "Crisp black-and-white studio close-up portrait aligning a person directly behind their beloved pet head-on-head looking straight into the lens with calm poised expressions and pure minimalist contrast.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/96.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-98",
+    "title": "Forever Friends Sofa",
+    "category": "Couples",
+    "prompt": "Cozy evening living-room portrait seated side by side on a plush sofa with a soft throw blanket alongside a beloved pet—wearing a playful black t-shirt featuring a big realistic portrait print of that exact pet.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/98.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-100",
+    "title": "Living Painting with Pet",
+    "category": "Couples",
+    "prompt": "Surreal romantic fashion portrait posing inside an oversized ornate gilded picture frame standing upright in a lush wildflower meadow, wearing a ruffled blush couture dress with her loyal pet seated right beside her.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/100.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-102",
+    "title": "Love Photo Booth 2x2",
+    "category": "Couples",
+    "prompt": "Cinematic 2x2 photo-booth collage of four playful close-up couple portraits: gentle chin hold, nose-to-nose profile gaze, tender almost-kiss, and smiling with a silly goofy expression under crisp studio lighting.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/102.jpg",
+    "custom": false,
+    "aspectRatio": "4:5"
+  },
+  {
+    "id": "photo-105",
+    "title": "Cotton Candy Mansion Steps",
+    "category": "Couples",
+    "prompt": "Full-length romantic twilight portrait of a couple seated happily together on the grand stone steps of a classic estate sharing pastel pink cotton candy, shot on a 35mm lens with warm glowing architectural bokeh.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/105.jpg",
+    "custom": false,
+    "aspectRatio": "4:5"
+  },
+  {
+    "id": "photo-106",
+    "title": "Always Beside You",
+    "category": "Couples",
+    "prompt": "Warm close-up romantic couple portrait captured from a slight low side angle as the man leans down affectionately to kiss her while gently cupping her face, eyes closed in a serene trusting smile.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/106.jpg",
+    "custom": false,
+    "aspectRatio": "9:16"
+  },
+  {
+    "id": "photo-107",
+    "title": "Monochrome Editorial Duo",
+    "category": "Couples",
+    "prompt": "High-fashion archival black-and-white close-up portrait framing a couple cheek-to-cheek in tight sculptural symmetry, blending poised minimalist luxury campaign styling with sharp dramatic lighting.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/107.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-108",
+    "title": "Empty Cinema Romance",
+    "category": "Couples",
+    "prompt": "Cinematic black-and-white wide-depth portrait of a couple seated together inside an empty classic movie theater. Dressed in sleek all-black evening attire with relaxed confident poise and moody silver-screen contrast.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/108.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-109",
+    "title": "Candlelit Gala Evening",
+    "category": "Couples",
+    "prompt": "Opulent evening couple portrait seated at a finely dressed restaurant table overlooking shimmering European city lights at night, bathed in warm golden perfume-campaign glamour and festive bokeh.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/109.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-110",
+    "title": "Black Satin Chiaroscuro",
+    "category": "Couples",
+    "prompt": "Dramatic high-fashion chiaroscuro studio couple portrait framed head-to-hip in deep charcoal and black evening tailoring, dynamic sculptural stance, poised direct gazes, and museum-grade tonal depth.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/110.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-111",
+    "title": "Weightless Rose Petals",
+    "category": "Couples",
+    "prompt": "Dreamy photorealistic studio portrait of a couple standing palm-to-palm at the center of a bright airy room while hundreds of crisp red rose petals hang suspended mid-air in timeless weightlessness around them.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/111.jpg",
+    "custom": false,
+    "aspectRatio": "9:16"
+  },
+  {
+    "id": "photo-112",
+    "title": "Airy Studio Romance",
+    "category": "Couples",
+    "prompt": "Soft romantic three-quarter studio portrait of a couple standing inches apart against a luminous neutral backdrop, the man gently tilting her chin as they share a quiet loving gaze.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/112.jpg",
+    "custom": false,
+    "aspectRatio": "4:5"
+  },
+  {
+    "id": "photo-113",
+    "title": "Tropical Pasta Selfie",
+    "category": "Couples",
+    "prompt": "Bright sunlit vacation selfie of a laughing couple at an open-air tropical cafe playfully sharing a single long strand of spaghetti, wearing casual summer ribbed knits and a clean beige cap.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/113.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-114",
+    "title": "Golden Sky Lift",
+    "category": "Couples",
+    "prompt": "Cinematic sunset portrait silhouetted lightly against dramatic golden-hour clouds as the man lifts his smiling partner effortlessly off the ground by the waist while she wraps her arms around his shoulders.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/114.jpg",
+    "custom": false,
+    "aspectRatio": "9:16"
+  },
+  {
+    "id": "photo-115",
+    "title": "Candlelight Sanctuary Kiss",
+    "category": "Couples",
+    "prompt": "Warm cinematic couple portrait seated closely on a low wooden platform surrounded by dozens of flickering pillar candles, leaning in for a gentle kiss bathed in soft golden firelight.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/115.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-116",
+    "title": "Elevator Shopping Haul",
+    "category": "Couples",
+    "prompt": "Fun candid mirror selfie of a couple inside a sleek metallic elevator lit by warm amber glow, with the man playfully loaded down carrying bright purple and lime-green glossy shopping bags—even holding one mini bag handle between his teeth.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/116.jpg",
+    "custom": false,
+    "aspectRatio": "9:16"
+  },
+  {
+    "id": "photo-117",
+    "title": "Covered in Kisses",
+    "category": "Couples",
+    "prompt": "Playful Valentine studio portrait of a joyful couple smiling directly into the camera—the woman hugging him warmly from behind with arms crossed over his shoulders while cheerful lipstick kiss marks dot his cheeks and neck.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/117.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-80",
+    "title": "Aurora Heart Glow",
+    "category": "Couples",
+    "prompt": "Dreamy twilight cinematic portrait of a couple reaching gently toward one another as a glowing heart sculpted from swirling purple, cyan, and emerald aurora light floats between their palms above a blurred evening skyline.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/80.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-90",
+    "title": "Side-Mirror Romance",
+    "category": "Couples",
+    "prompt": "Atmospheric road-trip portrait framed cleanly inside a car's side-view mirror along an overcast country roadside, capturing the couple standing in a close tender embrace in a breezy white dress and light button-down shirt.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/90.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-95",
+    "title": "Shooting Star Night",
+    "category": "Couples",
+    "prompt": "Candid no-flash night smartphone portrait seated together on an outdoor lounge sofa beneath a starry sky as the man points eagerly toward a glowing shooting star while snapping a sky photo.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/95.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-23",
+    "title": "Girls' Night Flash",
+    "category": "Couples",
+    "prompt": "Lively candid flash-lit night portrait of two best friends celebrating together with bright direct point-and-shoot highlights, playful party styling, crisp shadows, and authentic late-night film grain.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/23.jpg",
+    "custom": false,
+    "aspectRatio": "9:16"
+  },
+  {
+    "id": "photo-24",
+    "title": "Dancing in Paris Diptych",
+    "category": "Couples",
+    "prompt": "Romantic vertical black-and-white two-frame editorial diptych capturing a couple twirling and laughing along a narrow cobblestone Parisian street lined with classic ironwork and cafes.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/24.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-25",
+    "title": "Golden Sunset Hug",
+    "category": "Couples",
+    "prompt": "Warm cinematic golden-hour street portrait framed chest-up of two close friends sharing a joyful sunset embrace bathed in rich amber backlight and soft urban evening bokeh.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/25.jpg",
+    "custom": false,
+    "aspectRatio": "4:5"
+  },
+  {
+    "id": "photo-26",
+    "title": "Y2K Night Balcony",
+    "category": "Couples",
+    "prompt": "Nostalgic early-2000s digital-camera flash portrait of two young women laughing together on a city balcony at night, dressed in retro party tops with glowing urban skyline lights behind them.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/26.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-27",
+    "title": "Overhead Jet Romance",
+    "category": "Couples",
+    "prompt": "Dramatic worm's-eye low-angle 50mm portrait looking up at a couple embracing affectionately against a vast open sky as a gleaming commercial airliner streaks right overhead.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/27.jpg",
+    "custom": false,
+    "aspectRatio": "9:16"
+  },
+  {
+    "id": "photo-28",
+    "title": "Quiet Studio Embrace",
+    "category": "Couples",
+    "prompt": "Intimate serene studio portrait of a couple seated closely on a clean studio floor wrapped in a gentle warm hug, soft directional light highlighting calm affectionate expressions and minimalist neutral wardrobe.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/28.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-29",
+    "title": "Highway Speed Kiss",
+    "category": "Couples",
+    "prompt": "Cinematic black-and-white night road movie scene on an empty highway: two sleek cars cruise side-by-side at speed as the couple leans playfully from opposite windows to share a daring romantic moment with motion-blurred asphalt.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/29.jpg",
+    "custom": false,
+    "aspectRatio": "9:16"
+  },
+  {
+    "id": "photo-30",
+    "title": "Love Film Strip",
+    "category": "Couples",
+    "prompt": "Crisp modern 2x4 rounded-corner photo-booth strip on a clean light mount featuring four lively romantic couple snapshots down the left column paired with stylish cropped detail panels on the right.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/30.jpg",
+    "custom": false,
+    "aspectRatio": "9:16"
+  },
+  {
+    "id": "photo-31",
+    "title": "By the Window Monochrome",
+    "category": "Couples",
+    "prompt": "Timeless black-and-white portrait of a couple resting comfortably along a broad flat sunlit window sill facing the camera with soft wrapping daylight, relaxed knitwear, and peaceful closeness.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/31.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-32",
+    "title": "Dark Studio Couple",
+    "category": "Couples",
+    "prompt": "Moody cinematic studio portrait of a modern couple in sleek dark wardrobe—the man standing composed in a crisp black shirt while his partner leans warmly behind him under sculpted low-key lighting.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/32.jpg",
+    "custom": false,
+    "aspectRatio": "9:16"
+  },
+  {
+    "id": "photo-120",
+    "title": "Midnight Supercar Owner",
+    "category": "Men",
+    "prompt": "Gritty night asphalt portrait shot from a low front-three-quarter angle beside a gleaming white exotic supercar with scissor doors raised open, sharp skin texture, subtle street reflections, and confident editorial presence.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/120.jpg",
+    "custom": false,
+    "aspectRatio": "9:16"
+  },
+  {
+    "id": "photo-119",
+    "title": "Wave Barrel Surfer",
+    "category": "Men",
+    "prompt": "Action-packed cinematic surf portrait balancing athletically on a white surfboard deep inside a curling translucent turquoise ocean barrel wave lit by sunbeams, surrounded by flying sea spray and foam.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/119.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-104",
+    "title": "Skydiving Selfie",
+    "category": "Men",
+    "prompt": "Thrilling wide-angle 24mm arm's-length action selfie suspended high in open blue sky right after leaping from a small propeller plane visible overhead, with sweeping patchwork fields and clouds far below.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/104.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-118",
+    "title": "VIP Party Fisheye",
+    "category": "Men",
+    "prompt": "Playful high-angle fisheye smartphone party snapshot looking down at a confident man in a sharp black suit and dark sunglasses standing calmly at center surrounded by a cheering crowd snapping flash photos at a glamorous gala.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/118.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-78",
+    "title": "Master of Ravens",
+    "category": "Men",
+    "prompt": "Dark fantasy cinematic portrait framed waist-up wearing a tailored dark overcoat, suit, and black leather gloves. Raising his open palm as a dramatic black raven rises from swirling ash and smoke while more ravens wheel behind him.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/78.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-79",
+    "title": "Yacht Bridge Evening",
+    "category": "Men",
+    "prompt": "Relaxed nighttime smartphone lifestyle portrait leaning casually against a yacht railing in a rolled-sleeve white linen shirt, smiling warmly with dark shimmering water and a glowing illuminated suspension bridge behind.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/79.jpg",
+    "custom": false,
+    "aspectRatio": "4:5"
+  },
+  {
+    "id": "photo-33",
+    "title": "Classic Monochrome Portrait",
+    "category": "Men",
+    "prompt": "Timeless high-contrast black-and-white studio portrait of a man in a crisp open-collared dress shirt against a clean backdrop, razor-sharp eye focus, sculptural shadows, and authentic skin texture.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/33.jpg",
+    "custom": false,
+    "aspectRatio": "4:3"
+  },
+  {
+    "id": "photo-34",
+    "title": "Tuscan Villa Terrace",
+    "category": "Men",
+    "prompt": "Sun-warmed cinematic portrait on an ancient stone Tuscan villa terrace overlooking rolling vineyards and cypress hills at dusk. Dressed in a sleek black satin shirt and pale-blue tinted frames, holding a glass of crisp white beverage.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/34.jpg",
+    "custom": false,
+    "aspectRatio": "9:16"
+  },
+  {
+    "id": "photo-35",
+    "title": "Sunset Red Convertible",
+    "category": "Men",
+    "prompt": "Relaxed golden-hour portrait seated in the open door of a bright red vintage convertible, raising one hand toward dark sunglasses with a gold watch glinting against a clean black sweatshirt, black jeans, and crisp white sneakers.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/35.jpg",
+    "custom": false,
+    "aspectRatio": "9:16"
+  },
+  {
+    "id": "photo-36",
+    "title": "Oak Tree Estate Chair",
+    "category": "Men",
+    "prompt": "Refined estate garden portrait seated comfortably in a classic worn leather armchair beneath an ancient oak tree, dressed in a tailored brown tweed suit over an open-collared white dress shirt holding a crystal tumbler in warm afternoon light.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/36.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-37",
+    "title": "Tornado Road Selfie",
+    "category": "Men",
+    "prompt": "Dramatic hyper-realistic adventure selfie leaning coolly against a blue sport sedan parked beside a golden wheat field as a towering dark storm tornado swirls across the dramatic sky behind him, wearing a white rolled-sleeve shirt.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/37.jpg",
+    "custom": false,
+    "aspectRatio": "9:16"
+  },
+  {
+    "id": "photo-38",
+    "title": "Infinity Pool Villa Selfie",
+    "category": "Men",
+    "prompt": "Bold wide-angle vacation selfie waist-deep in a sunlit Mediterranean infinity pool with a stone-arched luxury villa, palm trees, and a lounging Bengal tiger resting dramatically along the poolside terrace behind him.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/38.jpg",
+    "custom": false,
+    "aspectRatio": "9:16"
+  },
+  {
+    "id": "photo-39",
+    "title": "Ice Age Explorer",
+    "category": "Men",
+    "prompt": "Rugged cinematic survival portrait standing across a windswept snowy tundra in heavy frost-dusted fur-lined winter pelts, snowflakes clinging to hair and coat with wind-chapped skin and resolute explorer grit.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/39.jpg",
+    "custom": false,
+    "aspectRatio": "9:16"
+  },
+  {
+    "id": "photo-40",
+    "title": "Crystal Shark Pool",
+    "category": "Men",
+    "prompt": "Thrilling cinematic overhead-angle aquatic portrait standing waist-deep in sunlit crystal-clear turquoise water with focused calm poise as several sleek dark sharks glide smoothly in circles beneath the rippling surface.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/40.jpg",
+    "custom": false,
+    "aspectRatio": "9:16"
+  },
+  {
+    "id": "photo-168",
+    "title": "Urban Brick Classic",
+    "category": "Men",
+    "prompt": "Timeless black-and-white candid portrait leaning casually against a weathered brick alleyway wall with a warm genuine smile, wearing a textured dark crewneck knit sweater, tailored trousers, and a leather messenger bag.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/168.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-191",
+    "title": "Trophy Carp Catch",
+    "category": "Men",
+    "prompt": "Authentic outdoor lakeside fishing portrait kneeling happily on a dark angler's mat wearing a camo fishing pullover and black cap, beaming proudly while holding a massive freshly landed carp horizontally before the camera.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/191.jpg",
+    "custom": false,
+    "aspectRatio": "9:16"
+  },
+  {
+    "id": "photo-41",
+    "title": "Lioness Morning Selfie",
+    "category": "Men",
+    "prompt": "Playful low-angle wide smartphone selfie on crisp white linen bedding with a serene sleepy lion resting comfortably in the immediate foreground while the smiling man poses casually just behind.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/41.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  },
+  {
+    "id": "photo-42",
+    "title": "Eiffel Tower Helicopter",
+    "category": "Men",
+    "prompt": "Breathtaking dusk aerial smartphone photo captured from an adjacent open-door helicopter soaring close past the golden-lit Eiffel Tower above Paris and the Seine, showing the smiling passenger strapped safely inside.",
+    "kind": "photo",
+    "image": "https://static.albomika.pro/templates/photo/42.jpg",
+    "custom": false,
+    "aspectRatio": "3:4"
+  }
+]
