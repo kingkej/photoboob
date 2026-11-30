@@ -35,7 +35,7 @@ async function route(req,env) {
   }
   if (path === '/api/presets' && method === 'POST') {
     const body = await readJson(req), id = crypto.randomUUID();
-    const title = field(body.title,'preset title',80), prompt = ordinaryPrompt(body.prompt,env), kind = body.kind;
+    const title = field(body.title,'preset title',80), prompt = ordinaryPrompt(body.prompt), kind = body.kind;
     requireThat(['photo','video'].includes(kind),400,'Choose photo or video.');
     const inserted = await env.DB.prepare('INSERT INTO presets SELECT ?,?,?,?,? WHERE (SELECT count(*) FROM presets WHERE userId=?) < 200 RETURNING id')
       .bind(id,user.id,title,prompt,kind,user.id).first();
@@ -49,7 +49,7 @@ async function route(req,env) {
   }
   if (method === 'POST' && path === '/api/enhance') {
     requireThat(user.coins > 0,402,'You need a Boob Coin balance to enhance prompts.');
-    const prompt = ordinaryPrompt((await readJson(req)).prompt,env);
+    const prompt = ordinaryPrompt((await readJson(req)).prompt);
     requireThat(env.OPENROUTER_API_KEY,503,'The studio text service is offline.');
     await memberAllowance(env,user,'enhance',15,200);
     return json({prompt:await enhance(env,prompt)});

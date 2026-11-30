@@ -1,6 +1,6 @@
 import { balanceSql, balanceFor, insufficientCoins } from './coins.js';
-import { Problem, boundedBytes, now, requireThat, ordinaryPrompt, json, limit, screensContent, withinDailyAllowance, allowanceReached } from './common.js';
-import { inputMax, outputMax, mediaType, screen, wiroSubmit, wiroResult } from './providers.js';
+import { Problem, boundedBytes, now, requireThat, ordinaryPrompt, json, limit, withinDailyAllowance, allowanceReached } from './common.js';
+import { inputMax, outputMax, mediaType, wiroSubmit, wiroResult } from './providers.js';
 import { selectWiroModel } from './wiro-models.js';
 
 const defaultFlowPhotoModel = 'nano2-lite';
@@ -13,8 +13,7 @@ export const jobView = j => ({id:j.id,title:j.title,kind:j.kind,provider:j.provi
   resultUrl:j.status === 'completed' ? '/api/jobs/' + j.id + '/media' : null});
 export async function available(env) {
   const flow = env.FLOW_RUNNER_TOKEN && await env.DB.prepare("SELECT 1 FROM limits WHERE key='flow-online' AND expires>?").bind(now()).first();
-  const ready = !screensContent(env) || Boolean(env.OPENROUTER_API_KEY);
-  return {wiro:Boolean(env.WIRO_API_KEY && ready), flow:Boolean(flow && ready)};
+  return {wiro:Boolean(env.WIRO_API_KEY), flow:Boolean(flow)};
 }
 async function fail(env,id,error,recoverable=false,stage=null,staleBefore=null) {
   // Recovery or a late runner delivery can still complete the original paid job.
@@ -75,19 +74,19 @@ export async function createJob(req,env,user,findTemplate) {
   const keepReference = Number(data.get('keepReference') === 'true');
   requireThat(['image/png','image/jpeg'].includes(type),415,'Choose a JPEG or PNG photo.');
   const direction = data.get('prompt');
-  const prompt = ordinaryPrompt(typeof direction === 'string' && direction.trim() ? direction : template.prompt, env);
+  const prompt = ordinaryPrompt(typeof direction === 'string' && direction.trim() ? direction : template.prompt);
   const id = crypto.randomUUID(), createdAt = new Date().toISOString();
   const job = {id,title:template.title,kind:template.kind,provider,model,status:'submitting',createdAt,error:null,templateId:template.id,direction:prompt,keepReference:0,
-    prompt:(screensContent(env) ? 'Family-friendly portrait studio. ' : '') + identityPrefix + prompt};
+    prompt:identityPrefix + prompt};
   // A single D1 write checks the balance and reserves this job's coin. A concurrent
   // submission cannot spend the same last coin or claim the same request key.
   const day = Math.floor(now()/86400);
   const admin = user.role === 'admin';
   const reserve = env.DB.prepare(`INSERT INTO jobs(id,userId,title,kind,prompt,provider,model,status,createdAt,updated,inputType,templateId,direction,coinCharge,requestKey)
-    SELECT ?,u.id,?,?,'',?,?,?,?,?,?,?,'',1,? FROM users u WHERE u.id=? AND ${balanceSql}>0
+    SELECT ?,u.id,?,?,?,?,?,?,?,?,?,?,?,1,? FROM users u WHERE u.id=? AND ${balanceSql}>0
       AND (? OR (${withinDailyAllowance}))
     ON CONFLICT(userId,requestKey) WHERE requestKey IS NOT NULL DO NOTHING RETURNING id`)
-    .bind(id,job.title,job.kind,provider,model,job.status,createdAt,now(),type,template.id,requestKey,user.id,
+    .bind(id,job.title,job.kind,job.prompt,provider,model,job.status,createdAt,now(),type,template.id,prompt,requestKey,user.id,
       Number(admin),day,'generation',user.id,3,day,'generation',50);
   // Count a member's attempt only when this submission created a new job.
   const recordAttempt = env.DB.prepare(`INSERT INTO usage_events(day,action,userId)
@@ -99,12 +98,7 @@ export async function createJob(req,env,user,findTemplate) {
     requireThat(await balanceFor(env,user.id) > 0,402,insufficientCoins);
     throw new Problem(429,allowanceReached);
   }
-  let stage = 'screening';
   try {
-    await screen(env,prompt,photo,type);
-    stage = 'submission';
-    // Only keep the user's direction in history after it passes input screening.
-    await env.DB.prepare('UPDATE jobs SET prompt=?,direction=? WHERE id=?').bind(job.prompt,prompt,id).run();
     let externalId = null;
     if (keepReference || provider === 'flow') await env.MEDIA.put('input/' + id, photo);
     if (provider === 'wiro') externalId = await wiroSubmit(env,job,new Blob([photo],{type}),template);
@@ -115,8 +109,7 @@ export async function createJob(req,env,user,findTemplate) {
     requireThat(accepted,409,'The generation has expired.');
     job.keepReference = keepReference;
   } catch (error) {
-    const message = error instanceof Problem && stage !== 'submission' ? error.message : 'Submission failed before the studio received a task ID.';
-    await fail(env,id,message,false,stage);
+    await fail(env,id,'Submission failed before the studio received a task ID.',false,'submission');
     throw error;
   }
   return creationResponse(env,user.id,job,202);
@@ -124,7 +117,6 @@ export async function createJob(req,env,user,findTemplate) {
 async function complete(env,job,bytes) {
   const type = mediaType(bytes);
   requireThat(type && (job.kind === 'video' ? type === 'video/mp4' : type.startsWith('image/')),422,'Provider returned an unsupported file.');
-  await screen(env,'Review this completed studio output.',bytes,type);
   await env.MEDIA.put('result/' + job.id, bytes,{httpMetadata:{contentType:type}});
   const saved = await env.DB.prepare("UPDATE jobs SET status='completed',error=NULL,failureStage=NULL,recoverable=0,updated=?,resultType=? WHERE id=? AND status='processing'").bind(now(),type,job.id).run();
   if (!saved.meta.changes) {
@@ -181,7 +173,7 @@ export async function pollWiro(env,job) {
   } catch (e) {
     if ([422,413].includes(e.status)) await fail(env,job.id,e.message,false,stage);
     else delay = 60;
-    // Transient network or moderation outages leave the job available for the next poll.
+    // Transient provider or storage errors leave the job available for the next poll.
   } finally {
     await env.DB.prepare('UPDATE jobs SET nextPoll=? WHERE id=?').bind(now()+delay,job.id).run();
   }

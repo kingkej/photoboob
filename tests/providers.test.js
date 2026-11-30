@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import { wiroSubmit } from '../src/providers.js';
+import { enhance, wiroSubmit } from '../src/providers.js';
 
 test('motion templates submit a driving clip and generic videos submit a direction',async t => {
   const calls = [];
@@ -33,24 +33,23 @@ test('motion templates submit a driving clip and generic videos submit a directi
 });
 
 test('provider policy refusal is terminal while a connection problem is retryable',async t => {
-  const {screen} = await import('../src/providers.js');
   const env = {OPENROUTER_API_KEY:'fixture'};
   const fetch = t.mock.method(globalThis,'fetch',async () => Response.json({choices:[{finish_reason:'content_filter',message:{content:null}}]}));
-  await assert.rejects(screen(env,'Review'),e=>e.status===422);
+  await assert.rejects(enhance(env,'Winter landscape'),e=>e.status===422);
   fetch.mock.mockImplementation(async () => Response.json({error:{message:'Moderation policy refusal'}},{status:403}));
-  await assert.rejects(screen(env,'Review'),e=>e.status===422);
+  await assert.rejects(enhance(env,'Winter landscape'),e=>e.status===422);
   fetch.mock.mockImplementation(async () => new Response('Bad gateway',{status:502}));
-  await assert.rejects(screen(env,'Review'),e=>e.status===503);
+  await assert.rejects(enhance(env,'Winter landscape'),e=>e.status===503);
 });
 
-test('local mode skips studio input and output screening while validating prompt length',async t => {
-  const { screen } = await import('../src/providers.js');
-  const { ordinaryPrompt } = await import('../src/common.js');
-  const env = {STUDIO_CONTENT_SCREENING:'off'};
-  const fetch = t.mock.method(globalThis,'fetch',() => { throw new Error('Unexpected screening call'); });
-  assert.equal(ordinaryPrompt('Use a nude color palette',env),'Use a nude color palette');
-  assert.throws(()=>ordinaryPrompt(' ',env));
-  await screen(env,'Winter portrait',new Uint8Array([1]),'image/jpeg');
-  await screen(env,'Completed studio output',new Uint8Array([1]),'image/jpeg');
-  assert.equal(fetch.mock.callCount(),0);
+test('enhancement sends one text request and accepts color terminology',async t => {
+  const prompt = 'Winter editorial with a nude color palette.';
+  const rewrite = 'A nude color palette contrasts with bright alpine snow.';
+  const fetch = t.mock.method(globalThis,'fetch',async (url,{body}) => {
+    assert.equal(url,'https://openrouter.ai/api/v1/chat/completions');
+    assert.deepEqual(JSON.parse(body).messages[1],{role:'user',content:prompt});
+    return Response.json({choices:[{message:{content:rewrite}}]});
+  });
+  assert.equal(await enhance({OPENROUTER_API_KEY:'fixture'},prompt),rewrite);
+  assert.equal(fetch.mock.callCount(),1);
 });

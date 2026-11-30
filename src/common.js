@@ -47,14 +47,7 @@ export async function limit(env, key, maximum, seconds) {
   ).bind(key + ':' + bucket, (bucket + 1) * seconds, maximum).first();
   requireThat(row, 429, 'Usage limit reached. Try again later.');
 }
-export const screensContent = env => env?.STUDIO_CONTENT_SCREENING !== 'off';
-
-export function ordinaryPrompt(value, env) {
-  const prompt = field(value, 'prompt', 2400);
-  if (!screensContent(env)) return prompt;
-  requireThat(!/\b(nsfw|nude|nudes|naked|nudity|porn\w*|sexually explicit|gore)\b/i.test(prompt), 422, 'Please choose a family-friendly concept.');
-  return prompt;
-}
+export const ordinaryPrompt = value => field(value, 'prompt', 2400);
 
 export const withinDailyAllowance = `(SELECT count(*) FROM usage_events WHERE day=? AND action=? AND userId=?) < ?
   AND (SELECT count(*) FROM usage_events WHERE day=? AND action=?) < ?`;

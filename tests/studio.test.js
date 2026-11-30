@@ -8,21 +8,18 @@ import {Miniflare, convertV4MiniflareOptions} from 'miniflare';
 const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jRZkAAAAASUVORK5CYII=','base64');
 test('private studio with Wiro and outbound Flow runner',async t => {
   const bundle = await build({entryPoints:['src/worker.js'],bundle:true,format:'esm',external:['node:buffer'],write:false});
-  let allow = true, screeningOffline = false, wiroStatus = 'task_start', submissions = 0;
+  let wiroStatus = 'task_start', submissions = 0;
   const token = 'x'.repeat(40);
   let submittedPath, textCalls = 0, rejectSubmission = false;
   const mf = new Miniflare(convertV4MiniflareOptions({
     cf:false,
     modules:true, script:bundle.outputFiles[0].text,compatibilityDate:'2026-05-01',compatibilityFlags:['nodejs_compat'],
-    d1Databases:['DB'],r2Buckets:['MEDIA'],bindings:{OPENROUTER_API_KEY:'fixture',WIRO_API_KEY:'fixture',FLOW_RUNNER_TOKEN:token},
+    d1Databases:['DB'],r2Buckets:['MEDIA'],bindings:{WIRO_API_KEY:'fixture',FLOW_RUNNER_TOKEN:token},
     outboundService:async req => {
       const url = new URL(req.url);
       if (url.host === 'openrouter.ai') {
         textCalls++;
-        if (screeningOffline) return new Response(null,{status:503});
-        const body = await req.json();
-        const rewrite = body.messages[0].content.startsWith('Rewrite');
-        return Response.json({choices:[{message:{content:rewrite ? 'Soft light in an old garden.' : allow ? 'ALLOW' : 'BLOCK'}}]});
+        throw new Error('Generation should never contact the text provider');
       }
       if (url.pathname.startsWith('/v1/Run/')) {
         if (rejectSubmission) return new Response(null,{status:503});
@@ -32,7 +29,8 @@ test('private studio with Wiro and outbound Flow runner',async t => {
           const lite = submittedPath === '/v1/Run/google/nano-banana-2-lite';
           assert.equal(form.get('resolution'),lite ? null : '1K');
           assert.equal(form.get('aspectRatio'),null);
-          assert.equal(form.get('safetySetting'),'BLOCK_LOW_AND_ABOVE');
+          assert.equal(form.has('safetySetting'),false);
+          assert.ok(form.get('prompt').startsWith('Preserve the subjects’ identities. '));
         }
         assert.equal(form.get('inputImage').size,png.length);
         submissions++;
@@ -74,10 +72,10 @@ test('private studio with Wiro and outbound Flow runner',async t => {
   assert.equal((await (await read('me')).json()).user.plan,'free');
   assert.equal((await api('jobs')).status,401);
   assert.equal((await api('logout',{method:'POST',headers:{Cookie:a,Origin:'https://different.example'}})).status,403);
-  const template = {title:'Garden',kind:'photo',prompt:'Soft daylight among roses'};
+  const template = {title:'Garden',kind:'photo',prompt:'Soft daylight among roses, with a nude color palette'};
   const {preset} = await (await post('presets',template,a)).json();
   assert.equal((await (await read('templates',b)).json()).templates.some(p=>p.id===preset.id),false);
-  assert.equal((await post('presets',{...template,prompt:'make it nsfw'},a)).status,422);
+  assert.equal(preset.prompt,template.prompt);
   assert.equal((await post('enhance',{prompt:template.prompt},a)).status,402);
   const submit = async (provider='wiro',cookie=a,photo=png,{templateId=preset.id,model,keepReference,referenceJobId,prompt,requestKey}={}) => {
     const body = new FormData();
@@ -95,16 +93,17 @@ test('private studio with Wiro and outbound Flow runner',async t => {
   assert.equal(submissions,0);
   // Server-side fixture grants. The public registration and generation APIs accept no funding inputs.
   await db.prepare("UPDATE users SET coinGrant=10 WHERE email IN ('a@example.org','b@example.org')").run();
-  assert.equal((await (await post('enhance',{prompt:template.prompt},a)).json()).prompt,'Soft light in an old garden.');
+  assert.equal((await (await read('me')).json()).textAvailable,false);
+  assert.equal((await post('enhance',{prompt:template.prompt},a)).status,503);
   assert.equal(await balance(),10);
   assert.equal((await submit('wiro',b)).status,404);
   assert.equal((await submit('wiro',a,Buffer.from('not an image'))).status,415);
   assert.equal((await submit('flow')).status,503);
-  allow = false;
-  assert.equal((await submit()).status,422);
+  rejectSubmission = true;
+  assert.equal((await submit()).status,502);
   assert.equal(submissions,0);
   assert.equal(await balance(),10);
-  allow = true;
+  rejectSubmission = false;
   const {wiroModels} = await (await api('me')).json();
   assert.deepEqual(wiroModels.filter(m=>m.workflow==='photo').map(m=>m.id),[
     'google/nano-banana-2-lite','google/nano-banana-2','google/nano-banana-pro',
@@ -137,8 +136,8 @@ test('private studio with Wiro and outbound Flow runner',async t => {
   assert.equal(liteClaim.model,'nano2-lite');
   assert.equal((await (await runner('claim')).json()).job,null);
   assert.deepEqual(Buffer.from(await (await runner(queued.id+'/input','GET')).arrayBuffer()),png);
-  allow = false;
-  assert.equal((await runner(queued.id+'/result','POST',png)).status,422);
+  assert.equal(liteClaim.prompt,'Preserve the subjects’ identities. '+template.prompt);
+  assert.equal((await runner(queued.id+'/result','POST',Buffer.from('invalid image'))).status,422);
   assert.equal((await read('jobs/'+queued.id+'/media')).status,404);
   assert.equal((await (await read('jobs/'+queued.id)).json()).job.status,'failed');
   assert.equal(await balance(),9);
@@ -151,7 +150,6 @@ test('private studio with Wiro and outbound Flow runner',async t => {
   // Admins bypass daily quotas but every new generation still costs a coin.
   await db.prepare("UPDATE users SET role='admin',coinGrant=999 WHERE email=?").bind('a@example.org').run();
   assert.equal((await (await read('me')).json()).user.plan,'admin');
-  allow = true;
   const approvedPreset = (await (await post('presets',template,a)).json()).preset;
   const templateId = approvedPreset.id;
   assert.equal((await submit('flow',a,png,{templateId,model:'nano-pro'})).status,503);
@@ -228,7 +226,8 @@ test('private studio with Wiro and outbound Flow runner',async t => {
   assert.equal(saved.templateId,builtin.id);
   assert.equal(saved.direction,prompt);
   assert.equal((await (await runner('claim')).json()).job.id,saved.id);
-  screeningOffline = true;
+  // The result reaches R2 but a temporary failure prevents D1 from recording completion.
+  await db.prepare("CREATE TRIGGER interrupt_completion BEFORE UPDATE OF status ON jobs WHEN NEW.status='completed' BEGIN SELECT RAISE(ABORT, 'fixture write failure'); END").run();
   assert.equal((await runner(saved.id+'/result','POST',png)).status,200);
   const interrupted = (await (await read('jobs/'+saved.id)).json()).job;
   assert.equal(interrupted.recoverable,true);
@@ -238,7 +237,7 @@ test('private studio with Wiro and outbound Flow runner',async t => {
   assert.equal((await read('jobs/'+saved.id+'/media')).status,404);
   assert.equal((await post('jobs/'+saved.id+'/recover',{},b)).status,404);
   const initialSubmissions = submissions;
-  screeningOffline = false;
+  await db.prepare('DROP TRIGGER interrupt_completion').run();
   const recovered = (await (await post('jobs/'+saved.id+'/recover',{},a)).json()).job;
   assert.equal(recovered.status,'completed');
   assert.equal(recovered.hasReference,true);
@@ -257,13 +256,11 @@ test('private studio with Wiro and outbound Flow runner',async t => {
   assert.equal((await submit('flow',a,null,{templateId:builtin.id,referenceJobId:variation.id})).status,404);
   assert.equal((await (await runner('claim')).json()).job.id,variation.id);
   assert.deepEqual(Buffer.from(await (await runner(variation.id+'/input','GET')).arrayBuffer()),png);
-  allow = false;
-  assert.equal((await runner(variation.id+'/result','POST',png)).status,422);
+  assert.equal((await runner(variation.id+'/result','POST',Buffer.from('invalid image'))).status,422);
   assert.equal((await post('jobs/'+variation.id+'/recover',{},a)).status,409);
   assert.equal(await balance(),originalBalance-1);
   assert.equal(await bucket.head('input/'+variation.id),null);
   assert.equal(await bucket.head('pending/'+variation.id),null);
-  allow = true;
   assert.equal((await submit('flow',a,null,{templateId:builtin.id,referenceJobId:variation.id})).status,404);
   // A finished runner output can arrive after the original polling window.
   const delayed = (await (await submit('flow',a,png,{templateId})).json()).job;
@@ -353,6 +350,7 @@ test('private studio with Wiro and outbound Flow runner',async t => {
   assert.equal((await submit('flow',a,png,{templateId:restoredLook})).status,402);
   assert.equal((await post('enhance',{prompt:'a landscape'},a)).status,402);
   assert.equal((await read('jobs',a)).status,200);
+  assert.equal(textCalls,0);
   assert.equal((await post('logout',{},a)).status,200);
   assert.equal((await read('jobs')).status,401);
 });
