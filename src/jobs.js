@@ -1,7 +1,8 @@
 import { balanceSql, balanceFor, insufficientCoins } from './coins.js';
 import { Problem, boundedBytes, now, requireThat, ordinaryPrompt, json, limit, withinDailyAllowance, allowanceReached } from './common.js';
-import { inputMax, outputMax, mediaType, wiroSubmit, wiroResult } from './providers.js';
+import { inputMax, swapVideoMax, outputMax, mediaType, wiroSubmit, wiroResult } from './providers.js';
 import { selectWiroModel } from './wiro-models.js';
+import { hasMp4Video } from './mp4.js';
 
 const defaultFlowPhotoModel = 'nano2-lite';
 const flowPhotoModels = [defaultFlowPhotoModel, 'nano21', 'nano-pro'];
@@ -23,23 +24,53 @@ async function fail(env,id,error,recoverable=false,stage=null,staleBefore=null) 
   if (row && !row.keepReference) await env.MEDIA.delete('input/' + id);
   if (row && !recoverable && stage !== 'result_timeout') await env.MEDIA.delete('pending/' + id);
 }
-async function referenceBytes(data,env,user) {
+async function referenceFile(data,env,user) {
   const file = data.get('photo');
   if (file === null && data.has('referenceJobId')) {
     const id = data.get('referenceJobId');
     const saved = typeof id === 'string' && await env.DB.prepare('SELECT id FROM jobs WHERE userId=? AND id=? AND keepReference=1').bind(user.id,id).first();
     const object = saved && await env.MEDIA.get('input/' + id);
     requireThat(object,404,'Saved reference is unavailable. Upload the photo again.');
-    return boundedBytes(object.body,inputMax);
+    return new Blob([await boundedBytes(object.body,inputMax)]);
   }
   requireThat(file instanceof Blob && file.size > 0 && file.size <= inputMax,400,'Choose a JPEG or PNG up to 5 MiB.');
-  return new Uint8Array(await file.arrayBuffer());
+  return file;
+}
+async function readTarget(file,kind) {
+  const video = kind === 'video';
+  const max = video ? swapVideoMax : inputMax;
+  requireThat(file instanceof Blob && file.size > 0 && file.size <= max,400,
+    video ? 'Choose a target MP4 up to 10 MiB.' : 'Choose a target JPEG or PNG up to 5 MiB.');
+  const type = video ? 'video/mp4' : mediaType(new Uint8Array(await file.slice(0,16).arrayBuffer()));
+  requireThat(video ? await hasMp4Video(file) : ['image/jpeg','image/png'].includes(type),415,
+    video ? 'Choose an MP4 target video.' : 'Choose a JPEG or PNG target photo.');
+  return file.slice(0,file.size,type);
+}
+
+async function uploadForm(req,max) {
+  requireThat(req.body,400,'A request body is required.');
+  let size = 0;
+  const tooLarge = () => new Problem(413,'The file or request is too large.');
+  if (Number(req.headers.get('Content-Length')) > max) throw tooLarge();
+  const bounded = req.body.pipeThrough(new TransformStream({
+    transform(chunk,controller) {
+      size += chunk.byteLength;
+      if (size > max) throw tooLarge();
+      controller.enqueue(chunk);
+    },
+  }));
+  try {
+    return await new Response(bounded,{headers:{'Content-Type':req.headers.get('Content-Type')}}).formData();
+  } catch {
+    if (size > max) throw tooLarge();
+    throw new Problem(400,'Invalid photo upload.');
+  }
 }
 async function creationResponse(env,userId,job,status) {
   return json({job:jobView(job),coins:await balanceFor(env,userId)},status);
 }
 
-export async function createJob(req,env,user,findTemplate) {
+export async function createJob(req,env,user,findTemplate,{swap=false}={}) {
   requireThat(req.headers.get('Content-Type')?.toLowerCase().startsWith('multipart/form-data;'),415,'Upload a reference photo.');
   const requestKey = req.headers.get('Idempotency-Key')?.toLowerCase() ?? null;
   const previousSubmission = () => env.DB.prepare('SELECT * FROM jobs WHERE userId=? AND requestKey=?').bind(user.id,requestKey).first();
@@ -49,14 +80,28 @@ export async function createJob(req,env,user,findTemplate) {
     if (previous) return creationResponse(env,user.id,previous,200);
   }
   requireThat(user.coins > 0,402,insufficientCoins);
-  const bytes = await boundedBytes(req.body,inputMax + 16384);
-  let data;
-  try { data = await new Response(bytes,{headers:{'Content-Type':req.headers.get('Content-Type')}}).formData(); }
-  catch { throw new Problem(400,'Invalid photo upload.'); }
+  if (!swap) return submitJob(req,env,user,findTemplate,false,requestKey,previousSubmission);
+  // Each in-flight multipart upload can hold up to 15 MiB plus parser overhead.
+  requireThat(activeSwapUploads < 2,503,'The studio is busy uploading other swaps. Try again shortly.');
+  activeSwapUploads++;
+  try {
+    return await submitJob(req,env,user,findTemplate,true,requestKey,previousSubmission);
+  } finally {
+    activeSwapUploads--;
+  }
+}
+let activeSwapUploads = 0;
+
+async function submitJob(req,env,user,findTemplate,swap,requestKey,previousSubmission) {
+  const data = await uploadForm(req,inputMax + (swap ? swapVideoMax : 0) + 16384);
   const template = await findTemplate(data.get('templateId'));
   requireThat(template,404,'Template not found.');
   const provider = data.get('provider');
   requireThat(provider === 'flow' || provider === 'wiro',400,'Choose a generation provider.');
+  if (swap) {
+    requireThat(provider === 'wiro',400,'Face swaps require Wiro.');
+    requireThat(data.has('photo') && !data.has('referenceJobId'),400,'Upload a source portrait.');
+  }
   const requestedModel = data.get('model');
   const isFlowPhoto = provider === 'flow' && template.kind === 'photo';
   if (provider === 'flow' && requestedModel !== null) {
@@ -70,14 +115,17 @@ export async function createJob(req,env,user,findTemplate) {
     const capable = await env.DB.prepare("SELECT 1 FROM limits WHERE key='flow-model-picker' AND expires>?").bind(now()).first();
     requireThat(capable,503,'Restart the updated Flow runner to use this photo model.');
   }
-  const photo = await referenceBytes(data,env,user), type = mediaType(photo);
-  const keepReference = Number(data.get('keepReference') === 'true');
+  const source = await referenceFile(data,env,user);
+  const type = mediaType(new Uint8Array(await source.slice(0,16).arrayBuffer()));
+  const keepReference = Number(!swap && data.get('keepReference') === 'true');
   requireThat(['image/png','image/jpeg'].includes(type),415,'Choose a JPEG or PNG photo.');
-  const direction = data.get('prompt');
+  const photo = source.slice(0,source.size,type);
+  const target = swap ? await readTarget(data.get('target'),template.kind) : null;
+  const direction = swap ? null : data.get('prompt');
   const prompt = ordinaryPrompt(typeof direction === 'string' && direction.trim() ? direction : template.prompt);
   const id = crypto.randomUUID(), createdAt = new Date().toISOString();
   const job = {id,title:template.title,kind:template.kind,provider,model,status:'submitting',createdAt,error:null,templateId:template.id,direction:prompt,keepReference:0,
-    prompt:identityPrefix + prompt};
+    prompt:swap ? prompt : identityPrefix + prompt};
   // A single D1 write checks the balance and reserves this job's coin. A concurrent
   // submission cannot spend the same last coin or claim the same request key.
   const day = Math.floor(now()/86400);
@@ -98,26 +146,56 @@ export async function createJob(req,env,user,findTemplate) {
     requireThat(await balanceFor(env,user.id) > 0,402,insufficientCoins);
     throw new Problem(429,allowanceReached);
   }
+  let externalId = null;
   try {
-    let externalId = null;
     if (keepReference || provider === 'flow') await env.MEDIA.put('input/' + id, photo);
-    if (provider === 'wiro') externalId = await wiroSubmit(env,job,new Blob([photo],{type}),template);
-    job.status = provider === 'flow' ? 'queued' : 'processing';
-    const accepted = await env.DB.prepare(`UPDATE jobs SET externalId=?,status=?,updated=?,keepReference=?
-      WHERE id=? AND status='submitting' RETURNING id`)
-      .bind(externalId,job.status,now(),keepReference,id).first();
-    requireThat(accepted,409,'The generation has expired.');
-    job.keepReference = keepReference;
+    if (provider === 'wiro') externalId = await wiroSubmit(env,job,photo,template,target);
   } catch (error) {
     await fail(env,id,'Submission failed before the studio received a task ID.',false,'submission');
     throw error;
   }
-  return creationResponse(env,user.id,job,202);
+  const receipt = {externalId,keepReference,status:provider === 'flow' ? 'queued' : 'processing'};
+  let accepted;
+  try {
+    accepted = await recordAcceptance(env,id,receipt);
+  } catch (error) {
+    if (provider !== 'wiro') {
+      await fail(env,id,'Submission failed before the studio received a task ID.',false,'submission');
+      throw error;
+    }
+    // Wiro already billed/queued this task. Preserve its ID for polling without a second Run.
+    try {
+      await env.MEDIA.put('accepted/'+id,JSON.stringify(receipt));
+    } catch {
+      accepted = await recordAcceptance(env,id,receipt);
+    }
+  }
+  return creationResponse(env,user.id,accepted || job,202);
+}
+
+async function recordAcceptance(env,id,receipt) {
+  const accepted = await env.DB.prepare(`UPDATE jobs SET externalId=?,status=?,updated=?,keepReference=?
+    WHERE id=? AND status='submitting' RETURNING *`)
+    .bind(receipt.externalId,receipt.status,now(),receipt.keepReference,id).first();
+  return accepted || env.DB.prepare('SELECT * FROM jobs WHERE id=?').bind(id).first();
+}
+
+export async function reconcileSubmission(env,job) {
+  if (job.provider !== 'wiro' || job.status !== 'submitting') return job;
+  const key = 'accepted/'+job.id;
+  const receipt = await env.MEDIA.get(key);
+  if (!receipt) return job;
+  const accepted = await recordAcceptance(env,job.id,await receipt.json());
+  await env.MEDIA.delete(key);
+  return accepted;
 }
 async function complete(env,job,bytes) {
   const type = mediaType(bytes);
   requireThat(type && (job.kind === 'video' ? type === 'video/mp4' : type.startsWith('image/')),422,'Provider returned an unsupported file.');
   await env.MEDIA.put('result/' + job.id, bytes,{httpMetadata:{contentType:type}});
+  await completeStored(env,job,type);
+}
+async function completeStored(env,job,type) {
   const saved = await env.DB.prepare("UPDATE jobs SET status='completed',error=NULL,failureStage=NULL,recoverable=0,updated=?,resultType=? WHERE id=? AND status='processing'").bind(now(),type,job.id).run();
   if (!saved.meta.changes) {
     const current = await env.DB.prepare('SELECT status FROM jobs WHERE id=?').bind(job.id).first();
@@ -160,22 +238,42 @@ export async function recoverJob(env,job) {
 }
 export async function pollWiro(env,job) {
   if (job.provider !== 'wiro' || job.status !== 'processing' || job.nextPoll > now()) return job;
+  const videoSwap = job.templateId === 'swap-video';
+  const lease = now() + (videoSwap ? 300 : 120);
   const claimed = await env.DB.prepare("UPDATE jobs SET nextPoll=? WHERE id=? AND nextPoll<=? AND status='processing' RETURNING id")
-    .bind(now()+120,job.id,now()).first();
+    .bind(lease,job.id,now()).first();
   if (!claimed) return job;
   let delay = 5, stage = 'generation';
   try {
-    const bytes = await wiroResult(env,job.externalId);
-    if (bytes) {
+    if (videoSwap) {
+      const key = 'result/' + job.id;
+      // R2 may have committed the complete object before a D1 completion write failed.
+      if (!await env.MEDIA.head(key)) {
+        const output = await wiroResult(env,job.externalId,{videoSwap:true});
+        if (!output) return job;
+        stage = 'finalization';
+        await output.storeTo(env.MEDIA,key);
+      }
       stage = 'finalization';
-      await complete(env,job,bytes);
+      await completeStored(env,job,'video/mp4');
+    } else {
+      const bytes = await wiroResult(env,job.externalId);
+      if (bytes) {
+        stage = 'finalization';
+        await complete(env,job,bytes);
+      }
     }
   } catch (e) {
-    if ([422,413].includes(e.status)) await fail(env,job.id,e.message,false,stage);
+    if ([413,422].includes(e.status)) await fail(env,job.id,e.message,false,stage);
+    else if (videoSwap && stage === 'finalization') {
+      await fail(env,job.id,'Wiro finished the video, but the studio could not save it. Recover the result to try again.',true,stage);
+    }
     else delay = 60;
     // Transient provider or storage errors leave the job available for the next poll.
   } finally {
-    await env.DB.prepare('UPDATE jobs SET nextPoll=? WHERE id=?').bind(now()+delay,job.id).run();
+    if (!videoSwap || stage !== 'finalization') {
+      await env.DB.prepare('UPDATE jobs SET nextPoll=? WHERE id=? AND nextPoll=?').bind(now()+delay,job.id,lease).run();
+    }
   }
   return env.DB.prepare('SELECT * FROM jobs WHERE id=?').bind(job.id).first();
 }
@@ -185,6 +283,7 @@ export async function maintain(env) {
   const staleBefore = now()-3600;
   const stale = await env.DB.prepare("SELECT id,provider,externalId,status FROM jobs WHERE status IN ('submitting','processing','queued') AND updated<? AND nextPoll<=? LIMIT 50").bind(staleBefore,now()).all();
   for (const job of stale.results) {
+    if (job.status === 'submitting' && (await reconcileSubmission(env,job)).status !== 'submitting') continue;
     const recoverable = job.provider === 'wiro' ? Boolean(job.externalId) : Boolean(await env.MEDIA.head('pending/' + job.id));
     const stage = {processing:'result_timeout',queued:'queue_timeout',submitting:'submission'}[job.status];
     const message = job.status === 'submitting' ? 'Submission timed out before the studio received a task ID.' : recoverable ? 'Timed out while waiting for the result. Check the existing generation again.'

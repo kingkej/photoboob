@@ -6,6 +6,10 @@ import {build} from 'esbuild';
 import {Miniflare, convertV4MiniflareOptions} from 'miniflare';
 
 const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jRZkAAAAASUVORK5CYII=','base64');
+// Five synthetic solid-color frames with a video track and no audio or personal media.
+const mp4 = await readFile(new URL('./fixtures/swap-target.mp4',import.meta.url));
+// Cameras can identify their vendor as the major brand and mp41 as a compatible brand.
+mp4.write('MSNV',8);
 test('private studio with Wiro and outbound Flow runner',async t => {
   const bundle = await build({entryPoints:['src/worker.js'],bundle:true,format:'esm',external:['node:buffer'],write:false});
   let wiroStatus = 'task_start', submissions = 0;
@@ -32,11 +36,33 @@ test('private studio with Wiro and outbound Flow runner',async t => {
           assert.equal(form.has('safetySetting'),false);
           assert.ok(form.get('prompt').startsWith('Preserve the subjects’ identities. '));
         }
+        if (submittedPath === '/v1/Run/kandinskylab/kandinsky-6-0-video-lite') {
+          assert.deepEqual([...form.keys()].sort(),['inputImage','prompt','resolution','sound']);
+          assert.equal(form.get('resolution'),'480p');
+          assert.equal(form.get('sound'),'off');
+          assert.ok(form.get('prompt').includes('Slow camera pan'));
+        }
+        if (submittedPath === '/v1/Run/wiro/face-swap') {
+          assert.deepEqual([...form.keys()].sort(),['inputImage','inputImage3']);
+          assert.equal(form.get('inputImage3').type,'image/jpeg');
+        }
+        if (submittedPath === '/v1/Run/pruna/p-video-replace') {
+          assert.deepEqual(Buffer.from(await form.get('inputVideo').arrayBuffer()),mp4);
+          assert.equal(form.get('resolution'),'720p');
+          assert.equal(form.get('targetFps'),'original');
+          assert.equal(form.get('saveAudio'),'true');
+          assert.match(form.get('prompt'),/Replace the main person/);
+          return Response.json({taskid:'video-swap'});
+        }
         assert.equal(form.get('inputImage').size,png.length);
         submissions++;
         return Response.json({taskid:'123'});
       }
-      if (url.pathname === '/v1/Task/Detail') return Response.json({tasklist:[{status:wiroStatus,pexit:'0',outputs:[{url:'https://cdn1.wiro.ai/sample.png'}]}]});
+      if (url.pathname === '/v1/Task/Detail') {
+        const video = (await req.json()).taskid === 'video-swap';
+        return Response.json({tasklist:[{status:wiroStatus,pexit:'0',outputs:[{url:'https://cdn1.wiro.ai/sample.'+(video?'mp4':'png')}]}]});
+      }
+      if (url.href === 'https://cdn1.wiro.ai/sample.mp4') return new Response(mp4);
       if (url.hostname === 'cdn1.wiro.ai') return new Response(png);
       throw new Error('Unexpected outbound request');
     }
@@ -171,6 +197,17 @@ test('private studio with Wiro and outbound Flow runner',async t => {
   assert.equal((await submit('flow',a,png,{templateId,model:'unknown'})).status,400);
   assert.equal((await submit('wiro',a,png,{templateId,model:'nano-pro'})).status,400);
   const videoPreset = (await (await post('presets',{...template,kind:'video'},a)).json()).preset;
+  const kandinsky = wiroModels.find(m=>m.label==='Kandinsky 6.0 Video Lite');
+  assert.equal(kandinsky.workflow,'video');
+  assert.equal(kandinsky.price,'Est. $0.08 / 5-second clip (480p, silent)');
+  for (const incompatible of [templateId,'dance-aiduaem']) {
+    assert.equal((await submit('wiro',a,png,{templateId:incompatible,model:kandinsky.id})).status,400);
+  }
+  const budgetClip = await submit('wiro',a,png,{templateId:videoPreset.id,model:kandinsky.id,prompt:'Slow camera pan'});
+  assert.equal(budgetClip.status,202);
+  assert.equal(submittedPath,'/v1/Run/kandinskylab/kandinsky-6-0-video-lite');
+  const budgetJob = (await budgetClip.json()).job;
+  assert.equal((await (await read('jobs')).json()).jobs.find(j=>j.id===budgetJob.id).model,kandinsky.id);
   assert.equal((await submit('flow',a,png,{templateId:videoPreset.id,model:'nano-pro'})).status,400);
   const videoJob = (await (await submit('flow',a,png,{templateId:videoPreset.id})).json()).job;
   assert.equal(videoJob.model,null);
@@ -340,6 +377,63 @@ test('private studio with Wiro and outbound Flow runner',async t => {
   assert.equal(submissions,runsBefore+1);
   assert.equal(await balance(retryUser),0);
   assert.equal((await (await post('login',{email:'retry@example.org',password:'a test passphrase'})).json()).user.coins,0);
+
+  // Swaps share generation billing, replay protection, polling and media ownership.
+  const swap = async (templateId,target,{cookie=a,provider='wiro',key=crypto.randomUUID(),model,route='swaps'}={}) => {
+    const form = new FormData();
+    form.set('templateId',templateId);
+    form.set('provider',provider);
+    form.set('photo',new Blob([png],{type:'image/png'}),'portrait.png');
+    if (target) form.set('target',new Blob([target]),'target');
+    if (model) form.set('model',model);
+    const encoded = new Response(form);
+    return api(route,{method:'POST',headers:{Cookie:cookie,'Idempotency-Key':key,'Content-Type':encoded.headers.get('Content-Type')},body:await encoded.arrayBuffer()});
+  };
+  const swapBalance = await balance();
+  const jpg = Buffer.from([255,216,255,224]);
+  assert.equal((await swap('swap-photo',jpg,{cookie:''})).status,401);
+  assert.equal((await swap('swap-photo',jpg,{cookie:retryUser})).status,402);
+  assert.equal((await swap('swap-photo',jpg,{provider:'flow'})).status,400);
+  assert.equal((await swap('swap-photo',jpg,{route:'jobs'})).status,404);
+  assert.equal((await swap('swap-photo',null)).status,400);
+  assert.equal((await swap('swap-video',png)).status,415);
+  assert.equal((await swap('swap-video',mp4.subarray(0,32))).status,415);
+  const audioOnly = Buffer.from(mp4);
+  audioOnly.write('soun',audioOnly.indexOf('hdlr')+12);
+  assert.equal((await swap('swap-video',audioOnly)).status,415);
+  assert.equal((await swap('swap-photo',mp4)).status,415);
+  assert.equal((await swap('swap-photo',jpg,{model:'pruna/p-video-replace'})).status,400);
+  assert.equal(await balance(),swapBalance);
+  const swapKey = crypto.randomUUID();
+  wiroStatus = 'task_postprocess_end';
+  for (const [id,target,model,result] of [
+    ['swap-photo',jpg,'wiro/face-swap',png],
+    ['swap-video',mp4,'pruna/p-video-replace',mp4],
+  ]) {
+    if (id==='swap-photo') await db.prepare(`CREATE TRIGGER fail_receipt BEFORE UPDATE OF externalId ON jobs
+      WHEN NEW.templateId='swap-photo' BEGIN SELECT RAISE(ABORT,'temporary write failure'); END`).run();
+    const response = await swap(id,target,id==='swap-photo' ? {key:swapKey} : {});
+    assert.equal(response.status,202);
+    const {job} = await response.json();
+    if (id==='swap-photo') {
+      assert.equal(job.status,'submitting');
+      assert.ok(await bucket.head('accepted/'+job.id));
+      await db.prepare('DROP TRIGGER fail_receipt').run();
+    }
+    assert.equal(job.model,model);
+    assert.equal(job.templateId,id);
+    assert.equal(job.hasReference,false);
+    assert.equal((await (await read('jobs/'+job.id)).json()).job.status,'completed');
+    assert.equal(await bucket.head('accepted/'+job.id),null);
+    assert.deepEqual(Buffer.from(await (await read('jobs/'+job.id+'/media')).arrayBuffer()),result);
+    assert.equal((await read('jobs/'+job.id+'/media',b)).status,404);
+    if (id==='swap-photo') assert.equal((await swap(id,target,{key:swapKey})).status,200);
+  }
+  assert.equal(await balance(),swapBalance-2);
+  rejectSubmission = true;
+  assert.equal((await swap('swap-video',mp4)).status,502);
+  assert.equal(await balance(),swapBalance-2);
+  rejectSubmission = false;
 
   // A rejected upstream submission is refunded. Admin cannot spend past zero either.
   const available = await balance();

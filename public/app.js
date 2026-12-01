@@ -13,7 +13,11 @@ const FLOW_PHOTO_MODELS = [
   { id: 'nano-pro', label: 'Nano Banana Pro' },
 ];
 const FLOW_MODEL_LABELS = new Map(FLOW_PHOTO_MODELS.map((model) => [model.id, model.label]));
-const WIRO_WORKFLOWS = new Set(['photo', 'video', 'motion']);
+const SWAP_MODELS = new Map([
+  ['swap-photo', 'wiro/face-swap'],
+  ['swap-video', 'pruna/p-video-replace'],
+]);
+const WIRO_WORKFLOWS = new Set(['photo', 'video', 'motion', ...SWAP_MODELS.keys()]);
 const WIRO_WORKFLOW_LABELS = {
   photo: 'Photo',
   video: 'Video',
@@ -45,6 +49,7 @@ const state = {
     search: '',
   },
   jobFilter: 'all',
+  swap: { submitting: false, requestKey: null },
 
   // Shared reference photo kept across style switches in-session
   refPhoto: {
@@ -121,6 +126,7 @@ const state = {
 };
 
 const MAX_PHOTO_BYTES = 5 * 1024 * 1024; // 5 MiB
+const MAX_SWAP_VIDEO_BYTES = 10 * 1024 * 1024;
 const MAX_PROMPT_CHARS = 2400;
 const MIN_PASSWORD_CHARS = 8;
 const MAX_PASSWORD_CHARS = 256;
@@ -250,6 +256,13 @@ const els = {
   historyCompareBtn: $('history-compare-btn'),
   jobFilterButtons: Array.from(document.querySelectorAll('[data-job-filter]')),
   historyContent: $('history-content'),
+
+  swapForm: $('swap-form'),
+  swapPhoto: $('swap-photo'),
+  swapTarget: $('swap-target'),
+  swapSubmit: $('swap-submit'),
+  swapError: $('swap-error'),
+  swapStatus: $('swap-status'),
 
   // Studio modal
   studioModal: $('studio-modal'),
@@ -430,6 +443,12 @@ function isJobCompleted(job) {
 
 function isJobFailed(job) {
   return normalizeStatus(job?.status) === 'failed';
+}
+
+function notifyJobSubmission(job) {
+  if (isJobFailed(job)) showToast(job.error || 'Generation failed.', 'error');
+  else if (isJobActive(job)) showToast('Generation started. Tracking progress automatically.', 'success');
+  else showToast('Generation complete.', 'success');
 }
 
 function statusLabel(status) {
@@ -995,6 +1014,7 @@ function pickDefaultProvider(template, preferred = null) {
 /* ----------------------------- Reference Photo ---------------------------- */
 
 function discardSessionReferences() {
+  resetSwapForm();
   state.jobSessionRefs.clear();
   state.studio.keepReference = false;
   state.studio.activeJobId = null;
@@ -1108,6 +1128,7 @@ function renderReferencePhotoUI() {
 /* ----------------------------- Rendering: Chrome -------------------------- */
 
 function renderHeaderAuth() {
+  syncSwapControls();
   if (state.user) {
     const email = state.user.email || 'Account';
     const initial = email.charAt(0).toUpperCase();
@@ -1339,6 +1360,7 @@ function renderEntryTiles() {
       <div class="entry-tile-skeleton" aria-hidden="true"></div>
       <div class="entry-tile-skeleton" aria-hidden="true"></div>
       <div class="entry-tile-skeleton" aria-hidden="true"></div>
+      <div class="entry-tile-skeleton" aria-hidden="true"></div>
     `;
     return;
   }
@@ -1442,6 +1464,12 @@ function renderEntryTiles() {
         renderGallery();
         scrollToGalleryToolbar();
       },
+    },
+    {
+      title: 'Face swap',
+      image: pickDistinctImage([photoList, catalog]),
+      fallbackKind: 'photo',
+      onClick: openSwapComposer,
     },
   ];
 
@@ -1873,7 +1901,7 @@ function renderHistoryView() {
             <button type="button" class="btn btn-primary btn-xs" data-recover-job="${escapeHtml(job.id)}"${recovering ? ' disabled' : ''}>${recovering ? 'Recovering…' : 'Recover result'}</button>
           ` : ''}
           ${failed ? `
-            <button type="button" class="btn btn-secondary btn-xs" data-retry-job="${escapeHtml(job.id)}">Open in Studio</button>
+            <button type="button" class="btn btn-secondary btn-xs" data-retry-job="${escapeHtml(job.id)}">${SWAP_MODELS.has(job.templateId) ? 'Retry swap' : 'Open in Studio'}</button>
           ` : ''}
           ${active && !recoverable ? `
             <span class="field-hint">Checking status…</span>
@@ -2020,6 +2048,12 @@ function openStudioForVariation(job) {
 
   if (isModalOpen('lightbox-modal')) {
     closeModal('lightbox-modal');
+  }
+
+  if (SWAP_MODELS.has(job.templateId)) {
+    resetSwapForm();
+    openSwapComposer();
+    return;
   }
 
   const matchedById = job.templateId ? state.templates.find((t) => t.id === job.templateId) : null;
@@ -2565,9 +2599,7 @@ async function handleStudioSubmit(event) {
         els.studioStage.scrollIntoView({block:'start', behavior:'instant'});
       }
       ensurePolling();
-      if (isJobFailed(job)) showToast(job.error || 'Generation failed.', 'error');
-      else if (isJobActive(job)) showToast('Generation started. Tracking progress automatically.', 'success');
-      else showToast('Generation complete.', 'success');
+      notifyJobSubmission(job);
     } else {
       await loadJobs({ silent: true });
       showToast('Generation submitted.', 'success');
@@ -2595,6 +2627,163 @@ async function handleStudioSubmit(event) {
   } finally {
     state.studio.submitting = false;
     syncStudioControls();
+  }
+}
+
+/* ----------------------------- Swap Composer ------------------------------ */
+
+function resetSwapForm() {
+  state.swap = { submitting: false, requestKey: null };
+  els.swapForm.reset();
+  els.swapError.hidden = true;
+  els.swapError.textContent = '';
+  for (const input of [els.swapPhoto, els.swapTarget]) {
+    input.disabled = false;
+    $(input.id + '-name').textContent = '';
+    input.removeAttribute('aria-invalid');
+    const error = $(input.id + '-error');
+    error.hidden = true;
+    error.textContent = '';
+  }
+}
+
+function openSwapComposer() {
+  openModal('swap-modal', { initialFocus: els.swapPhoto });
+  syncSwapControls();
+}
+
+function swapWorkflow(file) {
+  if (!file) return null;
+  if (file.type === 'video/mp4') return 'swap-video';
+  if (ALLOWED_MIME_TYPES.has(file.type)) return 'swap-photo';
+  if (!file.type) {
+    if (/\.mp4$/i.test(file.name)) return 'swap-video';
+    if (/\.(?:jpe?g|png)$/i.test(file.name)) return 'swap-photo';
+  }
+  return null;
+}
+
+function validateSwapFile(input) {
+  const file = input.files[0];
+  const isSource = input === els.swapPhoto;
+  const workflow = swapWorkflow(file);
+  let message = '';
+  if (!file) {
+    message = isSource ? 'Upload a source portrait.' : 'Choose a target photo or video.';
+  } else if (!workflow || (isSource && workflow === 'swap-video')) {
+    message = isSource ? 'Choose a JPEG or PNG photo.' : 'Choose a JPEG, PNG, or MP4 target.';
+  } else if (!file.size || file.size > (workflow === 'swap-video' ? MAX_SWAP_VIDEO_BYTES : MAX_PHOTO_BYTES)) {
+    message = workflow === 'swap-video' ? 'Choose a target MP4 up to 10 MiB.' : 'Choose a JPEG or PNG photo up to 5 MiB.';
+  }
+  const error = $(input.id + '-error');
+  error.hidden = !message;
+  error.textContent = message;
+  input.setAttribute('aria-invalid', String(Boolean(message)));
+  return !message;
+}
+
+function syncSwapControls() {
+  if (!isModalOpen('swap-modal')) return;
+  const targetWorkflow = swapWorkflow(els.swapTarget.files[0]);
+  for (const [workflow, id] of SWAP_MODELS) {
+    $(workflow + '-details').hidden = Boolean(targetWorkflow && targetWorkflow !== workflow);
+    const [model] = getWiroModelsForWorkflow(workflow);
+    $(workflow + '-model').textContent = model ? [model.label, model.price].filter(Boolean).join(' · ') : id;
+  }
+  $('swap-balance').textContent = state.user ? `Balance: ${formatBoobCoins(getUserCoins())}` : '';
+
+  const busy = state.swap.submitting;
+  // The server looks up an existing request before checking Wiro or charging a coin.
+  const replay = Boolean(state.swap.requestKey) && !busy;
+  let status = '';
+  if (busy) status = 'Uploading & starting job…';
+  else if (!state.meLoaded) status = 'Checking…';
+  else if (!state.providers.wiro && !replay) status = 'Wiro is offline. Try again later.';
+  else if (isOutOfCoins() && !replay) status = 'You need 1 Boob Coin to generate.';
+  els.swapStatus.hidden = !status;
+  els.swapStatus.textContent = status;
+  els.swapPhoto.disabled = busy;
+  els.swapTarget.disabled = busy;
+  els.swapSubmit.disabled = busy || (!replay && (!state.providers.wiro || isOutOfCoins()));
+  els.swapSubmit.textContent = !state.user ? 'Sign in to Generate' : replay ? 'Retry swap' : 'Start swap';
+}
+
+async function handleSwapSubmit(event) {
+  event.preventDefault();
+  const draft = state.swap;
+  if (draft.submitting || (!draft.requestKey && (!state.providers.wiro || isOutOfCoins()))) return;
+  if (!state.user) {
+    openAuthModal('login', 'Sign in to start your swap. Your files will stay selected.');
+    return;
+  }
+  els.swapError.hidden = true;
+  const invalid = [els.swapPhoto, els.swapTarget].filter(input => !validateSwapFile(input));
+  if (invalid.length) {
+    invalid[0].focus();
+    return;
+  }
+  const form = new FormData(els.swapForm);
+  form.set('templateId', swapWorkflow(els.swapTarget.files[0]));
+  form.set('provider', 'wiro');
+  draft.requestKey ??= crypto.randomUUID();
+  draft.submitting = true;
+  const email = state.user.email;
+  syncSwapControls();
+  try {
+    const data = await apiRequest('/api/swaps', {
+      method: 'POST', body: form, headers: { 'Idempotency-Key': draft.requestKey },
+    });
+    if (state.user?.email !== email) return;
+    if (typeof data.coins === 'number') applyUserCoins(data.coins);
+    const job = data.job;
+    if (!job?.id) {
+      // A truncated success response can still represent a paid job.
+      throw Object.assign(new Error('Retry with the same files to confirm your submission.'), { status: 0 });
+    }
+    upsertJob(job);
+    renderNavCounts();
+    draft.requestKey = null;
+    if (state.swap === draft && isModalOpen('swap-modal')) {
+      closeModal('swap-modal');
+      state.jobFilter = 'all';
+      switchView('history');
+      focusSafely(els.navTabs.find(tab => tab.dataset.view === 'history'));
+    } else if (state.swap === draft) {
+      resetSwapForm();
+    }
+    renderHistoryView();
+    ensurePolling();
+    if (typeof data.coins !== 'number') refreshBalance();
+    notifyJobSubmission(job);
+  } catch (err) {
+    if (state.user?.email !== email) return;
+    const active = state.swap === draft && isModalOpen('swap-modal');
+    if (!isAmbiguousSubmitError(err)) draft.requestKey = null;
+    if (err.status === 401) {
+      discardSessionReferences();
+      state.user = null;
+      renderHeaderAuth();
+      await loadJobs();
+      if (active) {
+        openAuthModal('login', 'Your session expired. Sign in to submit this generation.');
+      }
+    } else {
+      if (err.status === 402 || err.status === 503) {
+        if (typeof err.data?.coins === 'number') applyUserCoins(err.data.coins);
+        refreshBalance();
+      }
+      const message = err.message || 'Could not start generation.';
+      if (active) {
+        els.swapError.hidden = false;
+        els.swapError.textContent = message;
+      } else {
+        showToast(message, 'error');
+        if (state.swap === draft && !draft.requestKey) resetSwapForm();
+      }
+    }
+  } finally {
+    draft.submitting = false;
+    syncSwapControls();
   }
 }
 
@@ -2986,7 +3175,7 @@ function getJobModelDisplay(job) {
 }
 
 function isCustomJob(job) {
-  return Boolean(job.templateId && !state.templates.some(t => !t.custom && t.id === job.templateId));
+  return Boolean(job.templateId && !SWAP_MODELS.has(job.templateId) && !state.templates.some(t => !t.custom && t.id === job.templateId));
 }
 
 function getJobPromptDisplay(job) {
@@ -3268,6 +3457,8 @@ function closeModal(id) {
   el.hidden = true;
   if (id === 'lightbox-modal') {
     els.lightboxMedia.innerHTML = '';
+  } else if (id === 'swap-modal' && !state.swap.requestKey) {
+    resetSwapForm();
   } else if (id === 'studio-modal') {
     state.studio.wiroPricingExpanded = false;
   } else if (id === 'compare-modal') {
@@ -3310,6 +3501,16 @@ function bindEvents() {
   });
 
   els.openStudioBtn.addEventListener('click', openStudioDefault);
+  els.swapForm.addEventListener('submit', handleSwapSubmit);
+  for (const input of [els.swapPhoto, els.swapTarget]) {
+    input.addEventListener('change', () => {
+      state.swap.requestKey = null;
+      els.swapError.hidden = true;
+      $(input.id + '-name').textContent = input.files[0]?.name || '';
+      validateSwapFile(input);
+      syncSwapControls();
+    });
+  }
   els.toolbarNewPresetBtn.addEventListener('click', () => openPresetModal({ openInStudioAfter: false }));
   els.presetsNewBtn.addEventListener('click', () => openPresetModal({ openInStudioAfter: false }));
   els.historyCreateBtn.addEventListener('click', openStudioDefault);

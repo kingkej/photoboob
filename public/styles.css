@@ -507,14 +507,14 @@ button {
   border: 0;
 }
 
-/* Image-First Entry Tiles (Animate a photo / Dance / Photo shoot) */
+/* Image-first lookbook actions */
 .hero-lead {
   margin-bottom: 24px;
 }
 
 .entry-tiles {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 16px;
 }
 
@@ -2188,10 +2188,34 @@ button {
   font-size: 0.84rem;
 }
 
-#auth-form {
+#auth-form,
+#swap-form {
   display: flex;
   flex-direction: column;
   gap: 14px;
+}
+
+.swap-file {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 10px;
+  overflow-wrap: anywhere;
+}
+
+.swap-file:focus-within {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.swap-file input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
 }
 
 .confirm-text {
@@ -2561,6 +2585,7 @@ button {
   }
 
   .entry-tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px;
   }
 }

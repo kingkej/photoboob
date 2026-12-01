@@ -24,7 +24,7 @@ WIRO_API_KEY=
 FLOW_RUNNER_TOKEN=
 ```
 
-Set the OpenRouter key to enable prompt enhancement. Wiro uses a **simple API key** with access to the selected model. Flow uses a connected runner. Each generation provider receives the reference and applies its own content policy. Uploads accept JPEG or PNG up to 5 MiB. Results up to 10 MiB are stored privately. Results require the owner's session. Request only edits you have permission to make. Provider requests transmit the supplied media off-device.
+Set the OpenRouter key to enable prompt enhancement. Wiro uses a **simple API key** with access to the selected model. Flow uses a connected runner. Each generation provider receives the reference and applies its own content policy. Uploads accept JPEG or PNG up to 5 MiB. Results are stored privately and require the owner's session. Request only edits you have permission to make. Provider requests transmit the supplied media off-device.
 
 ## Using the studio
 
@@ -34,14 +34,23 @@ In Creations, **Make variation** restores the look, direction and engine setting
 
 A Wiro dance estimate uses the measured duration of the selected driving clip at the listed 480p rate. Recovery checks an existing Wiro task or finishes processing an already uploaded Flow result. The connector keeps finished files in a private local outbox until delivery succeeds or the Worker definitively rejects the file. Set `FLOW_OUTBOX_DIR` to override its location. An explicitly requested variation starts a new generation.
 
+### Face swap
+
+Open **Face swap** in the Lookbook and select a source portrait and a target. A JPEG or PNG target runs a face-only replacement. An MP4 target runs a generative person replacement at 720p, requests the original frame rate, and keeps the source audio when present. A video result can change clothing or background detail. Previews and final quality depend on the Wiro model.
+
+Each swap costs one Boob Coin. The studio accepts source portraits and target images up to 5 MiB, target MP4 files up to 10 MiB, and completed photo and video swaps up to 10 MiB and 100 MiB respectively. The authenticated `POST /api/swaps` route sends both files to Wiro. Photoboob saves the output privately in Creations. Repeating a swap requires selecting the inputs again.
+
 ## Generation defaults
 
 | Purpose | Service and model | Published price used for selection |
 | --- | --- | --- |
 | Prompt enhancement | OpenRouter, Google Gemini 2.5 Flash Lite | $0.10 input / $0.40 output per million text tokens |
 | Reference-photo edits | Wiro, Google Nano Banana 2 Lite | $0.034 per 1K output |
+| Photo face swap | [Wiro Face Swap](https://wiro.ai/models/wiro/face-swap) | About $0.044 per photo, billed by runtime |
+| Video identity replacement | [Pruna P-Video Replace](https://wiro.ai/models/pruna/p-video-replace) | $0.03 per second of output at 720p |
 | Dance motion transfer | Wiro, Wan2.2 Animate Animation | $0.075 per second at default 480p |
 | Short motion clips | Wiro, PixVerse Image-to-Video V6 | $0.35 at 5 seconds, 540p |
+| Short motion clips | Wiro, [Kandinsky 6.0 Video Lite](https://wiro.ai/models/kandinskylab/kandinsky-6-0-video-lite/) | $0.08 at 5 seconds, 480p, silent |
 | Optional owner-operated connector | Google Flow via gflow, Nano Banana 2 Lite, 2.1 or Pro for photos and Veo Lite for video | Google account usage limits |
 
 These defaults prioritize a low fixed photo cost and support for identity-preserving edits. No comparative image-quality benchmark has been run. Wiro uses the catalog’s driving clip for dance templates when available. Wan transfers the movement and produces silent video. Other motion presets use the scene direction and the uploaded photo.

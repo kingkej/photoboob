@@ -109,6 +109,35 @@ export const EXACT_RU = Object.freeze({
   'Animate a photo': 'Оживить фото',
   'Dance': 'Танцы',
   'Photo shoot': 'Фотосессия',
+  'Face swap': 'Замена лица',
+  'Close face swap': 'Закрыть окно замены лица',
+  'Source portrait': 'Исходный портрет',
+  'Choose the face to use. JPEG or PNG up to 5 MiB.': 'Выберите портрет с нужным лицом. JPEG или PNG до 5 МиБ.',
+  'Target photo or video': 'Фото или видео для замены',
+  'JPEG or PNG up to 5 MiB, or MP4 up to 10 MiB.': 'JPEG или PNG до 5 МиБ либо MP4 до 10 МиБ.',
+  'Choose portrait': 'Выбрать портрет',
+  'Choose target': 'Выбрать файл для замены',
+  'In a photo, only the face changes.': 'На фото меняется только лицо.',
+  'In a video, AI regenerates the main person’s appearance using your portrait.':
+    'В видео ИИ заново создаёт внешность человека в кадре по вашему портрету.',
+  'Starting a swap uploads both files to Wiro and charges 1 Boob Coin.':
+    'При запуске оба файла будут отправлены в Wiro. С баланса спишется 1 Boob Coin.',
+  'Start swap': 'Запустить замену',
+  'Retry swap': 'Повторить замену',
+  'Photo face swap': 'Замена лица на фото',
+  'Video face swap': 'Замена внешности в видео',
+  'Replace the face in the target photo.': 'Замените лицо на выбранном фото.',
+  'Upload a source portrait.': 'Загрузите исходный портрет.',
+  'Choose a target photo or video.': 'Выберите фото или видео для замены.',
+  'Choose a JPEG, PNG, or MP4 target.': 'Для замены выберите файл JPEG, PNG или MP4.',
+  'Choose a target MP4 up to 10 MiB.': 'Выберите видео MP4 до 10 МиБ.',
+  'Choose a target JPEG or PNG up to 5 MiB.': 'Выберите фото для замены в формате JPEG или PNG до 5 МиБ.',
+  'Choose an MP4 target video.': 'Для замены выберите видео в формате MP4.',
+  'Choose a JPEG or PNG target photo.': 'Для замены выберите фото в формате JPEG или PNG.',
+  'Face swaps require Wiro.': 'Для замены лица нужен Wiro.',
+  'Wiro is offline. Try again later.': 'Wiro сейчас недоступен. Попробуйте позже.',
+  'Sign in to start your swap. Your files will stay selected.': 'Войдите, чтобы запустить замену. Выбранные файлы сохранятся в форме.',
+  'Retry with the same files to confirm your submission.': 'Повторите запрос с теми же файлами, чтобы проверить, принята ли работа.',
   'Filter styles': 'Фильтры стилей',
   'Media type': 'Тип медиа',
   'All': 'Все',
@@ -388,6 +417,7 @@ export const EXACT_RU = Object.freeze({
   'Daily studio allowance reached. Try again tomorrow.': 'Дневной лимит студии исчерпан. Попробуйте завтра.',
   'Upload a reference photo.': 'Загрузите фото-референс.',
   'Invalid photo upload.': 'Не удалось обработать загруженное фото.',
+  'The studio is busy uploading other swaps. Try again shortly.': 'Студия загружает другие файлы для замены. Попробуйте чуть позже.',
   'Template not found.': 'Образ не найден.',
   'Choose a generation provider.': 'Выберите движок генерации.',
   'Choose a supported Flow photo model.': 'Выберите поддерживаемую фото-модель Flow.',
@@ -404,6 +434,9 @@ export const EXACT_RU = Object.freeze({
   'Wiro could not produce this generation.': 'Wiro не смог завершить эту генерацию.',
   'Unrecognized Wiro output location.': 'Некорректный адрес результата Wiro.',
   'Wiro output is temporarily unavailable.': 'Результат Wiro временно недоступен.',
+  'The completed Wiro video exceeds the 100 MiB storage limit.': 'Готовое видео Wiro превышает лимит хранения в 100 МиБ.',
+  'The completed Wiro video exceeds the 100 MiB storage limit. Your Boob Coin has been returned.': 'Готовое видео Wiro превышает лимит хранения в 100 МиБ. На ваш баланс возвращён 1 Boob Coin.',
+  'Wiro finished the video, but the studio could not save it. Recover the result to try again.': 'Wiro создал видео, но студии не удалось его сохранить. Нажмите «Восстановить результат», чтобы попробовать снова.',
   'The studio could not complete this request.': 'Студия не смогла выполнить этот запрос.',
   'Unknown API route.': 'Неизвестный маршрут API.',
 
@@ -614,6 +647,7 @@ export function translatePrice(text, locale = currentLocale) {
       .replace(/\b(\d+) variations?\b/i, (_, n) => formatCount(n, 'variation', 'ru'))
       .replace(/\bsilent\b/i, 'без звука')
       .replace(/\breference clip length\b/i, 'по длине референса')
+      .replace(/\bruntime-based\b/i, 'по времени обработки')
       .trim();
     const prefix = /^Estimated total/i.test(s)
       ? 'Итого ≈'
@@ -631,6 +665,7 @@ export function translateLookTitle(title, id = null, locale = currentLocale) {
   if (id && CATALOG_RU[id]) return CATALOG_RU[id].title;
   const trimmed = String(title).trim();
   if (TITLE_EN_TO_RU.has(trimmed)) return TITLE_EN_TO_RU.get(trimmed);
+  if (trimmed === 'Photo face swap' || trimmed === 'Video face swap') return EXACT_RU[trimmed];
   return title;
 }
 
@@ -815,9 +850,9 @@ export function translateText(raw, options = {}) {
         changed = true;
         return EXACT_RU[part];
       }
-      if (idx === 0 && TITLE_EN_TO_RU.has(part)) {
+      if (idx === 0 && translateLookTitle(part, null, 'ru') !== part) {
         changed = true;
-        return TITLE_EN_TO_RU.get(part);
+        return translateLookTitle(part, null, 'ru');
       }
       if (idx === 0 && /^Photo \d+$/.test(part)) {
         changed = true;

@@ -1,9 +1,9 @@
-import { wiroModels } from './wiro-models.js';
+import { wiroModels, swapTemplates } from './wiro-models.js';
 import catalog from '../catalog.json' with {type:'json'};
 import { auth, currentUser, publicUser } from './auth.js';
 import { Problem, json, requireThat, readJson, ordinaryPrompt, field, memberAllowance } from './common.js';
 import { enhance } from './providers.js';
-import { available, jobView, createJob, recoverJob, maintain, pollWiro, runner } from './jobs.js';
+import { available, jobView, createJob, recoverJob, reconcileSubmission, maintain, pollWiro, runner } from './jobs.js';
 
 const templates = new Map(catalog.map(t => [t.id,t]));
 const presetView = p => ({id:p.id,title:p.title,prompt:p.prompt,kind:p.kind,custom:true,image:null,category:'My presets'});
@@ -17,7 +17,7 @@ async function route(req,env) {
   }
   const method = req.method;
   if (method === 'POST' && ['/api/register','/api/login','/api/logout'].includes(path)) return auth(req,env,path.slice(5));
-  const needsBalance = path === '/api/me' || (method === 'POST' && (path === '/api/jobs' || path === '/api/enhance'));
+  const needsBalance = path === '/api/me' || (method === 'POST' && (path === '/api/jobs' || path === '/api/swaps' || path === '/api/enhance'));
   const user = await currentUser(req,env,needsBalance);
   if (method === 'GET' && path === '/api/me') return json({user:publicUser(user),wiroModels,providers:await available(env),textAvailable:Boolean(env.OPENROUTER_API_KEY)});
   if (method === 'GET' && path === '/api/templates') {
@@ -58,12 +58,15 @@ async function route(req,env) {
     const {results} = await env.DB.prepare('SELECT * FROM jobs WHERE userId=? ORDER BY createdAt DESC LIMIT 100').bind(user.id).all();
     return json({jobs:results.map(jobView)});
   }
+  if (path === '/api/swaps' && method === 'POST') {
+    return createJob(req,env,user,id => swapTemplates.get(id),{swap:true});
+  }
   if (path === '/api/jobs' && method === 'POST') {
     return createJob(req,env,user,async id => {
       if (typeof id !== 'string') return null;
       if (/^creation-[a-f0-9-]{36}$/.test(id)) {
         const old = await env.DB.prepare('SELECT * FROM jobs WHERE userId=? AND id=?').bind(user.id,id.slice(9)).first();
-        if (!old) return null;
+        if (!old || swapTemplates.has(old.templateId)) return null;
         // Resolve known built-ins first so motion and aspect-ratio routing survive variations.
         return templates.get(old.templateId) || {id,title:old.title,kind:old.kind,prompt:jobView(old).direction};
       }
@@ -75,7 +78,7 @@ async function route(req,env) {
     const job = await env.DB.prepare('SELECT * FROM jobs WHERE userId=? AND id=?').bind(user.id,match[1]).first();
     requireThat(job,404,'Job not found.');
     if (match[2] === '/recover') return json({job:jobView(await recoverJob(env,job))});
-    if (!match[2]) return json({job:jobView(await pollWiro(env,job))});
+    if (!match[2]) return json({job:jobView(await pollWiro(env,await reconcileSubmission(env,job)))});
     requireThat(job.status === 'completed',404,'Result is unavailable.');
     const key = 'result/' + job.id;
     const headers = {'Content-Type':job.resultType,'Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff','Accept-Ranges':'bytes'};
